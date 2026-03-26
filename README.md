@@ -1,36 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <img src="public/flc-logo-removebg.png" alt="Foreign Language Club" width="120" />
+</p>
+
+<h1 align="center">Foreign Language Club — MITAOE</h1>
+
+<p align="center">
+  <em>Life Long Language Learning</em>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16.2-black?logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-61dafb?logo=react" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?logo=tailwindcss" alt="Tailwind CSS" />
+</p>
+
+<p align="center">
+  The official website of the Foreign Language Club, MIT Academy of Engineering, Alandi.<br/>
+  Covers Spanish, French, Japanese, German, and Italian.
+</p>
+
+---
+
+## What's Inside
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router, static export) |
+| Styling | Tailwind CSS v4 (CSS-config, no config file) |
+| Animations | Lenis · GSAP + ScrollTrigger · Framer Motion · Three.js |
+| Content | Flat JSON files in `/data/` — no database |
+| Tests | Vitest |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Clone & Install
+
+```bash
+git clone https://github.com/F-L-C/flc-website.git
+cd flc-website
+npm install
+```
+
+### Run Locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Other Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build    # production build
+npm run start    # serve production build locally
+npm run lint     # run ESLint
+npm test         # run all tests
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+flc-website/
+├── data/               # JSON content (languages, members, events, articles, …)
+├── public/             # Static assets & images
+└── src/
+    ├── app/            # Next.js routes (App Router)
+    │   ├── page.tsx              # Home
+    │   ├── languages/            # /languages and /languages/[slug]
+    │   ├── articles/             # /articles and /articles/[slug]
+    │   ├── members/              # /members
+    │   ├── events/               # /events and /events/[id]/gallery
+    │   └── timeline/             # /timeline
+    ├── components/
+    │   ├── home/       # Sections used only on the homepage
+    │   ├── layout/     # Navbar, Footer, PageTransition, SmoothScroll
+    │   ├── ui/         # Shared primitives (Button, Tag, SectionHeading, CountUp)
+    │   └── …           # Feature-specific components (articles/, events/, etc.)
+    └── lib/
+        ├── types.ts    # TypeScript interfaces for all data models
+        └── data.ts     # Typed accessor functions over the JSON files
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+> **Adding content?** Edit the relevant file in `/data/` — no component code changes needed. Images currently use `/sample-image.png` as a placeholder; swap in real paths when ready.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Contributing
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1 — Create Your Branch
+
+Always branch off `main`. Use this naming pattern:
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b <type>/<short-description>
+```
+
+Examples:
+```bash
+git checkout -b feat/spanish-quiz
+git checkout -b fix/navbar-mobile
+git checkout -b content/add-german-articles
+```
+
+### 2 — Make Changes & Commit
+
+Follow **Conventional Commits**:
+
+```
+<type>: <short summary in present tense>
+```
+
+| Type | When to use |
+|------|-------------|
+| `feat` | New feature or page section |
+| `fix` | Bug fix |
+| `content` | Adding/editing JSON data or images |
+| `style` | CSS/Tailwind changes with no logic change |
+| `refactor` | Code change that isn't a fix or feature |
+| `chore` | Build config, deps, tooling |
+| `docs` | README or comment updates |
+
+```bash
+git add <files>
+git commit -m "feat: add vocab quiz to french language page"
+```
+
+### 3 — Push & Open a PR
+
+```bash
+git push origin <your-branch>
+```
+
+Then open a Pull Request on GitHub targeting `main`. Briefly describe what you changed and why.
+
+### Rules
+
+- **Never commit directly to `main`.**
+- Keep PRs focused — one feature or fix per PR.
+- Run `npm test` and `npm run lint` before pushing. Fix any failures.
+- Use `/sample-image.png` as a placeholder if real images aren't ready yet.
+- Don't add `Co-Authored-By` lines to commits.
+
+---
+
+## Content Guide (For Club Members)
+
+All website content lives in `/data/*.json`. You don't need to touch any code to update most things.
+
+| File | What it controls |
+|------|-----------------|
+| `languages.json` | Language pages — facts, study materials, scholarships, quizzes |
+| `members.json` | Member cards — name, role, photo, languages, fun fact |
+| `articles.json` | Blog articles — title, content (markdown), author, tags |
+| `events.json` | Events list — upcoming and past, with cover image |
+| `gallery.json` | Photo galleries linked to events |
+| `timeline.json` | Club history timeline |
+| `announcements.json` | Ticker announcements shown at the top of the homepage |
+
+---
+
+<p align="center">
+  Made with ♥ by the Foreign Language Club, MITAOE
+</p>

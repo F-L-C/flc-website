@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tl-1",
+    "year": 2018,
+    "month": "August",
+    "title": "Club Founded",
+    "description": "The Foreign Language Club was established at MITAOE by a group of five students passionate about Spanish and French. The founding meeting had 12 attendees.",
+    "image": "/sample-image.png"
+  },
+  {
+    "id": "tl-2",
+    "year": 2018,
+    "month": "December",
+    "title": "First Language Fair",
+    "description": "The inaugural Language Fair drew over 100 students and featured Spanish and French booths, cultural food, and a quiz competition.",
+    "image": null
+  },
+  {
+    "id": "tl-3",
+    "year": 2019,
+    "month": "March",
+    "title": "Japanese Cohort Launched",
+    "description": "Growing interest in Japanese culture and anime led to the formation of the Japanese cohort, the club's first non-European language group.",
+    "image": "/sample-image.png"
+  },
+  {
+    "id": "tl-4",
+    "year": 2019,
+    "month": "September",
+    "title": "First DELF Certification Success",
+    "description": "Two club members passed the DELF B1 French certification \u00e2\u20ac\u201d the first external certifications achieved by FLC members.",
+    "image": null
+  },
+  {
+    "id": "tl-5",
+    "year": 2020,
+    "month": "April",
+    "title": "Virtual Sessions During COVID",
+    "description": "The club moved entirely online and saw its highest-ever attendance with weekly virtual language meetups and language exchange partnerships.",
+    "image": null
+  },
+  {
+    "id": "tl-6",
+    "year": 2021,
+    "month": "January",
+    "title": "German Cohort Launched",
+    "description": "Inspired by the DAAD scholarship opportunities, a group of engineering students formed the German cohort to learn the language of engineering.",
+    "image": "/sample-image.png"
+  },
+  {
+    "id": "tl-7",
+    "year": 2022,
+    "month": "March",
+    "title": "First JLPT Certification",
+    "description": "Three members passed JLPT N5, marking the first Japanese proficiency certifications for the club.",
+    "image": null
+  },
+  {
+    "id": "tl-8",
+    "year": 2023,
+    "month": "August",
+    "title": "Italian Cohort Launched",
+    "description": "The Italian cohort was launched, completing the club's focus on the five major European languages alongside Japanese.",
+    "image": "/sample-image.png"
+  },
+  {
+    "id": "tl-9",
+    "year": 2024,
+    "month": "February",
+    "title": "Reached 100 Active Members",
+    "description": "FLC crossed 100 active members \u00e2\u20ac\u201d a milestone celebrated with a multilingual cultural night featuring all five language cohorts.",
+    "image": "/sample-image.png"
+  },
+  {
+    "id": "tl-10",
+    "year": 2025,
+    "month": "October",
+    "title": "First International Exchange",
+    "description": "Four FLC members participated in a virtual language exchange with students from Tokyo University of Foreign Studies and Universidad de Salamanca.",
+    "image": null
+  }
+]

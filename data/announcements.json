@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ann-1",
+    "text": "Spring Language Fair on April 12 — Register your team for the quiz competition!",
+    "link": "/events",
+    "linkLabel": "View Events",
+    "active": true
+  },
+  {
+    "id": "ann-2",
+    "text": "New article: 'Italian — The Language That Sounds Like Music' — Read it now.",
+    "link": "/articles/italian-the-language-that-sounds-like-music",
+    "linkLabel": "Read Article",
+    "active": true
+  },
+  {
+    "id": "ann-3",
+    "text": "FLC is now accepting new members for the 2026–27 academic year. All languages welcome!",
+    "link": "/members",
+    "linkLabel": "Meet the Team",
+    "active": true
+  }
+]
