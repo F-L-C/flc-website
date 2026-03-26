@@ -1,0 +1,102 @@
+// src/lib/types.ts
+
+export interface StudyMaterial {
+  title: string
+  type: 'Book' | 'App' | 'YouTube' | 'Website'
+  link: string
+  description: string
+}
+
+export interface Scholarship {
+  title: string
+  description: string
+  link: string
+  deadline: string
+}
+
+export interface QuizQuestion {
+  question: string
+  options: string[]
+  answer: string
+}
+
+export interface Language {
+  id: string
+  name: string
+  slug: string
+  nativeScript: string
+  flag: string
+  tagline: string
+  about: string
+  facts: string[]
+  studyMaterial: StudyMaterial[]
+  scholarships: Scholarship[]
+  quizzes: QuizQuestion[]
+}
+
+export interface Member {
+  id: string
+  name: string
+  photo: string
+  gifPhoto: string
+  role: 'President' | 'Secretary' | 'Language Lead' | 'General Member'
+  languages: string[]
+  bio: string
+  funFact: string
+  joinedYear: number
+}
+
+export interface Article {
+  id: string
+  slug: string
+  title: string
+  excerpt: string
+  content: string
+  author: string
+  date: string
+  language: string
+  coverImage: string
+  tags: string[]
+}
+
+export interface Event {
+  id: string
+  title: string
+  date: string
+  time: string
+  location: string
+  description: string
+  type: 'Workshop' | 'Cultural Night' | 'Competition' | 'Social' | 'Talk' | 'Other'
+  coverImage: string
+  gallery: string[]
+}
+
+export interface TimelineEntry {
+  id: string
+  year: number
+  month: string
+  title: string
+  description: string
+  image?: string
+}
+
+export interface GalleryImage {
+  src: string
+  caption: string
+}
+
+export interface Gallery {
+  id: string
+  title: string
+  date: string
+  event: string
+  images: GalleryImage[]
+}
+
+export interface Announcement {
+  id: string
+  text: string
+  link: string
+  linkLabel: string
+  active: boolean
+}
