@@ -71,6 +71,8 @@ All content lives in `/data/*.json`. Pages never import JSON directly — they u
 { id, name, photo, gifPhoto, role, languages[], bio, funFact, joinedYear }
 ```
 
+The **featured member** shown in the Highlights Grid is always the member whose `role` is `"President"`. No separate `featured` flag needed — the rule is hardcoded in `HighlightsGrid.tsx`.
+
 **`articles.json`** (6 entries, one per language)
 ```ts
 { id, slug, title, excerpt, content, author, date, language, coverImage, tags[] }
@@ -289,32 +291,37 @@ getActiveAnnouncements() → Announcement[]
 
 ## 9. Folder Structure
 
+The project uses a `src/` directory layout. `app/`, `components/`, and `lib/` all live under `src/`. `data/` lives at the project root (it is content, not source code).
+
 ```
 /
 ├── src/
-│   └── app/
-│       ├── layout.tsx
-│       ├── page.tsx
-│       ├── languages/
-│       │   ├── page.tsx
-│       │   └── [slug]/page.tsx
-│       ├── articles/
-│       │   ├── page.tsx
-│       │   └── [slug]/page.tsx
-│       ├── members/page.tsx
-│       ├── timeline/page.tsx
-│       └── events/
-│           ├── page.tsx
-│           └── [id]/gallery/page.tsx
-├── components/
-│   ├── layout/
-│   ├── home/
-│   ├── languages/
-│   ├── members/
-│   ├── articles/
-│   ├── timeline/
-│   ├── events/
-│   └── ui/
+│   ├── app/
+│   │   ├── layout.tsx
+│   │   ├── page.tsx
+│   │   ├── languages/
+│   │   │   ├── page.tsx
+│   │   │   └── [slug]/page.tsx
+│   │   ├── articles/
+│   │   │   ├── page.tsx
+│   │   │   └── [slug]/page.tsx
+│   │   ├── members/page.tsx
+│   │   ├── timeline/page.tsx
+│   │   └── events/
+│   │       ├── page.tsx
+│   │       └── [id]/gallery/page.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   ├── home/
+│   │   ├── languages/
+│   │   ├── members/
+│   │   ├── articles/
+│   │   ├── timeline/
+│   │   ├── events/
+│   │   └── ui/
+│   └── lib/
+│       ├── types.ts
+│       └── data.ts
 ├── data/
 │   ├── languages.json
 │   ├── members.json
@@ -323,9 +330,6 @@ getActiveAnnouncements() → Announcement[]
 │   ├── events.json
 │   ├── announcements.json
 │   └── gallery.json
-├── lib/
-│   ├── types.ts
-│   └── data.ts
 └── public/
     ├── flc-logo-removebg.png
     └── images/
