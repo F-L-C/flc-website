@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @theme {
   --color-primary: #145a62;
@@ -32,4 +33,9 @@ h1, h2, h3, h4 {
 :focus-visible {
   outline: 2px solid #145a62;
   outline-offset: 2px;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
