@@ -1,20 +1,17 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { gsap } from 'gsap'
 import Link from 'next/link'
 import type { Language } from '@/lib/types'
 
-interface Props {
-  languages: Language[]
-}
-
-export default function LanguageSpotlight({ languages }: Props) {
+export default function LanguageSpotlight({ languages }: { languages: Language[] }) {
   const [current, setCurrent] = useState(0)
   const trackRef = useRef<HTMLDivElement>(null)
+  const currentRef = useRef(0)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-  const goTo = (index: number) => {
+  const goTo = useCallback((index: number) => {
     const track = trackRef.current
     if (!track) return
     gsap.to(track, {
@@ -22,23 +19,29 @@ export default function LanguageSpotlight({ languages }: Props) {
       duration: 0.6,
       ease: 'power2.inOut',
     })
+    currentRef.current = index
     setCurrent(index)
-  }
+  }, [])
+
+  const startInterval = useCallback(() => {
+    if (intervalRef.current) clearInterval(intervalRef.current)
+    intervalRef.current = setInterval(() => {
+      const next = (currentRef.current + 1) % languages.length
+      goTo(next)
+    }, 4000)
+  }, [languages.length, goTo])
 
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrent(prev => {
-        const next = (prev + 1) % languages.length
-        goTo(next)
-        return next
-      })
-    }, 4000)
-
+    startInterval()
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [languages.length])
+  }, [startInterval])
+
+  const handleDotClick = (i: number) => {
+    goTo(i)
+    startInterval() // reset timer on manual nav
+  }
 
   return (
     <section className="bg-primary text-white overflow-hidden">
@@ -79,10 +82,10 @@ export default function LanguageSpotlight({ languages }: Props) {
         {languages.map((_, i) => (
           <button
             key={i}
-            onClick={() => goTo(i)}
+            onClick={() => handleDotClick(i)}
             aria-label={`Go to slide ${i + 1}`}
-            className={`w-2 h-2 rounded-full transition-colors ${
-              i === current ? 'bg-white' : 'bg-white/30'
+            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              i === current ? 'bg-white scale-125' : 'bg-white/30 hover:bg-white/60'
             }`}
           />
         ))}
