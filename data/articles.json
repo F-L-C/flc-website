@@ -8,8 +8,12 @@
     "author": "priya-nair",
     "date": "2026-02-10",
     "language": "spanish",
-    "coverImage": "/images/articles/why-spanish-is-the-perfect-first-language.jpg",
-    "tags": ["spanish", "beginners", "tips"]
+    "coverImage": "/sample-image.png",
+    "tags": [
+      "spanish",
+      "beginners",
+      "tips"
+    ]
   },
   {
     "id": "art-2",
@@ -20,8 +24,12 @@
     "author": "aisha-khan",
     "date": "2026-01-28",
     "language": "french",
-    "coverImage": "/images/articles/the-french-connection.jpg",
-    "tags": ["french", "etymology", "history"]
+    "coverImage": "/sample-image.png",
+    "tags": [
+      "french",
+      "etymology",
+      "history"
+    ]
   },
   {
     "id": "art-3",
@@ -32,8 +40,12 @@
     "author": "arjun-mehta",
     "date": "2026-03-05",
     "language": "japanese",
-    "coverImage": "/images/articles/three-writing-systems.jpg",
-    "tags": ["japanese", "writing", "kanji"]
+    "coverImage": "/sample-image.png",
+    "tags": [
+      "japanese",
+      "writing",
+      "kanji"
+    ]
   },
   {
     "id": "art-4",
@@ -44,8 +56,12 @@
     "author": "rohan-desai",
     "date": "2026-02-20",
     "language": "german",
-    "coverImage": "/images/articles/german-grammar.jpg",
-    "tags": ["german", "grammar", "tips"]
+    "coverImage": "/sample-image.png",
+    "tags": [
+      "german",
+      "grammar",
+      "tips"
+    ]
   },
   {
     "id": "art-5",
@@ -56,7 +72,11 @@
     "author": "tanvi-sharma",
     "date": "2026-03-15",
     "language": "italian",
-    "coverImage": "/images/articles/italian-music.jpg",
-    "tags": ["italian", "culture", "phonetics"]
+    "coverImage": "/sample-image.png",
+    "tags": [
+      "italian",
+      "culture",
+      "phonetics"
+    ]
   }
 ]

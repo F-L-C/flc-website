@@ -5,7 +5,7 @@
     "month": "August",
     "title": "Club Founded",
     "description": "The Foreign Language Club was established at MITAOE by a group of five students passionate about Spanish and French. The founding meeting had 12 attendees.",
-    "image": "/images/timeline/founding.jpg"
+    "image": "/sample-image.png"
   },
   {
     "id": "tl-2",
@@ -21,14 +21,14 @@
     "month": "March",
     "title": "Japanese Cohort Launched",
     "description": "Growing interest in Japanese culture and anime led to the formation of the Japanese cohort, the club's first non-European language group.",
-    "image": "/images/timeline/japanese-launch.jpg"
+    "image": "/sample-image.png"
   },
   {
     "id": "tl-4",
     "year": 2019,
     "month": "September",
     "title": "First DELF Certification Success",
-    "description": "Two club members passed the DELF B1 French certification — the first external certifications achieved by FLC members.",
+    "description": "Two club members passed the DELF B1 French certification \u00e2\u20ac\u201d the first external certifications achieved by FLC members.",
     "image": null
   },
   {
@@ -45,7 +45,7 @@
     "month": "January",
     "title": "German Cohort Launched",
     "description": "Inspired by the DAAD scholarship opportunities, a group of engineering students formed the German cohort to learn the language of engineering.",
-    "image": "/images/timeline/german-launch.jpg"
+    "image": "/sample-image.png"
   },
   {
     "id": "tl-7",
@@ -61,15 +61,15 @@
     "month": "August",
     "title": "Italian Cohort Launched",
     "description": "The Italian cohort was launched, completing the club's focus on the five major European languages alongside Japanese.",
-    "image": "/images/timeline/italian-launch.jpg"
+    "image": "/sample-image.png"
   },
   {
     "id": "tl-9",
     "year": 2024,
     "month": "February",
     "title": "Reached 100 Active Members",
-    "description": "FLC crossed 100 active members — a milestone celebrated with a multilingual cultural night featuring all five language cohorts.",
-    "image": "/images/timeline/100-members.jpg"
+    "description": "FLC crossed 100 active members \u00e2\u20ac\u201d a milestone celebrated with a multilingual cultural night featuring all five language cohorts.",
+    "image": "/sample-image.png"
   },
   {
     "id": "tl-10",

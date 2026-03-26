@@ -1,30 +1,66 @@
 [
   {
     "id": "gallery-1",
-    "title": "Italian Film Night — February 2026",
+    "title": "Italian Film Night \u00e2\u20ac\u201d February 2026",
     "date": "2026-02-14",
     "event": "evt-3",
     "images": [
-      { "src": "/images/events/gallery/italian-film-night-1.jpg", "caption": "Members gathering before the screening" },
-      { "src": "/images/events/gallery/italian-film-night-2.jpg", "caption": "Cinema Paradiso projected on the big screen" },
-      { "src": "/images/events/gallery/italian-film-night-3.jpg", "caption": "Post-film discussion led by Aisha" },
-      { "src": "/images/events/gallery/italian-film-night-4.jpg", "caption": "Italian snacks prepared by club members" },
-      { "src": "/images/events/gallery/italian-film-night-5.jpg", "caption": "Q&A about Italian cinema history" },
-      { "src": "/images/events/gallery/italian-film-night-6.jpg", "caption": "Group photo at the end of the evening" }
+      {
+        "src": "/sample-image.png",
+        "caption": "Members gathering before the screening"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Cinema Paradiso projected on the big screen"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Post-film discussion led by Aisha"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Italian snacks prepared by club members"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Q&A about Italian cinema history"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Group photo at the end of the evening"
+      }
     ]
   },
   {
     "id": "gallery-2",
-    "title": "German Stammtisch — January 2026",
+    "title": "German Stammtisch \u00e2\u20ac\u201d January 2026",
     "date": "2026-01-18",
     "event": "evt-4",
     "images": [
-      { "src": "/images/events/gallery/stammtisch-1.jpg", "caption": "Rohan leading a conversation exercise" },
-      { "src": "/images/events/gallery/stammtisch-2.jpg", "caption": "Members practicing German greetings" },
-      { "src": "/images/events/gallery/stammtisch-3.jpg", "caption": "Flashcard activity for German cases" },
-      { "src": "/images/events/gallery/stammtisch-4.jpg", "caption": "Group conversation in German" },
-      { "src": "/images/events/gallery/stammtisch-5.jpg", "caption": "German cultural trivia round" },
-      { "src": "/images/events/gallery/stammtisch-6.jpg", "caption": "End-of-session group photo" }
+      {
+        "src": "/sample-image.png",
+        "caption": "Rohan leading a conversation exercise"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Members practicing German greetings"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Flashcard activity for German cases"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "Group conversation in German"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "German cultural trivia round"
+      },
+      {
+        "src": "/sample-image.png",
+        "caption": "End-of-session group photo"
+      }
     ]
   }
 ]
