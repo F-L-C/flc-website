@@ -24,7 +24,7 @@ export default function Button({
   const base =
     'relative inline-flex items-center justify-center px-6 py-3 text-sm font-body font-semibold rounded-md transition-colors duration-200 overflow-hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2'
   const variants = {
-    primary: 'bg-primary text-white hover:bg-accent',
+    primary: 'btn-clip bg-primary text-white hover:bg-accent',
     outline: 'border-2 border-primary text-primary hover:bg-primary hover:text-white',
   }
   const classes = `${base} ${variants[variant]} ${className}`

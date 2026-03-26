@@ -35,7 +35,50 @@ h1, h2, h3, h4 {
   outline-offset: 2px;
 }
 
-@keyframes ticker {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* ── Announcement ticker ── */
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation: ticker-scroll 30s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* ── Button clip-path fill from bottom ── */
+.btn-clip {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+.btn-clip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.3s ease;
+  z-index: -1;
+}
+.btn-clip:hover::before {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ── Member card 3D flip ── */
+.member-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.member-card:hover .member-card-inner {
+  transform: rotateY(180deg);
+}
+.member-card-front,
+.member-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.member-card-back {
+  transform: rotateY(180deg);
 }
