@@ -1,6 +1,10 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
+import Navbar from '@/components/layout/Navbar'
+import Footer from '@/components/layout/Footer'
+import SmoothScroll from '@/components/layout/SmoothScroll'
+import PageTransition from '@/components/layout/PageTransition'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -24,7 +28,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
-        {children}
+        <SmoothScroll>
+          <Navbar />
+          <PageTransition>
+            <main className="flex-1">{children}</main>
+          </PageTransition>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   )
