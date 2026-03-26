@@ -57,7 +57,7 @@ All content lives in `/data/*.json`. Pages never import JSON directly — they u
 
 ### JSON Files
 
-**`languages.json`** (6 entries: Spanish, French, Japanese, Arabic, Mandarin, German)
+**`languages.json`** (5 entries: Spanish, French, Japanese, German, Italian)
 ```ts
 { id, name, slug, nativeScript, flag, tagline, about,
   facts[],
@@ -73,7 +73,7 @@ All content lives in `/data/*.json`. Pages never import JSON directly — they u
 
 The **featured member** shown in the Highlights Grid is always the member whose `role` is `"President"`. No separate `featured` flag needed — the rule is hardcoded in `HighlightsGrid.tsx`.
 
-**`articles.json`** (6 entries, one per language)
+**`articles.json`** (5 entries, one per language)
 ```ts
 { id, slug, title, excerpt, content, author, date, language, coverImage, tags[] }
 // content: markdown string, author: member id
@@ -241,7 +241,7 @@ getActiveAnnouncements() → Announcement[]
 
 ### Three.js (hero only)
 - `ScriptParticles.tsx` — dynamic import, `ssr: false`
-- Instanced plane meshes, each displaying one Unicode glyph (Arabic: ع ب ت, Japanese: 語 学 習, Hindi: भ ा ष, Greek: λ ό γ)
+- Instanced plane meshes, each displaying one Unicode glyph from the club's languages (Japanese: 語 学 習, Spanish: á é ñ, French: è â ç, German: ü ö ä, Italian: à è ì)
 - Slow random drift + gentle Y-axis rotation per particle
 - Mouse parallax: particles shift subtly toward cursor
 - Color: `#145a62` at 15–25% opacity
