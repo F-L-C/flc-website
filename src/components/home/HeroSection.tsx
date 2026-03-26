@@ -1,23 +1,58 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+import { motion } from 'framer-motion'
 import Button from '@/components/ui/Button'
+
+const ScriptParticles = dynamic(() => import('./ScriptParticles'), { ssr: false })
+
+const fadeUp = {
+  initial: { opacity: 0, y: 30 },
+  animate: { opacity: 1, y: 0 },
+}
 
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-muted">
-      {/* ScriptParticles (Three.js) mounted here in Phase 3 */}
+      <ScriptParticles />
       <div className="relative z-10 text-center px-6 max-w-3xl mx-auto">
-        <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">
+        <motion.p
+          variants={fadeUp}
+          initial="initial"
+          animate="animate"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4"
+        >
           MIT Academy of Engineering, Alandi
-        </p>
-        <h1 className="font-heading text-6xl md:text-8xl font-bold text-text-dark leading-tight">
+        </motion.p>
+        <motion.h1
+          variants={fadeUp}
+          initial="initial"
+          animate="animate"
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="font-heading text-6xl md:text-8xl font-bold text-text-dark leading-tight"
+        >
           Foreign<br />Language<br />Club
-        </h1>
-        <p className="mt-6 font-body text-xl text-text-dark/70">
+        </motion.h1>
+        <motion.p
+          variants={fadeUp}
+          initial="initial"
+          animate="animate"
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="mt-6 font-body text-xl text-text-dark/70"
+        >
           Life Long Language Learning
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4 justify-center">
+        </motion.p>
+        <motion.div
+          variants={fadeUp}
+          initial="initial"
+          animate="animate"
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-10 flex flex-wrap gap-4 justify-center"
+        >
           <Button href="/languages">Explore Languages</Button>
           <Button href="/members" variant="outline">Meet the Club</Button>
-        </div>
+        </motion.div>
       </div>
     </section>
   )
