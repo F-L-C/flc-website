@@ -1,0 +1,68 @@
+[
+  {
+    "id": "evt-1",
+    "title": "Spring Language Fair 2026",
+    "date": "2026-04-12",
+    "time": "10:00 AM",
+    "location": "MITAOE Amphitheatre",
+    "description": "Our biggest event of the year — five language stations, live performances, cultural food stalls, and a flagship language quiz competition open to all students.",
+    "type": "Cultural Night",
+    "coverImage": "/images/events/spring-language-fair-2026.jpg",
+    "gallery": []
+  },
+  {
+    "id": "evt-2",
+    "title": "JLPT Preparation Workshop",
+    "date": "2026-04-25",
+    "time": "2:00 PM",
+    "location": "Room 204, Main Building",
+    "description": "Intensive preparation session for JLPT N5 and N4 candidates. Covers grammar patterns, vocabulary strategies, and mock listening exercises.",
+    "type": "Workshop",
+    "coverImage": "/images/events/jlpt-prep-2026.jpg",
+    "gallery": []
+  },
+  {
+    "id": "evt-3",
+    "title": "Italian Film Night",
+    "date": "2026-02-14",
+    "time": "6:30 PM",
+    "location": "Seminar Hall B",
+    "description": "A screening of Cinema Paradiso with live discussion on Italian cinema, culture, and the evolution of the Italian language in film.",
+    "type": "Cultural Night",
+    "coverImage": "/images/events/italian-film-night.jpg",
+    "gallery": ["gallery-1"]
+  },
+  {
+    "id": "evt-4",
+    "title": "German Stammtisch",
+    "date": "2026-01-18",
+    "time": "4:00 PM",
+    "location": "FLC Room, 3rd Floor",
+    "description": "Monthly informal German conversation table — all levels welcome. No preparation needed, just show up and practice!",
+    "type": "Social",
+    "coverImage": "/images/events/german-stammtisch.jpg",
+    "gallery": ["gallery-2"]
+  },
+  {
+    "id": "evt-5",
+    "title": "DELF B1 Certification Talk",
+    "date": "2025-11-22",
+    "time": "3:00 PM",
+    "location": "Room 101, Main Building",
+    "description": "Former DELF candidates from MITAOE share their preparation strategies, resources, and exam experience for the B1 French certification.",
+    "type": "Talk",
+    "coverImage": "/images/events/delf-talk.jpg",
+    "gallery": []
+  },
+  {
+    "id": "evt-6",
+    "title": "FLC Annual Talent Show",
+    "date": "2025-10-10",
+    "time": "5:00 PM",
+    "location": "MITAOE Auditorium",
+    "description": "Members performed songs, poems, skits, and speeches in their target languages. Our most-attended event of 2025.",
+    "type": "Cultural Night",
+    "coverImage": "/images/events/talent-show-2025.jpg",
+    "gallery": []
+  }
+]

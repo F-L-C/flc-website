@@ -1,0 +1,167 @@
+[
+  {
+    "id": "spanish",
+    "name": "Spanish",
+    "slug": "spanish",
+    "nativeScript": "Español",
+    "flag": "🇪🇸",
+    "tagline": "The language of passion, poetry, and over 500 million speakers.",
+    "about": "Spanish is a Romance language that originated in the Iberian Peninsula. With over 500 million native speakers across 20+ countries, it is the second most spoken language in the world by native speakers. Its rich literary tradition spans centuries, from Cervantes to García Márquez.",
+    "facts": [
+      "Spanish is the official language of 20 countries.",
+      "It is the second most studied language in the world after English.",
+      "Spanish has two genders for nouns: masculine and feminine.",
+      "The Real Academia Española has regulated the Spanish language since 1713.",
+      "Spanish-speaking countries produce some of the world's most celebrated literature."
+    ],
+    "studyMaterial": [
+      { "title": "Duolingo Spanish", "type": "App", "link": "https://duolingo.com", "description": "Gamified daily Spanish lessons for beginners." },
+      { "title": "Dreaming Spanish", "type": "YouTube", "link": "https://youtube.com/@DreamingSpanish", "description": "Comprehensible input videos from beginner to advanced." },
+      { "title": "Short Stories in Spanish", "type": "Book", "link": "#", "description": "Bilingual short stories for intermediate learners by Olly Richards." },
+      { "title": "SpanishDict", "type": "Website", "link": "https://spanishdict.com", "description": "Dictionary, conjugator, and grammar reference all in one." }
+    ],
+    "scholarships": [
+      { "title": "ICCR Spanish Language Scholarship", "description": "Government of India scholarship for Spanish language studies abroad.", "link": "#", "deadline": "March 31, 2026" },
+      { "title": "Instituto Cervantes Grant", "description": "Grants for Hindi-speaking students to study Spanish culture and language.", "link": "#", "deadline": "June 15, 2026" }
+    ],
+    "quizzes": [
+      { "question": "How do you say 'Good morning' in Spanish?", "options": ["Buenos días", "Buenas noches", "Buenas tardes", "Hola"], "answer": "Buenos días" },
+      { "question": "Which country has the most Spanish speakers?", "options": ["Mexico", "Spain", "Colombia", "Argentina"], "answer": "Mexico" },
+      { "question": "What is the Spanish word for 'library'?", "options": ["Librería", "Biblioteca", "Libro", "Librero"], "answer": "Biblioteca" },
+      { "question": "How many letters are in the Spanish alphabet?", "options": ["26", "27", "28", "25"], "answer": "27" },
+      { "question": "What does 'Mucho gusto' mean?", "options": ["Thank you very much", "Nice to meet you", "You're welcome", "Goodbye"], "answer": "Nice to meet you" }
+    ]
+  },
+  {
+    "id": "french",
+    "name": "French",
+    "slug": "french",
+    "nativeScript": "Français",
+    "flag": "🇫🇷",
+    "tagline": "The language of diplomacy, art, and gastronomy.",
+    "about": "French is a Romance language spoken by approximately 300 million people across 5 continents. It is an official language of 29 countries and one of the six official languages of the United Nations. French culture has deeply influenced art, cuisine, fashion, and philosophy worldwide.",
+    "facts": [
+      "French is an official language in 29 countries — more than any other language.",
+      "About 45% of modern English words have French origins.",
+      "French was the international language of diplomacy until the 20th century.",
+      "The Académie française, founded in 1635, is the official authority on the French language.",
+      "French is the fastest-growing language in Africa by number of speakers."
+    ],
+    "studyMaterial": [
+      { "title": "Babbel French", "type": "App", "link": "https://babbel.com", "description": "Structured lessons focused on conversational French." },
+      { "title": "Français avec Pierre", "type": "YouTube", "link": "https://youtube.com/@francaisavecpierre", "description": "Clear explanations of French grammar and vocabulary." },
+      { "title": "Le Petit Prince", "type": "Book", "link": "#", "description": "Antoine de Saint-Exupéry's classic — perfect for intermediate readers." },
+      { "title": "TV5Monde", "type": "Website", "link": "https://tv5monde.com/langue-francaise", "description": "Free French language learning resources from a global broadcaster." }
+    ],
+    "scholarships": [
+      { "title": "French Government Excellence Scholarship", "description": "Full scholarship for Indian students to pursue higher education in France.", "link": "#", "deadline": "January 31, 2027" },
+      { "title": "Alliance Française Grant", "description": "Partial scholarship for DELF/DALF certification courses.", "link": "#", "deadline": "April 30, 2026" }
+    ],
+    "quizzes": [
+      { "question": "What does 'Bonjour' mean?", "options": ["Goodbye", "Good morning/Hello", "Good night", "See you soon"], "answer": "Good morning/Hello" },
+      { "question": "Which language family does French belong to?", "options": ["Germanic", "Slavic", "Romance", "Celtic"], "answer": "Romance" },
+      { "question": "How do you say 'water' in French?", "options": ["Eau", "Feu", "Air", "Terre"], "answer": "Eau" },
+      { "question": "Which country has the most French speakers?", "options": ["France", "Belgium", "DR Congo", "Canada"], "answer": "DR Congo" },
+      { "question": "What is the French word for 'book'?", "options": ["Buch", "Livre", "Libro", "Liber"], "answer": "Livre" }
+    ]
+  },
+  {
+    "id": "japanese",
+    "name": "Japanese",
+    "slug": "japanese",
+    "nativeScript": "日本語",
+    "flag": "🇯🇵",
+    "tagline": "A language of precision, poetry, and three writing systems.",
+    "about": "Japanese is spoken by approximately 125 million people, primarily in Japan. It uses three writing systems: hiragana, katakana, and kanji. Japanese culture — from anime and manga to cuisine and technology — has made the language increasingly popular worldwide among learners of all ages.",
+    "facts": [
+      "Japanese has three writing systems used simultaneously: hiragana, katakana, and kanji.",
+      "There are over 50,000 kanji characters, though about 2,000 are used in daily life.",
+      "Japanese has no plural forms — context determines singular or plural.",
+      "Honorific speech (keigo) changes verb forms and vocabulary based on social hierarchy.",
+      "Japan has the highest density of vending machines in the world — over 5 million!"
+    ],
+    "studyMaterial": [
+      { "title": "Genki Textbook Series", "type": "Book", "link": "#", "description": "The gold standard beginner-to-intermediate Japanese textbook used in universities worldwide." },
+      { "title": "WaniKani", "type": "Website", "link": "https://wanikani.com", "description": "SRS-based kanji and vocabulary learning platform." },
+      { "title": "JapanesePod101", "type": "YouTube", "link": "https://youtube.com/@japanesepod101", "description": "Video lessons from absolute beginner to advanced." },
+      { "title": "Anki", "type": "App", "link": "https://apps.ankiweb.net", "description": "Spaced-repetition flashcard app — essential for kanji memorization." }
+    ],
+    "scholarships": [
+      { "title": "MEXT Japanese Government Scholarship", "description": "Fully-funded scholarship by the Japanese government for undergraduate and graduate study in Japan.", "link": "#", "deadline": "May 15, 2026" },
+      { "title": "Japan Foundation Language Fellowship", "description": "Fellowship for intensive Japanese language training at institutions in Japan.", "link": "#", "deadline": "February 28, 2027" }
+    ],
+    "quizzes": [
+      { "question": "What does 'ありがとう' (Arigatou) mean?", "options": ["Hello", "Goodbye", "Thank you", "Sorry"], "answer": "Thank you" },
+      { "question": "How many hiragana characters are there?", "options": ["26", "46", "52", "64"], "answer": "46" },
+      { "question": "What is the Japanese word for 'mountain'?", "options": ["川 (Kawa)", "山 (Yama)", "海 (Umi)", "空 (Sora)"], "answer": "山 (Yama)" },
+      { "question": "Which writing system is used for foreign loanwords in Japanese?", "options": ["Hiragana", "Kanji", "Katakana", "Romaji"], "answer": "Katakana" },
+      { "question": "What does 'Konnichiwa' mean?", "options": ["Good morning", "Good evening", "Hello / Good afternoon", "Goodbye"], "answer": "Hello / Good afternoon" }
+    ]
+  },
+  {
+    "id": "german",
+    "name": "German",
+    "slug": "german",
+    "nativeScript": "Deutsch",
+    "flag": "🇩🇪",
+    "tagline": "The language of thinkers, engineers, and compound words.",
+    "about": "German is spoken by approximately 100 million native speakers across Germany, Austria, Switzerland, and other countries. It is the most widely spoken native language in the European Union. German is renowned for its compound words, grammatical precision, and its central role in philosophy, science, and engineering.",
+    "facts": [
+      "German is famous for extremely long compound words — 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz' is a real word.",
+      "German has three grammatical genders: masculine, feminine, and neuter.",
+      "About 26% of English words have Germanic roots.",
+      "German is the most widely spoken native language in the European Union.",
+      "Germany is the world's second-largest book market after the US."
+    ],
+    "studyMaterial": [
+      { "title": "Deutsche Welle Learn German", "type": "Website", "link": "https://dw.com/en/learn-german/s-2055", "description": "Free, high-quality German lessons from Germany's international broadcaster." },
+      { "title": "Nicos Weg", "type": "YouTube", "link": "https://youtube.com/@deutschmitmarija", "description": "A narrative video course following a character through daily German life." },
+      { "title": "Pimsleur German", "type": "App", "link": "https://pimsleur.com", "description": "Audio-focused language learning — ideal for pronunciation." },
+      { "title": "Hammer's German Grammar", "type": "Book", "link": "#", "description": "The definitive reference grammar for serious German learners." }
+    ],
+    "scholarships": [
+      { "title": "DAAD Scholarship", "description": "Germany's most prestigious scholarship for international students — covers tuition, living expenses, and health insurance.", "link": "#", "deadline": "October 15, 2026" },
+      { "title": "Goethe-Institut Language Scholarship", "description": "Scholarship for intensive German language courses at Goethe-Institut centers.", "link": "#", "deadline": "March 1, 2027" }
+    ],
+    "quizzes": [
+      { "question": "How do you say 'Thank you' in German?", "options": ["Bitte", "Danke", "Entschuldigung", "Gern geschehen"], "answer": "Danke" },
+      { "question": "How many grammatical genders does German have?", "options": ["2", "3", "4", "1"], "answer": "3" },
+      { "question": "What does 'Weltanschauung' mean?", "options": ["World travel", "Worldview / philosophy of life", "World language", "World heritage"], "answer": "Worldview / philosophy of life" },
+      { "question": "Which country has the most native German speakers?", "options": ["Austria", "Switzerland", "Germany", "Luxembourg"], "answer": "Germany" },
+      { "question": "What is the German word for 'school'?", "options": ["Schule", "Schal", "Schloss", "Schiff"], "answer": "Schule" }
+    ]
+  },
+  {
+    "id": "italian",
+    "name": "Italian",
+    "slug": "italian",
+    "nativeScript": "Italiano",
+    "flag": "🇮🇹",
+    "tagline": "The language of art, opera, cuisine, and la dolce vita.",
+    "about": "Italian is spoken by approximately 85 million people worldwide and is the official language of Italy, San Marino, and one of the official languages of Switzerland. As the closest modern language to Latin, Italian is considered one of the most musical and beautiful languages in the world, with a rich heritage in art, music, and literature.",
+    "facts": [
+      "Italian is the closest living language to Latin.",
+      "Italian is the official language of classical music — terms like piano, forte, and allegro are all Italian.",
+      "Italy has more UNESCO World Heritage Sites than any other country.",
+      "The Italian alphabet has only 21 letters — it lacks J, K, W, X, and Y.",
+      "Pizza, pasta, and espresso are Italian words adopted globally."
+    ],
+    "studyMaterial": [
+      { "title": "Italiano con Elisa", "type": "YouTube", "link": "https://youtube.com/@italianoconelisa", "description": "Entertaining grammar and vocabulary lessons from a native speaker." },
+      { "title": "Assimil Italian", "type": "Book", "link": "#", "description": "The classic self-study method using natural dialogues and progressive learning." },
+      { "title": "Clozemaster", "type": "App", "link": "https://clozemaster.com", "description": "Context-based vocabulary practice with thousands of Italian sentences." },
+      { "title": "RAI Learn Italian", "type": "Website", "link": "https://rai.it", "description": "Free Italian learning resources from Italy's public broadcasting service." }
+    ],
+    "scholarships": [
+      { "title": "Italian Government Scholarship (MAECI)", "description": "Full scholarship from the Italian Ministry of Foreign Affairs for study, research, and language courses in Italy.", "link": "#", "deadline": "February 10, 2027" },
+      { "title": "Società Dante Alighieri Grant", "description": "Scholarship for Italian language certification courses (PLIDA) offered in India.", "link": "#", "deadline": "September 30, 2026" }
+    ],
+    "quizzes": [
+      { "question": "How do you say 'Good evening' in Italian?", "options": ["Buongiorno", "Buona sera", "Buona notte", "Ciao"], "answer": "Buona sera" },
+      { "question": "Which language is Italian closest to?", "options": ["Spanish", "French", "Latin", "Portuguese"], "answer": "Latin" },
+      { "question": "What does 'Grazie' mean?", "options": ["Please", "Goodbye", "Thank you", "Hello"], "answer": "Thank you" },
+      { "question": "How many letters are in the Italian alphabet?", "options": ["26", "21", "23", "24"], "answer": "21" },
+      { "question": "What is the Italian word for 'beautiful'?", "options": ["Bello", "Bravo", "Bene", "Buono"], "answer": "Bello" }
+    ]
+  }
+]

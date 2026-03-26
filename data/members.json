@@ -1,0 +1,90 @@
+[
+  {
+    "id": "tanvi-sharma",
+    "name": "Tanvi Sharma",
+    "photo": "/images/members/tanvi-sharma.jpg",
+    "gifPhoto": "/images/members/tanvi-sharma.gif",
+    "role": "President",
+    "languages": ["french", "italian"],
+    "bio": "Tanvi has been studying French since high school and picked up Italian during the pandemic. She leads the club with a focus on cultural exchange and making language learning fun for everyone.",
+    "funFact": "She once watched an entire French film series without subtitles and understood 90% of it.",
+    "joinedYear": 2022
+  },
+  {
+    "id": "arjun-mehta",
+    "name": "Arjun Mehta",
+    "photo": "/images/members/arjun-mehta.jpg",
+    "gifPhoto": "/images/members/arjun-mehta.gif",
+    "role": "Secretary",
+    "languages": ["japanese"],
+    "bio": "Arjun started learning Japanese out of love for anime and ended up becoming obsessed with the writing system. He manages club communications and events.",
+    "funFact": "He can write his name in kanji, hiragana, and katakana in under 10 seconds.",
+    "joinedYear": 2022
+  },
+  {
+    "id": "priya-nair",
+    "name": "Priya Nair",
+    "photo": "/images/members/priya-nair.jpg",
+    "gifPhoto": "/images/members/priya-nair.gif",
+    "role": "Language Lead",
+    "languages": ["spanish"],
+    "bio": "Priya leads the Spanish cohort and organizes weekly conversation sessions. She is passionate about Latin American culture and cuisine.",
+    "funFact": "She has memorized the lyrics to over 50 Spanish songs.",
+    "joinedYear": 2023
+  },
+  {
+    "id": "rohan-desai",
+    "name": "Rohan Desai",
+    "photo": "/images/members/rohan-desai.jpg",
+    "gifPhoto": "/images/members/rohan-desai.gif",
+    "role": "Language Lead",
+    "languages": ["german"],
+    "bio": "Rohan leads the German cohort and is preparing for his DAAD scholarship application. He finds German grammar logically satisfying.",
+    "funFact": "He can pronounce 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz' without pausing.",
+    "joinedYear": 2023
+  },
+  {
+    "id": "aisha-khan",
+    "name": "Aisha Khan",
+    "photo": "/images/members/aisha-khan.jpg",
+    "gifPhoto": "/images/members/aisha-khan.gif",
+    "role": "Language Lead",
+    "languages": ["french", "italian"],
+    "bio": "Aisha leads both the French and Italian cohorts, drawing on the similarities between the two Romance languages. She dreams of studying literature in Paris.",
+    "funFact": "She once confused her French and Italian accents mid-sentence and invented a new dialect.",
+    "joinedYear": 2022
+  },
+  {
+    "id": "siddharth-joshi",
+    "name": "Siddharth Joshi",
+    "photo": "/images/members/siddharth-joshi.jpg",
+    "gifPhoto": "/images/members/siddharth-joshi.gif",
+    "role": "General Member",
+    "languages": ["japanese"],
+    "bio": "Sid joined the club after his JLPT N5 success and now aims for N3. He loves how learning Japanese changed the way he thinks about structure and context.",
+    "funFact": "He has watched over 200 anime series — all in Japanese with Japanese subtitles.",
+    "joinedYear": 2024
+  },
+  {
+    "id": "meera-pillai",
+    "name": "Meera Pillai",
+    "photo": "/images/members/meera-pillai.jpg",
+    "gifPhoto": "/images/members/meera-pillai.gif",
+    "role": "General Member",
+    "languages": ["spanish", "french"],
+    "bio": "Meera is learning both Spanish and French simultaneously, fascinated by how similar yet distinct they are. She blogs about her language learning journey.",
+    "funFact": "She once accidentally ordered food in Spanish at a French restaurant and still got what she wanted.",
+    "joinedYear": 2024
+  },
+  {
+    "id": "dev-kulkarni",
+    "name": "Dev Kulkarni",
+    "photo": "/images/members/dev-kulkarni.jpg",
+    "gifPhoto": "/images/members/dev-kulkarni.gif",
+    "role": "General Member",
+    "languages": ["german"],
+    "bio": "Dev is a German learner who approaches the language like an engineer — breaking down grammar rules into systems and patterns. He built a custom Anki deck for German cases.",
+    "funFact": "He uses German as his phone language to immerse himself daily.",
+    "joinedYear": 2024
+  }
+]
