@@ -1,39 +1,49 @@
 'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
-import Tag from '@/components/ui/Tag'
+import { motion } from 'framer-motion'
 import type { Member } from '@/lib/types'
 
 export default function MemberCard({ member }: { member: Member }) {
+  const [hovered, setHovered] = useState(false)
+
   return (
-    <div className="group h-72 [perspective:1000px]">
-      <div className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+    <div
+      className="member-card relative h-80"
+      style={{ perspective: '1000px' }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <div className="member-card-inner relative w-full h-full">
         {/* Front */}
-        <div className="absolute inset-0 [backface-visibility:hidden] rounded-2xl overflow-hidden border border-muted">
-          <div className="relative w-full h-2/3">
+        <div className="member-card-front absolute inset-0 rounded-2xl overflow-hidden bg-white border border-primary/10 shadow-sm flex flex-col items-center justify-center p-6">
+          <div className="relative w-24 h-24 rounded-full overflow-hidden mb-3">
             <Image src={member.photo} alt={member.name} fill className="object-cover" />
           </div>
-          <div className="p-4 bg-white">
-            <h3 className="font-heading text-lg font-semibold text-text-dark">{member.name}</h3>
-            <p className="font-body text-sm text-text-dark/60">{member.role}</p>
-          </div>
+          <h3 className="font-heading text-xl font-semibold text-text-dark">{member.name}</h3>
+          <p className="font-body text-sm text-primary mt-1">{member.role}</p>
         </div>
 
         {/* Back */}
-        <div
-          className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl overflow-hidden border border-primary"
-          style={{ backgroundImage: `url(${member.gifPhoto})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-        >
-          <div className="absolute inset-0 bg-primary/80 p-5 flex flex-col justify-between">
-            <div>
-              <h3 className="font-heading text-lg font-bold text-white">{member.name}</h3>
-              <div className="flex flex-wrap gap-2 mt-2">
-                {member.languages.map(l => (
-                  <Tag key={l} label={l} className="border-white/40 text-white text-[10px]" />
-                ))}
-              </div>
+        <div className="member-card-back absolute inset-0 rounded-2xl overflow-hidden bg-primary text-white p-6">
+          <motion.div
+            animate={{ opacity: hovered ? 1 : 0 }}
+            transition={{ delay: hovered ? 0.3 : 0, duration: 0.25 }}
+            className="h-full flex flex-col justify-between"
+          >
+            <div className="relative w-16 h-16 rounded-full overflow-hidden mb-3">
+              <Image src={member.gifPhoto} alt={member.name} fill className="object-cover" />
             </div>
-            <p className="font-body text-sm text-white/80 italic">"{member.funFact}"</p>
-          </div>
+            <div>
+              <p className="text-xs uppercase tracking-widest text-white/60 mb-1">Languages</p>
+              <p className="text-sm font-body capitalize">{member.languages.join(', ')}</p>
+            </div>
+            <div>
+              <p className="text-xs uppercase tracking-widest text-white/60 mb-1">Fun Fact</p>
+              <p className="text-sm font-body italic">"{member.funFact}"</p>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>
