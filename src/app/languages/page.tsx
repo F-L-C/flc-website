@@ -16,7 +16,7 @@ export default function LanguagesPage() {
       <SectionHeading
         title="Our Languages"
         subtitle="Explore Spanish, French, Japanese, German, and Italian — with study materials, scholarships, and interactive quizzes."
-        centered
+        center
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
         {languages.map(language => (
