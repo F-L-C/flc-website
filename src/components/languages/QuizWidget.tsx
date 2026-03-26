@@ -1,5 +1,7 @@
 'use client'
+
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import type { QuizQuestion } from '@/lib/types'
 
 export default function QuizWidget({ questions }: { questions: QuizQuestion[] }) {
@@ -51,24 +53,54 @@ export default function QuizWidget({ questions }: { questions: QuizQuestion[] })
       <p className="font-body text-sm text-text-dark/50 mb-2">Question {current + 1} of {questions.length}</p>
       <p className="font-heading text-xl font-semibold text-text-dark mb-6">{q.question}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {q.options.map(option => {
-          let cls = 'w-full text-left px-4 py-3 rounded-lg border font-body text-sm transition-colors '
-          if (!selected) {
-            cls += 'border-muted bg-white hover:border-primary hover:text-primary'
-          } else if (option === q.answer) {
-            cls += 'border-green-500 bg-green-50 text-green-700 font-semibold'
-          } else if (option === selected) {
-            cls += 'border-red-400 bg-red-50 text-red-600'
-          } else {
-            cls += 'border-muted bg-white text-text-dark/40'
-          }
-          return (
-            <button key={option} onClick={() => handleAnswer(option)} className={cls} aria-label={option} disabled={!!selected}>
-              {option}
-            </button>
-          )
-        })}
+        {q.options.map(option => (
+          <motion.button
+            key={option}
+            onClick={() => handleAnswer(option)}
+            disabled={!!selected}
+            whileTap={{ scale: 0.97 }}
+            animate={
+              selected === null
+                ? {}
+                : option === q.answer
+                ? { scale: [1, 1.04, 1], backgroundColor: '#dcfce7' }
+                : option === selected
+                ? { scale: [1, 0.97, 1], backgroundColor: '#fee2e2' }
+                : {}
+            }
+            transition={{ duration: 0.3 }}
+            className={`w-full text-left px-4 py-3 rounded-lg border font-body text-sm transition-colors ${
+              selected === null
+                ? 'border-muted bg-white hover:border-primary hover:text-primary'
+                : option === q.answer
+                ? 'border-green-500 bg-green-50 text-green-700 font-semibold'
+                : option === selected
+                ? 'border-red-400 bg-red-50 text-red-600'
+                : 'border-muted bg-white text-text-dark/40'
+            }`}
+            aria-label={option}
+          >
+            {option}
+          </motion.button>
+        ))}
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className={`mt-3 text-sm font-body font-medium ${
+              selected === q.answer ? 'text-green-700' : 'text-red-700'
+            }`}
+          >
+            {selected === q.answer ? '✓ Correct!' : `✗ The answer is: ${q.answer}`}
+          </motion.p>
+        )}
+      </AnimatePresence>
+
       {selected && (
         <button onClick={handleNext} className="mt-6 px-6 py-3 bg-primary text-white rounded-md font-body font-semibold hover:bg-accent transition-colors">
           {current + 1 < questions.length ? 'Next →' : 'See Results'}
