@@ -1,7 +1,14 @@
+'use client'
+
+import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Tag from '@/components/ui/Tag'
 import type { Event, Article, Member } from '@/lib/types'
+
+gsap.registerPlugin(ScrollTrigger)
 
 interface Props {
   events: Event[]
@@ -10,13 +17,40 @@ interface Props {
 }
 
 export default function HighlightsGrid({ events, articles, featuredMember }: Props) {
+  const gridRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const cards = grid.querySelectorAll('[data-card]')
+    gsap.set(cards, { opacity: 0, y: 40 })
+
+    ScrollTrigger.create({
+      trigger: grid,
+      start: 'top 80%',
+      onEnter: () => {
+        gsap.to(cards, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power2.out',
+        })
+      },
+    })
+
+    return () => ScrollTrigger.getAll().forEach(t => t.kill())
+  }, [])
+
   return (
     <section className="max-w-7xl mx-auto px-6 py-20">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Recent Events — span 1 col each */}
+      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* Recent Events */}
         {events.slice(0, 2).map(event => (
           <Link
             key={event.id}
+            data-card
             href="/events"
             className="group relative overflow-hidden rounded-2xl bg-muted border border-muted hover:border-primary transition-colors"
           >
@@ -32,7 +66,7 @@ export default function HighlightsGrid({ events, articles, featuredMember }: Pro
         ))}
 
         {/* Featured Member */}
-        <div className="rounded-2xl bg-primary text-white p-6 flex flex-col justify-between">
+        <div data-card className="rounded-2xl bg-primary text-white p-6 flex flex-col justify-between">
           <div>
             <p className="text-xs uppercase tracking-widest text-white/60 mb-2">Featured Member</p>
             <h3 className="font-heading text-2xl font-bold">{featuredMember.name}</h3>
@@ -51,6 +85,7 @@ export default function HighlightsGrid({ events, articles, featuredMember }: Pro
         {articles.slice(0, 3).map(article => (
           <Link
             key={article.id}
+            data-card
             href={`/articles/${article.slug}`}
             className="group rounded-2xl bg-white border border-muted hover:border-primary transition-colors p-5"
           >
