@@ -36,13 +36,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
-        <SmoothScroll>
-          <Navbar />
-          <PageTransition>
-            <main className="flex-1">{children}</main>
-          </PageTransition>
-          <Footer />
-        </SmoothScroll>
+        <SmoothScroll />
+        <Navbar />
+        <PageTransition>
+          <main className="flex-1">{children}</main>
+        </PageTransition>
+        <Footer />
       </body>
     </html>
   )
