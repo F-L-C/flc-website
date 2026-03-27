@@ -46,7 +46,7 @@ export default function EasterEggs() {
         }
         return
       }
-      if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+      if (e.key.length === 1 && /[a-zA-Z0-9]/.test(e.key)) {
         textBufRef.current = (textBufRef.current + e.key).slice(-10)
         if (!stickerCoolingRef.current && matchesParth(textBufRef.current)) {
           stickerCoolingRef.current = true
@@ -77,7 +77,7 @@ export default function EasterEggs() {
         endTilt: Math.random() * 24 - 12,
         duration: 3.2 + Math.random() * 1.8,
         delay: i * 0.045,
-        travel: vh + 80 + Math.random() * 60,
+        travel: vh + 80 + Math.random() * 61,
       }
     })
     setPills(newPills)
