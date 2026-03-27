@@ -11,6 +11,6 @@ export function matchesKonami(buffer: string[]): boolean {
   return tail.every((key, i) => key === KONAMI_SEQUENCE[i])
 }
 
-export function matchesParth(buffer: string): boolean {
-  return buffer.toLowerCase().endsWith('parth')
+export function matchesMeeting(buffer: string): boolean {
+  return buffer.toLowerCase().endsWith('meeting')
 }

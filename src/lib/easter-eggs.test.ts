@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { matchesKonami, matchesParth, KONAMI_SEQUENCE } from './easter-eggs'
+import { matchesKonami, matchesMeeting, KONAMI_SEQUENCE } from './easter-eggs'
 
 describe('KONAMI_SEQUENCE', () => {
   it('has 8 elements', () => {
@@ -30,30 +30,30 @@ describe('matchesKonami', () => {
   })
 })
 
-describe('matchesParth', () => {
+describe('matchesMeeting', () => {
   it('returns true for exact match', () => {
-    expect(matchesParth('parth')).toBe(true)
+    expect(matchesMeeting('meeting')).toBe(true)
   })
 
-  it('returns true when text ends with parth', () => {
-    expect(matchesParth('helloparth')).toBe(true)
+  it('returns true when text ends with meeting', () => {
+    expect(matchesMeeting('hellomeeting')).toBe(true)
   })
 
   it('is case-insensitive', () => {
-    expect(matchesParth('PARTH')).toBe(true)
-    expect(matchesParth('Parth')).toBe(true)
-    expect(matchesParth('PaRtH')).toBe(true)
+    expect(matchesMeeting('MEETING')).toBe(true)
+    expect(matchesMeeting('Meeting')).toBe(true)
+    expect(matchesMeeting('MeEtInG')).toBe(true)
   })
 
-  it('returns false when parth is not at the end', () => {
-    expect(matchesParth('parthello')).toBe(false)
+  it('returns false when meeting is not at the end', () => {
+    expect(matchesMeeting('meetingroom')).toBe(false)
   })
 
   it('returns false for unrelated text', () => {
-    expect(matchesParth('hello')).toBe(false)
+    expect(matchesMeeting('hello')).toBe(false)
   })
 
   it('returns false for empty string', () => {
-    expect(matchesParth('')).toBe(false)
+    expect(matchesMeeting('')).toBe(false)
   })
 })

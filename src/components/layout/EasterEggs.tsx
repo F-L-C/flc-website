@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { matchesKonami, matchesParth } from '@/lib/easter-eggs'
+import { matchesKonami, matchesMeeting } from '@/lib/easter-eggs'
 
 interface Pill {
   id: number
@@ -53,7 +53,7 @@ export default function EasterEggs() {
       }
       if (e.key.length === 1 && /[a-zA-Z0-9]/.test(e.key)) {
         textBufRef.current = (textBufRef.current + e.key).slice(-10)
-        if (!stickerCoolingRef.current && matchesParth(textBufRef.current)) {
+        if (!stickerCoolingRef.current && matchesMeeting(textBufRef.current)) {
           stickerCoolingRef.current = true
           textBufRef.current = ''
           setShowSticker(true)
