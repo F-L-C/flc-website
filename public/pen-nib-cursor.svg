@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Pen nib cursor — tip (hotspot) at top-left (2,2), barrel extends to bottom-right -->
+
+  <!-- Nib tip (sharp triangle) -->
+  <path d="M2 2 L10 6 L6 10 Z"
+        fill="#145a62" stroke="#0f1f21" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Nib body (middle, wider section) -->
+  <path d="M6 10 L10 6 L20 16 L16 20 Z"
+        fill="#1d7a87" stroke="#0f1f21" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Pen barrel -->
+  <path d="M16 20 L20 16 L28 24 L26 30 L20 28 Z"
+        fill="#145a62" stroke="#0f1f21" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Center slit from tip -->
+  <line x1="2" y1="2" x2="8" y2="8"
+        stroke="rgba(255,255,255,0.65)" stroke-width="1" stroke-linecap="round"/>
+</svg>
