@@ -117,3 +117,16 @@ describe('getActiveAnnouncements', () => {
     getActiveAnnouncements().forEach(a => expect(a.active).toBe(true))
   })
 })
+
+import { getAbout } from './data'
+
+describe('getAbout', () => {
+  it('returns an about object with required fields', () => {
+    const about = getAbout()
+    expect(about.tagline).toBeTruthy()
+    expect(about.whoWeAre).toBeTruthy()
+    expect(about.stats).toHaveLength(3)
+    expect(about.whatWeDo).toHaveLength(3)
+    expect(about.goals.length).toBeGreaterThanOrEqual(4)
+  })
+})

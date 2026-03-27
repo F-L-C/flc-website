@@ -1,5 +1,5 @@
 // src/lib/data.ts
-import type { Language, Member, Article, Event, TimelineEntry, Gallery, Announcement } from './types'
+import type { Language, Member, Article, Event, TimelineEntry, Gallery, Announcement, About } from './types'
 
 import languagesRaw from '../../data/languages.json'
 import membersRaw from '../../data/members.json'
@@ -8,6 +8,7 @@ import eventsRaw from '../../data/events.json'
 import timelineRaw from '../../data/timeline.json'
 import galleryRaw from '../../data/gallery.json'
 import announcementsRaw from '../../data/announcements.json'
+import aboutRaw from '../../data/about.json'
 
 const languages = languagesRaw as Language[]
 const members = membersRaw as Member[]
@@ -16,6 +17,7 @@ const events = eventsRaw as Event[]
 const timeline = timelineRaw as TimelineEntry[]
 const galleries = galleryRaw as Gallery[]
 const announcements = announcementsRaw as Announcement[]
+const about = aboutRaw as About
 
 export function getLanguages(): Language[] {
   return languages
@@ -77,4 +79,8 @@ export function getGalleryByEventId(eventId: string): Gallery | undefined {
 
 export function getActiveAnnouncements(): Announcement[] {
   return announcements.filter(a => a.active)
+}
+
+export function getAbout(): About {
+  return about
 }
