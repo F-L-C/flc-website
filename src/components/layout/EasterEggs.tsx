@@ -28,11 +28,15 @@ const PILL_LANGS = [
 export default function EasterEggs() {
   const [pills, setPills] = useState<Pill[]>([])
   const [showSticker, setShowSticker] = useState(false)
+  const [stickerLeaving, setStickerLeaving] = useState(false)
   const arrowBufRef = useRef<string[]>([])
   const textBufRef = useRef<string>('')
   const konamiCoolingRef = useRef(false)
   const stickerCoolingRef = useRef(false)
   const pillCounterRef = useRef(0)
+  const konamiTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const stickerTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const pillsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -42,7 +46,8 @@ export default function EasterEggs() {
           konamiCoolingRef.current = true
           arrowBufRef.current = []
           spawnPills()
-          setTimeout(() => { konamiCoolingRef.current = false }, 5700)
+          if (konamiTimerRef.current) clearTimeout(konamiTimerRef.current)
+          konamiTimerRef.current = setTimeout(() => { konamiCoolingRef.current = false }, 5700)
         }
         return
       }
@@ -52,16 +57,26 @@ export default function EasterEggs() {
           stickerCoolingRef.current = true
           textBufRef.current = ''
           setShowSticker(true)
-          setTimeout(() => {
-            setShowSticker(false)
-            setTimeout(() => { stickerCoolingRef.current = false }, 400)
+          if (stickerTimerRef.current) clearTimeout(stickerTimerRef.current)
+          stickerTimerRef.current = setTimeout(() => {
+            setStickerLeaving(true)
+            setTimeout(() => {
+              setShowSticker(false)
+              setStickerLeaving(false)
+              setTimeout(() => { stickerCoolingRef.current = false }, 0)
+            }, 400)
           }, 3000)
         }
       }
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      if (konamiTimerRef.current) clearTimeout(konamiTimerRef.current)
+      if (stickerTimerRef.current) clearTimeout(stickerTimerRef.current)
+      if (pillsTimerRef.current) clearTimeout(pillsTimerRef.current)
+    }
   }, [])
 
   function spawnPills() {
@@ -81,7 +96,8 @@ export default function EasterEggs() {
       }
     })
     setPills(newPills)
-    setTimeout(() => setPills([]), 5700)
+    if (pillsTimerRef.current) clearTimeout(pillsTimerRef.current)
+    pillsTimerRef.current = setTimeout(() => setPills([]), 5700)
   }
 
   return (
@@ -113,7 +129,7 @@ export default function EasterEggs() {
         </div>
       )}
 
-      {showSticker && (
+      {(showSticker || stickerLeaving) && (
         <div
           aria-hidden="true"
           style={{
@@ -122,7 +138,9 @@ export default function EasterEggs() {
             right: 24,
             zIndex: 9998,
             pointerEvents: 'none',
-            animation: 'flc-sticker-in 0.3s ease-out forwards',
+            animation: stickerLeaving
+              ? 'flc-sticker-out 0.4s ease-in forwards'
+              : 'flc-sticker-in 0.3s ease-out forwards',
           }}
         >
           <Image
