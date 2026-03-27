@@ -116,6 +116,11 @@ const itemVariants = {
   visible: { opacity: 1, scale: 1, transition: { duration: 0.35, ease: 'easeOut' as const } },
 }
 
+const contextVariants = {
+  hidden:  { opacity: 0, scale: 0.7 },
+  visible: { opacity: 0.45, scale: 1, transition: { duration: 0.35, ease: 'easeOut' as const } },
+}
+
 // ── Node renderer ────────────────────────────────────────────────────────────
 function TreeNodeEl({
   node,
@@ -199,10 +204,7 @@ function TreeNodeEl({
   }
 
   return (
-    <motion.g
-      variants={itemVariants}
-      animate={isContext ? { opacity: 0.45 } : undefined}
-    >
+    <motion.g variants={isContext ? contextVariants : itemVariants}>
       {content}
     </motion.g>
   )
