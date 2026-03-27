@@ -30,7 +30,29 @@
       { "question": "What is the Spanish word for 'library'?", "options": ["Librería", "Biblioteca", "Libro", "Librero"], "answer": "Biblioteca" },
       { "question": "How many letters are in the Spanish alphabet?", "options": ["26", "27", "28", "25"], "answer": "27" },
       { "question": "What does 'Mucho gusto' mean?", "options": ["Thank you very much", "Nice to meet you", "You're welcome", "Goodbye"], "answer": "Nice to meet you" }
-    ]
+    ],
+    "recommendations": {
+      "food": [
+        { "name": "Tacos al Pastor", "image": "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Paella Valenciana", "image": "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Churros con Chocolate", "image": "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "places": [
+        { "name": "Sagrada Família, Barcelona", "image": "https://images.unsplash.com/photo-1539037116277-eff8057d3775?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Alhambra, Granada", "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Plaza Mayor, Madrid", "image": "https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "music": [
+        { "name": "Malamente", "artist": "Rosalía", "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Hips Don't Lie", "artist": "Shakira", "image": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Despacito", "artist": "Luis Fonsi", "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "movies": [
+        { "name": "Y Tu Mamá También", "year": 2001, "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Pan's Labyrinth", "year": 2006, "image": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Volver", "year": 2006, "image": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=600&q=80" }
+      ]
+    }
   },
   {
     "id": "french",
@@ -63,7 +85,29 @@
       { "question": "How do you say 'water' in French?", "options": ["Eau", "Feu", "Air", "Terre"], "answer": "Eau" },
       { "question": "Which country has the most French speakers?", "options": ["France", "Belgium", "DR Congo", "Canada"], "answer": "DR Congo" },
       { "question": "What is the French word for 'book'?", "options": ["Buch", "Livre", "Libro", "Liber"], "answer": "Livre" }
-    ]
+    ],
+    "recommendations": {
+      "food": [
+        { "name": "Croissant", "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Crème Brûlée", "image": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Escargot", "image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "places": [
+        { "name": "Eiffel Tower, Paris", "image": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Mont Saint-Michel", "image": "https://images.unsplash.com/photo-1570168778925-a7f5de4b0b40?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Palace of Versailles", "image": "https://images.unsplash.com/photo-1597040663342-45b6af3d91a5?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "music": [
+        { "name": "La Vie en Rose", "artist": "Édith Piaf", "image": "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Get Lucky", "artist": "Daft Punk", "image": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Papaoutai", "artist": "Stromae", "image": "https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "movies": [
+        { "name": "Amélie", "year": 2001, "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" },
+        { "name": "The Intouchables", "year": 2011, "image": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Breathless", "year": 1960, "image": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=600&q=80" }
+      ]
+    }
   },
   {
     "id": "japanese",
@@ -96,7 +140,29 @@
       { "question": "What is the Japanese word for 'mountain'?", "options": ["川 (Kawa)", "山 (Yama)", "海 (Umi)", "空 (Sora)"], "answer": "山 (Yama)" },
       { "question": "Which writing system is used for foreign loanwords in Japanese?", "options": ["Hiragana", "Kanji", "Katakana", "Romaji"], "answer": "Katakana" },
       { "question": "What does 'Konnichiwa' mean?", "options": ["Good morning", "Good evening", "Hello / Good afternoon", "Goodbye"], "answer": "Hello / Good afternoon" }
-    ]
+    ],
+    "recommendations": {
+      "food": [
+        { "name": "Ramen", "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Sushi", "image": "https://images.unsplash.com/photo-1617196034183-421b4040ed20?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Tempura", "image": "https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "places": [
+        { "name": "Mount Fuji", "image": "https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Fushimi Inari Shrine, Kyoto", "image": "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Shibuya Crossing, Tokyo", "image": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "music": [
+        { "name": "Lemon", "artist": "Kenshi Yonezu", "image": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Idol", "artist": "YOASOBI", "image": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=80" },
+        { "name": "First Love", "artist": "Hikaru Utada", "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "movies": [
+        { "name": "Spirited Away", "year": 2001, "image": "https://images.unsplash.com/photo-1605106702734-205df224ecce?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Your Name", "year": 2016, "image": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Rashomon", "year": 1950, "image": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=600&q=80" }
+      ]
+    }
   },
   {
     "id": "german",
@@ -129,7 +195,29 @@
       { "question": "What does 'Weltanschauung' mean?", "options": ["World travel", "Worldview / philosophy of life", "World language", "World heritage"], "answer": "Worldview / philosophy of life" },
       { "question": "Which country has the most native German speakers?", "options": ["Austria", "Switzerland", "Germany", "Luxembourg"], "answer": "Germany" },
       { "question": "What is the German word for 'school'?", "options": ["Schule", "Schal", "Schloss", "Schiff"], "answer": "Schule" }
-    ]
+    ],
+    "recommendations": {
+      "food": [
+        { "name": "Bratwurst", "image": "https://images.unsplash.com/photo-1534482421-64566f976cfa?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Soft Pretzel", "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Black Forest Cake", "image": "https://images.unsplash.com/photo-1578985545062-7b6f3a659f11?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "places": [
+        { "name": "Neuschwanstein Castle", "image": "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Brandenburg Gate, Berlin", "image": "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Cologne Cathedral", "image": "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "music": [
+        { "name": "Du Hast", "artist": "Rammstein", "image": "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Autobahn", "artist": "Kraftwerk", "image": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Mensch", "artist": "Herbert Grönemeyer", "image": "https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "movies": [
+        { "name": "Das Boot", "year": 1981, "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Run Lola Run", "year": 1998, "image": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80" },
+        { "name": "The Lives of Others", "year": 2006, "image": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=600&q=80" }
+      ]
+    }
   },
   {
     "id": "italian",
@@ -162,6 +250,28 @@
       { "question": "What does 'Grazie' mean?", "options": ["Please", "Goodbye", "Thank you", "Hello"], "answer": "Thank you" },
       { "question": "How many letters are in the Italian alphabet?", "options": ["26", "21", "23", "24"], "answer": "21" },
       { "question": "What is the Italian word for 'beautiful'?", "options": ["Bello", "Bravo", "Bene", "Buono"], "answer": "Bello" }
-    ]
+    ],
+    "recommendations": {
+      "food": [
+        { "name": "Pizza Margherita", "image": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Pasta Carbonara", "image": "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Tiramisu", "image": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "places": [
+        { "name": "Colosseum, Rome", "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Amalfi Coast", "image": "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Venice Grand Canal", "image": "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "music": [
+        { "name": "Con Te Partirò", "artist": "Andrea Bocelli", "image": "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Volare", "artist": "Domenico Modugno", "image": "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=600&q=80" },
+        { "name": "L'Ombelico del Mondo", "artist": "Jovanotti", "image": "https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=600&q=80" }
+      ],
+      "movies": [
+        { "name": "Cinema Paradiso", "year": 1988, "image": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80" },
+        { "name": "Life is Beautiful", "year": 1997, "image": "https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=600&q=80" },
+        { "name": "The Great Beauty", "year": 2013, "image": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=600&q=80" }
+      ]
+    }
   }
 ]

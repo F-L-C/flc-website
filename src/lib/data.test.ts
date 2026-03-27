@@ -15,6 +15,16 @@ describe('getLanguages', () => {
   it('each language has a slug', () => {
     getLanguages().forEach(l => expect(l.slug).toBeTruthy())
   })
+  it('each language has recommendations with 4 categories of 3 items each', () => {
+    getLanguages().forEach(lang => {
+      expect(lang.recommendations.food).toHaveLength(3)
+      expect(lang.recommendations.places).toHaveLength(3)
+      expect(lang.recommendations.music).toHaveLength(3)
+      expect(lang.recommendations.movies).toHaveLength(3)
+      lang.recommendations.music.forEach(m => expect(m.artist).toBeTruthy())
+      lang.recommendations.movies.forEach(m => expect(typeof m.year).toBe('number'))
+    })
+  })
 })
 
 describe('getLanguageBySlug', () => {
