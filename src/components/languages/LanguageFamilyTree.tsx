@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation'
 import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useCallback } from 'react'
 
 // ── Node data ──────────────────────────────────────────────────────────────
 type NodeShape = { cx: number; cy: number } & (
@@ -199,7 +199,10 @@ function TreeNodeEl({
   }
 
   return (
-    <motion.g variants={itemVariants} opacity={isContext ? 0.45 : 1}>
+    <motion.g
+      variants={itemVariants}
+      animate={isContext ? { opacity: 0.45 } : undefined}
+    >
       {content}
     </motion.g>
   )
@@ -209,6 +212,10 @@ function TreeNodeEl({
 export default function LanguageFamilyTree() {
   const router = useRouter()
   const ref = useRef<HTMLDivElement>(null)
+  const handleNavigate = useCallback(
+    (slug: string) => router.push(`/languages/${slug}`),
+    [router]
+  )
   const isInView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
@@ -250,7 +257,7 @@ export default function LanguageFamilyTree() {
               <TreeNodeEl
                 key={node.id}
                 node={node}
-                onNavigate={slug => router.push(`/languages/${slug}`)}
+                onNavigate={handleNavigate}
               />
             ))}
 
