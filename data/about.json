@@ -1,0 +1,33 @@
+{
+  "tagline": "Celebrating language, culture, and the joy of communication.",
+  "whoWeAre": "The Foreign Language Club (FLC) at MIT Academy of Engineering, Alandi, is a student-run community united by a shared passion for languages and cultures. Founded in 2019 with just 12 members, we have grown into a thriving multilingual community of over 80 students learning Spanish, French, Japanese, German, and Italian together.",
+  "stats": [
+    { "label": "Founded", "value": "2019" },
+    { "label": "Members", "value": "80+" },
+    { "label": "Languages", "value": "5" }
+  ],
+  "whatWeDo": [
+    {
+      "icon": "🎭",
+      "title": "Events & Workshops",
+      "description": "From cultural nights to language challenges, we host events that bring languages to life."
+    },
+    {
+      "icon": "📚",
+      "title": "Language Sessions",
+      "description": "Regular peer-led sessions where members practise conversation, grammar, and pronunciation together."
+    },
+    {
+      "icon": "🌍",
+      "title": "Cultural Immersion",
+      "description": "Film screenings, food tastings, and curated resources that connect you to the culture behind the language."
+    }
+  ],
+  "goals": [
+    "Make language learning accessible and enjoyable for every student at MITAOE.",
+    "Build a multilingual community that celebrates cultural diversity.",
+    "Connect members to global opportunities through scholarships and language certifications.",
+    "Foster cross-cultural understanding and empathy through shared experiences.",
+    "Create a platform where students can explore, learn, and teach languages peer-to-peer."
+  ]
+}

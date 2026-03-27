@@ -6,6 +6,7 @@ import FactsCarousel from '@/components/languages/FactsCarousel'
 import StudyMaterialCard from '@/components/languages/StudyMaterialCard'
 import ScholarshipCard from '@/components/languages/ScholarshipCard'
 import QuizWidget from '@/components/languages/QuizWidget'
+import RecommendationsSection from '@/components/languages/RecommendationsSection'
 
 export async function generateStaticParams() {
   return getLanguages().map(l => ({ slug: l.slug }))
@@ -69,6 +70,15 @@ export default async function LanguagePage({ params }: { params: Promise<{ slug:
         <section>
           <SectionHeading title="Test Your Knowledge" subtitle={`A quick ${language.name} quiz`} />
           <QuizWidget questions={language.quizzes} />
+        </section>
+
+        {/* Recommendations */}
+        <section>
+          <SectionHeading
+            title="Discover More"
+            subtitle={`Food, places, music & movies from the ${language.name}-speaking world`}
+          />
+          <RecommendationsSection recommendations={language.recommendations} />
         </section>
       </div>
     </div>

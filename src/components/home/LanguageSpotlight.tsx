@@ -7,15 +7,16 @@ import type { Language } from '@/lib/types'
 
 export default function LanguageSpotlight({ languages }: { languages: Language[] }) {
   const [current, setCurrent] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const currentRef = useRef(0)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const goTo = useCallback((index: number) => {
-    const track = trackRef.current
-    if (!track) return
-    gsap.to(track, {
-      xPercent: index * -100,
+    const section = sectionRef.current
+    if (!section) return
+    gsap.to(trackRef.current, {
+      x: index * -section.offsetWidth,
       duration: 0.6,
       ease: 'power2.inOut',
     })
@@ -40,11 +41,11 @@ export default function LanguageSpotlight({ languages }: { languages: Language[]
 
   const handleDotClick = (i: number) => {
     goTo(i)
-    startInterval() // reset timer on manual nav
+    startInterval()
   }
 
   return (
-    <section className="bg-primary text-white overflow-hidden">
+    <section ref={sectionRef} className="bg-primary text-white overflow-hidden">
       <div
         ref={trackRef}
         className="flex"

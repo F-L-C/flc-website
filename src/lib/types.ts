@@ -20,6 +20,34 @@ export interface QuizQuestion {
   answer: string
 }
 
+export interface RecommendationItem {
+  name: string
+  image: string
+}
+
+export interface MusicItem extends RecommendationItem {
+  artist: string
+}
+
+export interface MovieItem extends RecommendationItem {
+  year: number
+}
+
+export interface Recommendations {
+  food: RecommendationItem[]
+  places: RecommendationItem[]
+  music: MusicItem[]
+  movies: MovieItem[]
+}
+
+export interface About {
+  tagline: string
+  whoWeAre: string
+  stats: { label: string; value: string }[]
+  whatWeDo: { icon: string; title: string; description: string }[]
+  goals: string[]
+}
+
 export interface Language {
   id: string
   name: string
@@ -32,6 +60,7 @@ export interface Language {
   studyMaterial: StudyMaterial[]
   scholarships: Scholarship[]
   quizzes: QuizQuestion[]
+  recommendations: Recommendations
 }
 
 export interface Member {

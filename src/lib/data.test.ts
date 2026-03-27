@@ -15,6 +15,16 @@ describe('getLanguages', () => {
   it('each language has a slug', () => {
     getLanguages().forEach(l => expect(l.slug).toBeTruthy())
   })
+  it('each language has recommendations with 4 categories of 3 items each', () => {
+    getLanguages().forEach(lang => {
+      expect(lang.recommendations.food).toHaveLength(3)
+      expect(lang.recommendations.places).toHaveLength(3)
+      expect(lang.recommendations.music).toHaveLength(3)
+      expect(lang.recommendations.movies).toHaveLength(3)
+      lang.recommendations.music.forEach(m => expect(m.artist).toBeTruthy())
+      lang.recommendations.movies.forEach(m => expect(typeof m.year).toBe('number'))
+    })
+  })
 })
 
 describe('getLanguageBySlug', () => {
@@ -115,5 +125,18 @@ describe('getGalleryByEventId', () => {
 describe('getActiveAnnouncements', () => {
   it('returns only active announcements', () => {
     getActiveAnnouncements().forEach(a => expect(a.active).toBe(true))
+  })
+})
+
+import { getAbout } from './data'
+
+describe('getAbout', () => {
+  it('returns an about object with required fields', () => {
+    const about = getAbout()
+    expect(about.tagline).toBeTruthy()
+    expect(about.whoWeAre).toBeTruthy()
+    expect(about.stats).toHaveLength(3)
+    expect(about.whatWeDo).toHaveLength(3)
+    expect(about.goals.length).toBeGreaterThanOrEqual(4)
   })
 })

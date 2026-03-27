@@ -23,6 +23,7 @@ body {
   font-family: var(--font-body), sans-serif;
   color: var(--color-text-dark);
   background: #ffffff;
+  cursor: url('/pen-nib-cursor.svg') 2 2, auto;
 }
 
 h1, h2, h3, h4 {
@@ -81,4 +82,27 @@ h1, h2, h3, h4 {
 }
 .member-card-back {
   transform: rotateY(180deg);
+}
+
+/* ── Cursor trail ── */
+@keyframes cursor-trail-fade {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--trail-rotate));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) rotate(var(--trail-rotate));
+  }
+}
+
+.cursor-trail-char {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 1rem;
+  color: #145a62;
+  user-select: none;
+  animation: cursor-trail-fade 800ms ease-out forwards;
 }
