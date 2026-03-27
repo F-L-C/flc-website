@@ -42,9 +42,12 @@ export default function TimelineEntry({ entry, index }: Props) {
   return (
     <div
       ref={ref}
-      className={`flex ${isLeft ? 'flex-row' : 'flex-row-reverse'} items-start gap-8 mb-12`}
+      className={`relative flex items-start mb-12 md:gap-8 ${
+        isLeft ? 'md:flex-row' : 'md:flex-row-reverse'
+      }`}
     >
-      <div className="flex-1">
+      {/* Card — full width on mobile (with left padding for dot), half width on desktop */}
+      <div className="flex-1 pl-10 md:pl-0">
         <div className="bg-white border border-primary/20 rounded-xl p-6 shadow-sm">
           <span className="text-xs uppercase tracking-widest text-primary font-body">
             {entry.month} {entry.year}
@@ -61,12 +64,13 @@ export default function TimelineEntry({ entry, index }: Props) {
         </div>
       </div>
 
-      {/* Center dot */}
-      <div className="relative flex flex-col items-center mt-2 shrink-0">
+      {/* Center dot — absolute on mobile (aligns with left line), flex item on desktop (center) */}
+      <div className="absolute left-4 top-2 md:static md:relative shrink-0 flex flex-col items-center md:mt-2">
         <div className="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 z-10" />
       </div>
 
-      <div className="flex-1" />
+      {/* Spacer — desktop only, fills the opposite half */}
+      <div className="hidden md:block flex-1" />
     </div>
   )
 }
