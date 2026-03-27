@@ -23,6 +23,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {[
               ['/', 'Home'],
+              ['/about', 'About'],
               ['/languages', 'Languages'],
               ['/articles', 'Articles'],
               ['/members', 'Members'],
