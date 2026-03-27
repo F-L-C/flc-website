@@ -22,6 +22,16 @@ export default function CursorTrail() {
 
     let lastSpawn = 0
 
+    const getCharColor = (x: number, y: number): string => {
+      let node = document.elementFromPoint(x, y) as Element | null
+      while (node) {
+        const bg = window.getComputedStyle(node).backgroundColor
+        if (bg === 'rgb(20, 90, 98)') return '#ffffff'
+        node = node.parentElement
+      }
+      return '#145a62'
+    }
+
     const handleMouseMove = (e: MouseEvent) => {
       const now = Date.now()
       if (now - lastSpawn < 80) return
@@ -36,6 +46,7 @@ export default function CursorTrail() {
       span.style.left = `${e.clientX}px`
       span.style.top = `${e.clientY}px`
       span.style.setProperty('--trail-rotate', `${rotate}deg`)
+      span.style.color = getCharColor(e.clientX, e.clientY)
 
       document.body.appendChild(span)
       setTimeout(() => span.remove(), 800)
