@@ -4,6 +4,7 @@ import './globals.css'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import SmoothScroll from '@/components/layout/SmoothScroll'
+import CursorTrail from '@/components/layout/CursorTrail'
 import PageTransition from '@/components/layout/PageTransition'
 
 const cormorant = Cormorant_Garamond({
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased" suppressHydrationWarning>
         <SmoothScroll />
+        <CursorTrail />
         <Navbar />
         <PageTransition>
           <main className="flex-1">{children}</main>
