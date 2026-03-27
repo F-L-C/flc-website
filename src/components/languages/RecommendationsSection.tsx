@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
-import type { Recommendations } from '@/lib/types'
+import type { Recommendations, MusicItem, MovieItem } from '@/lib/types'
 
 type Tab = 'food' | 'places' | 'music' | 'movies'
 
@@ -53,8 +53,8 @@ export default function RecommendationsSection({ recommendations }: Props) {
           transition={{ duration: 0.25 }}
           className="grid grid-cols-1 sm:grid-cols-3 gap-4"
         >
-          {items.map((item, i) => (
-            <div key={i} className="bg-white border border-primary/20 rounded-xl overflow-hidden shadow-sm">
+          {items.map((item) => (
+            <div key={item.name} className="bg-white border border-primary/20 rounded-xl overflow-hidden shadow-sm">
               <div className="relative h-40">
                 <Image
                   src={item.image}
@@ -66,10 +66,10 @@ export default function RecommendationsSection({ recommendations }: Props) {
               <div className="p-4">
                 <p className="font-body font-semibold text-text-dark text-sm">{item.name}</p>
                 {'artist' in item && (
-                  <p className="font-body text-text-dark/60 text-xs mt-0.5">{(item as { artist: string }).artist}</p>
+                  <p className="font-body text-text-dark/60 text-xs mt-0.5">{(item as MusicItem).artist}</p>
                 )}
                 {'year' in item && (
-                  <p className="font-body text-text-dark/60 text-xs mt-0.5">{(item as { year: number }).year}</p>
+                  <p className="font-body text-text-dark/60 text-xs mt-0.5">{(item as MovieItem).year}</p>
                 )}
               </div>
             </div>
