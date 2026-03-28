@@ -51,6 +51,7 @@ export function getTodayISO(): string {
 /**
  * Returns true if the widget should auto-expand (first visit today).
  * lastSeen: value from localStorage, or null if never set.
+ * today: YYYY-MM-DD string as returned by getTodayISO().
  */
 export function shouldAutoExpand(lastSeen: string | null, today: string): boolean {
   return lastSeen !== today
@@ -58,7 +59,8 @@ export function shouldAutoExpand(lastSeen: string | null, today: string): boolea
 
 /**
  * Parses the stored tip index from localStorage.
- * Returns 0 if stored value is absent or invalid.
+ * Returns 0 if stored value is absent, non-numeric, negative, or >= TIPS.length.
+ * Note: validity is defined relative to the current TIPS array length.
  */
 export function getInitialTipIndex(stored: string | null): number {
   if (stored === null) return 0
