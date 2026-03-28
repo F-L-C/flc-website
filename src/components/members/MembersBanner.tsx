@@ -17,15 +17,23 @@ export default function MembersBanner() {
       if (last && Date.now() - Number(last) < EXPIRY_MS) return
     }
 
-    setVisible(true)
-    // Start fade+collapse at 6s, unmount at 7.2s (0.5s opacity + 0.7s height collapse)
-    // NOTE: timers are coupled to the transition durations below — change both together
-    const fadeTimer = setTimeout(() => setFading(true), 6000)
-    const closeTimer = setTimeout(() => {
-      setVisible(false)
-      if (!isDev) localStorage.setItem('flc_members_banner_seen', String(Date.now()))
-    }, 7200)
+    // Delay start until the page-transition curtain has fully lifted (~3s).
+    // Then: play 6s, fade 0.5s, height collapse 0.7s → unmount.
+    // NOTE: inner timer offsets are coupled to the transition durations below — change both together
+    let fadeTimer:  ReturnType<typeof setTimeout> | undefined
+    let closeTimer: ReturnType<typeof setTimeout> | undefined
+
+    const startTimer = setTimeout(() => {
+      setVisible(true)
+      fadeTimer  = setTimeout(() => setFading(true), 6000)
+      closeTimer = setTimeout(() => {
+        setVisible(false)
+        if (!isDev) localStorage.setItem('flc_members_banner_seen', String(Date.now()))
+      }, 7200)
+    }, 3000)
+
     return () => {
+      clearTimeout(startTimer)
       clearTimeout(fadeTimer)
       clearTimeout(closeTimer)
     }

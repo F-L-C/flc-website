@@ -22,13 +22,13 @@ export default function PageTransition({ children }: { children: React.ReactNode
           className="fixed inset-0 z-[9999] bg-primary origin-top pointer-events-none flex items-center justify-center"
           initial={{ scaleY: 1 }}
           animate={{
-            // Hold at full coverage (scaleY 1) for 2.2s so the Lottie plays through,
-            // then lift smoothly over 1.5s. Total: 3.7s + 0.15s delay.
+            // Hold at full coverage (scaleY 1) for 1.4s so the Lottie plays through,
+            // then lift smoothly over 1.3s. Total: 2.7s + 0.15s delay ≈ 3s.
             scaleY: [1, 1, 0],
             transition: {
-              duration: 3.7,
+              duration: 2.7,
               delay: 0.15,
-              times: [0, 0.59, 1],
+              times: [0, 0.52, 1],
               ease: ['linear', [0.22, 1, 0.36, 1]],
             },
           }}
@@ -37,7 +37,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
           {/* Lottie fades out just before the curtain starts lifting */}
           <motion.div
             animate={{ opacity: [1, 1, 0] }}
-            transition={{ duration: 3.7, delay: 0.15, times: [0, 0.5, 0.65] }}
+            transition={{ duration: 2.7, delay: 0.15, times: [0, 0.41, 0.56] }}
           >
             <Lottie
               animationData={translateAnimation}
