@@ -5,6 +5,7 @@ import HighlightsGrid from '@/components/home/HighlightsGrid'
 import LanguageSpotlight from '@/components/home/LanguageSpotlight'
 import UpcomingEvents from '@/components/home/UpcomingEvents'
 import LatestArticles from '@/components/home/LatestArticles'
+import LanguageQuiz from '@/components/home/LanguageQuiz'
 import StatsBar from '@/components/home/StatsBar'
 
 export default function HomePage() {
@@ -24,6 +25,7 @@ export default function HomePage() {
       <LanguageSpotlight languages={languages} />
       <UpcomingEvents events={allEvents} />
       <LatestArticles articles={articles} />
+      <LanguageQuiz languages={languages} />
       <StatsBar />
     </>
   )
