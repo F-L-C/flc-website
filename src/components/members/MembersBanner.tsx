@@ -30,7 +30,7 @@ export default function MembersBanner() {
         setVisible(false)
         if (!isDev) localStorage.setItem('flc_members_banner_seen', String(Date.now()))
       }, 7200)
-    }, 2500)
+    }, 1500)
 
     return () => {
       clearTimeout(startTimer)
