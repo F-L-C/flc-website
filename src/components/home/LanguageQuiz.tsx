@@ -147,7 +147,7 @@ export default function LanguageQuiz({ languages }: Props) {
                   { emoji: '📍', label: result.recommendations.places[0]?.name ?? '' },
                   { emoji: '🎵', label: result.recommendations.music[0]?.name ?? '' },
                 ].map(item => (
-                  <div key={item.label} className="bg-muted rounded-xl p-3">
+                  <div key={item.emoji} className="bg-muted rounded-xl p-3">
                     <div className="text-xl mb-1">{item.emoji}</div>
                     <p className="text-xs font-body text-text-dark/70 leading-tight">
                       {item.label}
