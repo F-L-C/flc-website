@@ -9,14 +9,21 @@ export default function MembersBanner() {
   const [fading, setFading] = useState(false)
 
   useEffect(() => {
-    if (sessionStorage.getItem('flc_members_banner_seen')) return
+    const isDev = process.env.NODE_ENV === 'development'
+    // 24-hour expiry via localStorage timestamp; always show in dev
+    if (!isDev) {
+      const EXPIRY_MS = 24 * 60 * 60 * 1000
+      const last = localStorage.getItem('flc_members_banner_seen')
+      if (last && Date.now() - Number(last) < EXPIRY_MS) return
+    }
+
     setVisible(true)
     // Start fade at 6s, remove at 6.5s
     // NOTE: 6000/6500 are coupled to transition: 'opacity 0.5s ease' — change both together
     const fadeTimer = setTimeout(() => setFading(true), 6000)
     const closeTimer = setTimeout(() => {
       setVisible(false)
-      sessionStorage.setItem('flc_members_banner_seen', '1')
+      if (!isDev) localStorage.setItem('flc_members_banner_seen', String(Date.now()))
     }, 6500)
     return () => {
       clearTimeout(fadeTimer)
