@@ -8,8 +8,14 @@ import {
 } from './mascot'
 
 describe('getTodayISO', () => {
-  it('returns a string matching YYYY-MM-DD', () => {
-    expect(getTodayISO()).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  it('returns a date string matching today in YYYY-MM-DD format', () => {
+    const result = getTodayISO()
+    expect(result).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const [year, month, day] = result.split('-').map(Number)
+    const now = new Date()
+    expect(year).toBe(now.getFullYear())
+    expect(month).toBe(now.getMonth() + 1)
+    expect(day).toBe(now.getDate())
   })
 })
 
@@ -50,8 +56,9 @@ describe('advanceTipIndex', () => {
   it('increments from 0 to 1', () => {
     expect(advanceTipIndex(0)).toBe(1)
   })
-  it('increments from 4 to 5', () => {
-    expect(advanceTipIndex(4)).toBe(5)
+  it('increments within range', () => {
+    const mid = Math.floor(TIPS.length / 2)
+    expect(advanceTipIndex(mid)).toBe(mid + 1)
   })
   it('wraps from last index back to 0', () => {
     expect(advanceTipIndex(TIPS.length - 1)).toBe(0)
