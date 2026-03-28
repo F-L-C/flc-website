@@ -78,7 +78,7 @@ export default function LinguaMascot() {
   return (
     // Desktop only
     <div
-      className="hidden md:block"
+      className="hidden md:flex"
       style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 50 }}
       aria-label="Lingua mascot guide"
     >
@@ -102,7 +102,7 @@ export default function LinguaMascot() {
                 background: 'white',
                 borderRadius: '14px 14px 2px 14px',
                 padding: '12px 14px',
-                width: 210,
+                width: 200,
                 boxShadow: '0 6px 24px rgba(0,0,0,0.18)',
                 border: '1px solid #ddeef0',
                 transformOrigin: 'bottom right',
@@ -201,8 +201,8 @@ export default function LinguaMascot() {
               <Image
                 src="/lingua.png"
                 alt="Lingua the deer mascot"
-                width={88}
-                height={88}
+                width={80}
+                height={80}
                 style={{ objectFit: 'contain', display: 'block' }}
                 priority
               />
@@ -230,8 +230,8 @@ export default function LinguaMascot() {
             <Image
               src="/lingua.png"
               alt="Lingua the deer mascot"
-              width={40}
-              height={40}
+              width={36}
+              height={36}
               style={{ objectFit: 'contain' }}
             />
             {/* Pulsing dot */}
