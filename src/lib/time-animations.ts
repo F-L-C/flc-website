@@ -1,6 +1,7 @@
 /**
  * Pure time-check helpers for time-based animation components.
  * No DOM or browser dependencies — safe to unit test with Vitest.
+ * Note: hour checks use local time (getHours()), not UTC — easter eggs fire at the visitor's local midnight and 5pm.
  */
 
 /** Returns true when the local hour is 0 or 1 — the 12am–2am ghost window. */
