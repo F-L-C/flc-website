@@ -201,8 +201,8 @@ export default function LinguaMascot() {
               <Image
                 src="/lingua.png"
                 alt="Lingua the deer mascot"
-                width={80}
-                height={80}
+                width={240}
+                height={240}
                 style={{ objectFit: 'contain', display: 'block' }}
                 priority
               />
@@ -210,40 +210,54 @@ export default function LinguaMascot() {
           </motion.div>
         ) : (
           // ── Minimised state — circle ─────────────────────────────────
-          <motion.button
+          <motion.div
             key="minimised"
-            onClick={handleOpen}
-            aria-label="Open Lingua guide"
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
             transition={{ type: 'spring', damping: 15, stiffness: 300 }}
-            style={{
-              width: 58, height: 58, borderRadius: '50%',
-              background: 'white', border: '2px solid #23a0b5',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.2)',
-              cursor: 'pointer', position: 'relative',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              padding: 0, overflow: 'hidden',
-            }}
+            style={{ position: 'relative', display: 'inline-flex' }}
           >
-            <Image
-              src="/lingua.png"
-              alt="Lingua the deer mascot"
-              width={36}
-              height={36}
-              style={{ objectFit: 'contain' }}
+            {/* Spinning gradient ring — uiverse style, site colours */}
+            <span
+              className="lingua-spinner"
+              style={{
+                position: 'absolute', inset: -4, borderRadius: '50%',
+                backgroundImage: 'linear-gradient(#145a62 35%, #23a0b5)',
+                filter: 'blur(1px)',
+                boxShadow: '0px -5px 20px 0px #145a62, 0px 5px 20px 0px #23a0b5',
+                pointerEvents: 'none', zIndex: 0,
+              }}
             />
-            {/* Pulsing dot */}
+            {/* Inner dark blur — creates hollow ring illusion */}
             <span
               style={{
-                position: 'absolute', top: 2, right: 2,
-                width: 12, height: 12, borderRadius: '50%',
-                background: '#23a0b5', border: '2px solid white',
+                position: 'absolute', inset: -4, borderRadius: '50%',
+                background: '#2d6b73', filter: 'blur(8px)',
+                pointerEvents: 'none', zIndex: 0,
               }}
-              className="animate-pulse"
             />
-          </motion.button>
+            <button
+              onClick={handleOpen}
+              aria-label="Open Lingua guide"
+              style={{
+                width: 58, height: 58, borderRadius: '50%',
+                background: 'white', border: 'none',
+                cursor: 'pointer', position: 'relative', zIndex: 1,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                padding: 0,
+              }}
+            >
+              <Image
+                src="/lingua.png"
+                alt="Lingua the deer mascot"
+                width={45}
+                height={45}
+                style={{ objectFit: 'contain' }}
+              />
+            </button>
+            
+          </motion.div>
         )}
       </AnimatePresence>
     </div>

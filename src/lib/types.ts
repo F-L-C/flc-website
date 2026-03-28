@@ -144,3 +144,20 @@ export interface ClassInfo {
   level: string
   signUpUrl: string
 }
+
+export interface CountryLanguage {
+  name: string
+  native: string
+  family: string
+  speakers: string
+  facts: string[]
+}
+
+export interface CountryEntry {
+  iso: string
+  isoNumeric: number
+  name: string
+  flag: string
+  continent: string
+  languages: CountryLanguage[]
+}
