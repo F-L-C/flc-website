@@ -142,4 +142,5 @@ See [CHANGELOG.md](../CHANGELOG.md) for the full log.
 
 | Version | Date | Highlights |
 |---------|------|-----------|
+| v1.0.1 | 2026-03-28 | Vercel Analytics, bundle analyzer, cross-env fix |
 | v1.0.0 | 2026-03-28 | Initial release — all pages, world map, mascot widget, easter eggs |

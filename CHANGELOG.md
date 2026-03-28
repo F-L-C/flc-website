@@ -10,6 +10,22 @@ Versioning follows [Semantic Versioning](https://semver.org/):
 
 ---
 
+## [1.0.1] - 2026-03-28
+
+### Added
+- **Vercel Analytics** — first-party, privacy-friendly page view tracking via `@vercel/analytics`. `<Analytics />` component mounted in root layout; data visible in the Vercel project dashboard under the Analytics tab. Tracks page views, unique visitors, top pages, referrers, countries, and device/browser breakdown automatically with no extra code per route.
+
+### Dependencies
+- `@vercel/analytics` ^2.0.1 added to dependencies
+- `cross-env` ^10.1.0 added to devDependencies (fixes `npm run analyze` on Windows PowerShell)
+
+### Bundle
+| Version | Compressed | Uncompressed | Modules | Compile | TypeScript | Page data | Static pages |
+|---------|------------|--------------|---------|---------|------------|-----------|--------------|
+| 1.0.1 | 820.40 KB | 2.57 MB | 498 | 6.0s | 10.5s | 1520ms | 1872ms |
+
+---
+
 ## [1.0.0] - 2026-03-28
 
 Initial public release. Full site with all core pages, interactive features, and ambient animations.
@@ -93,7 +109,7 @@ Future release baseline table:
 | Version | Compressed | Uncompressed | Modules | Compile | TypeScript | Page data | Static pages |
 |---------|------------|--------------|---------|---------|------------|-----------|--------------|
 | 1.0.0 | 818.11 KB | 2.57 MB | 497 | 6.2s | 9.7s | 940ms | 1592ms |
-|  |  |  |  |  |  |  |  |
+| 1.0.1 | 820.40 KB | 2.57 MB | 498 | 6.0s | 10.5s | 1520ms | 1872ms |
 |  |  |  |  |  |  |  |  |
 
 ---
