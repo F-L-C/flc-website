@@ -18,13 +18,13 @@ export default function MembersBanner() {
     }
 
     setVisible(true)
-    // Start fade at 6s, remove at 6.5s
-    // NOTE: 6000/6500 are coupled to transition: 'opacity 0.5s ease' — change both together
+    // Start fade+collapse at 6s, unmount at 7.2s (0.5s opacity + 0.7s height collapse)
+    // NOTE: timers are coupled to the transition durations below — change both together
     const fadeTimer = setTimeout(() => setFading(true), 6000)
     const closeTimer = setTimeout(() => {
       setVisible(false)
       if (!isDev) localStorage.setItem('flc_members_banner_seen', String(Date.now()))
-    }, 6500)
+    }, 7200)
     return () => {
       clearTimeout(fadeTimer)
       clearTimeout(closeTimer)
@@ -38,18 +38,20 @@ export default function MembersBanner() {
       aria-hidden="true"
       style={{
         width: '100%',
-        aspectRatio: '4635 / 1710',
-        maxHeight: '40vh',
+        maxHeight: fading ? 0 : '40vh',
         overflow: 'hidden',
         opacity: fading ? 0 : 1,
-        transition: 'opacity 0.5s ease',
-        marginBottom: '1rem',
+        // opacity fades first (0.5s), then maxHeight collapses (0.7s) after a small delay
+        transition: fading
+          ? 'opacity 0.5s ease, max-height 0.7s ease 0.5s'
+          : 'none',
+        marginBottom: fading ? 0 : '1rem',
       }}
     >
       <Lottie
         animationData={bannerAnimation}
         loop={false}
-        style={{ width: '100%', height: '100%' }}
+        style={{ width: '100%', aspectRatio: '4635 / 1710' }}
       />
     </div>
   )
