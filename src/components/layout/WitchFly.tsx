@@ -22,7 +22,7 @@ export default function WitchFly() {
     const t = setTimeout(() => {
       setActive(false)
       if (!isDebug) sessionStorage.setItem('flc_witch_seen', '1')
-    }, 2000)
+    }, 5000)
     return () => clearTimeout(t)
   }, [])
 
@@ -37,7 +37,7 @@ export default function WitchFly() {
         right: 0,
         width: 'clamp(90px, 12vw, 140px)',
         height: 'clamp(90px, 12vw, 140px)',
-        animation: 'witch-fly 2s ease-in forwards',
+        animation: 'witch-fly 5s ease-in forwards',
         pointerEvents: 'none',
         zIndex: 9998,
       }}

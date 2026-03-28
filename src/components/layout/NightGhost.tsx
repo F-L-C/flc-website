@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import Lottie from 'lottie-react'
+import Lottie, { type LottieRefCurrentProps } from 'lottie-react'
 import noFaceAnimation from '@/lib/lottie/no-face-baby.json'
 import { isNightHour, isVisiblePhase } from '@/lib/time-animations'
 
@@ -10,6 +10,7 @@ export default function NightGhost() {
   const pathname = usePathname()
   const [show, setShow] = useState(false)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const lottieRef = useRef<LottieRefCurrentProps>(null)
 
   useEffect(() => {
     if (intervalRef.current) clearInterval(intervalRef.current)
@@ -36,6 +37,15 @@ export default function NightGhost() {
     }
   }, [pathname])
 
+  // Play/pause the Lottie imperatively — autoplay prop only takes effect on mount
+  useEffect(() => {
+    if (show) {
+      lottieRef.current?.play()
+    } else {
+      lottieRef.current?.pause()
+    }
+  }, [show])
+
   // Always render the div on the home page so the 3s CSS opacity transition works
   // smoothly in both directions. The div is invisible (opacity 0) when show is false.
   return (
@@ -53,7 +63,13 @@ export default function NightGhost() {
         zIndex: 9997,
       }}
     >
-      <Lottie animationData={noFaceAnimation} loop={true} autoplay={show} />
+      <Lottie
+        lottieRef={lottieRef}
+        animationData={noFaceAnimation}
+        loop={true}
+        autoplay={false}
+        style={{ background: 'transparent' }}
+      />
     </div>
   )
 }
