@@ -10,6 +10,7 @@ import PageTransition from '@/components/layout/PageTransition'
 import NightGhost from '@/components/layout/NightGhost'
 import WitchFly from '@/components/layout/WitchFly'
 import LinguaMascot from '@/components/mascot/LinguaMascot'
+import { Analytics } from '@vercel/analytics/next'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </PageTransition>
         <Footer />
         <LinguaMascot />
+        <Analytics />
       </body>
     </html>
   )
