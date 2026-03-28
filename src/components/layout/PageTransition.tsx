@@ -27,6 +27,7 @@ export default function PageTransition({ children }: { children: React.ReactNode
           <Lottie
             animationData={translateAnimation}
             loop={false}
+            aria-hidden="true"
             style={{ width: 160, height: 160 }}
           />
         </motion.div>
