@@ -19,18 +19,18 @@ export default function TimelineList({ entries }: { entries: TEntry[] }) {
     const dot       = dotRef.current
     if (!container || !progress || !dot) return
 
-    // Measure the Y offset of the first and last dots relative to the container
-    // so the progress line tip starts exactly at dot 1 and ends exactly at dot N
-    const dots      = container.querySelectorAll<HTMLElement>('[data-timeline-dot]')
-    const firstDot  = dots[0]
-    const lastDot   = dots[dots.length - 1]
+    const allDots  = container.querySelectorAll<HTMLElement>('[data-timeline-dot]')
+    const firstDot = allDots[0]
+    const lastDot  = allDots[allDots.length - 1]
     if (!firstDot || !lastDot) return
 
-    const containerTop = container.getBoundingClientRect().top
-    const startH = firstDot.getBoundingClientRect().top - containerTop + firstDot.offsetHeight / 2
-    const endH   = lastDot.getBoundingClientRect().top  - containerTop + lastDot.offsetHeight  / 2
+    const cTop   = container.getBoundingClientRect().top
+    const startH = firstDot.getBoundingClientRect().top - cTop + firstDot.offsetHeight / 2
+    const endH   = lastDot.getBoundingClientRect().top  - cTop + lastDot.offsetHeight  / 2
+    const range  = endH - startH
 
-    gsap.set(progress, { height: startH })
+    // Pin the line's top to the first dot; animate only height from 0 → range
+    gsap.set(progress, { top: startH, height: 0 })
     gsap.set(dot, { top: startH - 5, opacity: 0 })
 
     const trigger = ScrollTrigger.create({
@@ -39,9 +39,9 @@ export default function TimelineList({ entries }: { entries: TEntry[] }) {
       end: 'bottom center',
       scrub: 0.8,
       onUpdate: (self) => {
-        const h = startH + self.progress * (endH - startH)
+        const h = self.progress * range
         gsap.set(progress, { height: h })
-        gsap.set(dot, { top: h - 5, opacity: self.progress > 0.01 ? 1 : 0 })
+        gsap.set(dot, { top: startH + h - 5, opacity: self.progress > 0.01 ? 1 : 0 })
       },
     })
 
@@ -53,14 +53,15 @@ export default function TimelineList({ entries }: { entries: TEntry[] }) {
       {/* Static track */}
       <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-primary/15 md:left-1/2 md:-translate-x-1/2" />
 
-      {/* Teal progress fill */}
+      {/* Teal progress fill — top is set by GSAP to align with first dot */}
       <div
         ref={progressRef}
-        className="absolute left-6 top-0 w-0.5 md:left-1/2 md:-translate-x-1/2"
+        className="absolute left-6 w-0.5 md:left-1/2 md:-translate-x-1/2"
         style={{
           background: 'linear-gradient(to bottom, #145a62, #1d7a87)',
           boxShadow: '0 0 6px #1d7a87, 0 0 18px rgba(29, 122, 135, 0.35)',
           height: 0,
+          top: 0,
         }}
       />
 
