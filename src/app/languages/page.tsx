@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-import { getLanguages } from '@/lib/data'
+import { getLanguages, getClasses } from '@/lib/data'
 import LanguageCard from '@/components/languages/LanguageCard'
 import SectionHeading from '@/components/ui/SectionHeading'
 import LanguageFamilyTree from '@/components/languages/LanguageFamilyTree'
+import ClassesPreview from '@/components/classes/ClassesPreview'
 
 export const metadata: Metadata = {
   title: 'Languages — FLC MITAOE',
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function LanguagesPage() {
   const languages = getLanguages()
+  const classes = getClasses()
 
   return (
     <div>
@@ -28,6 +30,8 @@ export default function LanguagesPage() {
           ))}
         </div>
       </div>
+
+      <ClassesPreview classes={classes} />
     </div>
   )
 }
