@@ -12,6 +12,7 @@ export default function MembersBanner() {
     if (sessionStorage.getItem('flc_members_banner_seen')) return
     setVisible(true)
     // Start fade at 6s, remove at 6.5s
+    // NOTE: 6000/6500 are coupled to transition: 'opacity 0.5s ease' — change both together
     const fadeTimer = setTimeout(() => setFading(true), 6000)
     const closeTimer = setTimeout(() => {
       setVisible(false)
