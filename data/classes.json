@@ -1,6 +1,7 @@
 [
   {
     "languageId": "spanish",
+    "name": "Spanish",
     "flag": "🇪🇸",
     "sessions": [
       { "day": "Monday", "time": "5:00 PM – 6:30 PM", "location": "Room 204, Block C" },
@@ -11,6 +12,7 @@
   },
   {
     "languageId": "french",
+    "name": "French",
     "flag": "🇫🇷",
     "sessions": [
       { "day": "Tuesday", "time": "5:00 PM – 6:30 PM", "location": "Room 101, Block A" }
@@ -20,6 +22,7 @@
   },
   {
     "languageId": "japanese",
+    "name": "Japanese",
     "flag": "🇯🇵",
     "sessions": [
       { "day": "Wednesday", "time": "4:30 PM – 6:00 PM", "location": "Room 305, Block B" },
@@ -30,6 +33,7 @@
   },
   {
     "languageId": "german",
+    "name": "German",
     "flag": "🇩🇪",
     "sessions": [
       { "day": "Monday", "time": "6:00 PM – 7:30 PM", "location": "Room 202, Block C" }
@@ -39,6 +43,7 @@
   },
   {
     "languageId": "italian",
+    "name": "Italian",
     "flag": "🇮🇹",
     "sessions": [
       { "day": "Friday", "time": "4:00 PM – 5:30 PM", "location": "Room 103, Block A" },

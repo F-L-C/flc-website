@@ -9,6 +9,7 @@ describe('getClasses', () => {
   it('each class has required top-level fields', () => {
     for (const c of getClasses()) {
       expect(c).toHaveProperty('languageId')
+      expect(c).toHaveProperty('name')
       expect(c).toHaveProperty('flag')
       expect(c).toHaveProperty('sessions')
       expect(c).toHaveProperty('level')

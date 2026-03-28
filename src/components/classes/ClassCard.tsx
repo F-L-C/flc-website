@@ -5,8 +5,8 @@ interface Props {
 }
 
 export default function ClassCard({ classInfo }: Props) {
-  const { flag, languageId, sessions, level, signUpUrl } = classInfo
-  const languageName = languageId.charAt(0).toUpperCase() + languageId.slice(1)
+  const { flag, name, sessions, level, signUpUrl } = classInfo
+  const languageName = name
 
   return (
     <div className="bg-white border border-primary/20 rounded-2xl shadow-sm p-6 flex flex-col gap-4">
@@ -37,6 +37,7 @@ export default function ClassCard({ classInfo }: Props) {
         href={signUpUrl}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`Sign up for ${languageName} classes (opens in new tab)`}
         className="mt-auto bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-accent transition-colors text-center"
       >
         Sign Up →

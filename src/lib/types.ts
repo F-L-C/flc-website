@@ -138,6 +138,7 @@ export interface ClassSession {
 
 export interface ClassInfo {
   languageId: string
+  name: string
   flag: string
   sessions: ClassSession[]
   level: string
