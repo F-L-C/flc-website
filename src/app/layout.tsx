@@ -7,6 +7,7 @@ import SmoothScroll from '@/components/layout/SmoothScroll'
 import CursorTrail from '@/components/layout/CursorTrail'
 import EasterEggs from '@/components/layout/EasterEggs'
 import PageTransition from '@/components/layout/PageTransition'
+import NightGhost from '@/components/layout/NightGhost'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         <CursorTrail />
         <EasterEggs />
+        <NightGhost />
         <Navbar />
         <PageTransition>
           <main className="flex-1">{children}</main>
