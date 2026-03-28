@@ -1,0 +1,55 @@
+[
+  {
+    "languageId": "spanish",
+    "name": "Spanish",
+    "flag": "🇪🇸",
+    "sessions": [
+      { "day": "Monday", "time": "5:00 PM – 6:30 PM", "location": "Room 204, Block C" },
+      { "day": "Thursday", "time": "4:00 PM – 5:30 PM", "location": "Room 204, Block C" }
+    ],
+    "level": "Beginner – Intermediate",
+    "signUpUrl": "#"
+  },
+  {
+    "languageId": "french",
+    "name": "French",
+    "flag": "🇫🇷",
+    "sessions": [
+      { "day": "Tuesday", "time": "5:00 PM – 6:30 PM", "location": "Room 101, Block A" }
+    ],
+    "level": "All levels",
+    "signUpUrl": "#"
+  },
+  {
+    "languageId": "japanese",
+    "name": "Japanese",
+    "flag": "🇯🇵",
+    "sessions": [
+      { "day": "Wednesday", "time": "4:30 PM – 6:00 PM", "location": "Room 305, Block B" },
+      { "day": "Saturday", "time": "10:00 AM – 11:30 AM", "location": "Room 305, Block B" }
+    ],
+    "level": "Beginner",
+    "signUpUrl": "#"
+  },
+  {
+    "languageId": "german",
+    "name": "German",
+    "flag": "🇩🇪",
+    "sessions": [
+      { "day": "Monday", "time": "6:00 PM – 7:30 PM", "location": "Room 202, Block C" }
+    ],
+    "level": "Beginner – Intermediate",
+    "signUpUrl": "#"
+  },
+  {
+    "languageId": "italian",
+    "name": "Italian",
+    "flag": "🇮🇹",
+    "sessions": [
+      { "day": "Friday", "time": "4:00 PM – 5:30 PM", "location": "Room 103, Block A" },
+      { "day": "Sunday", "time": "11:00 AM – 12:30 PM", "location": "Room 103, Block A" }
+    ],
+    "level": "Beginner",
+    "signUpUrl": "#"
+  }
+]

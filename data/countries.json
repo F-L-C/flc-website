@@ -1,0 +1,4039 @@
+[
+  {
+    "iso": "AFG",
+    "isoNumeric": 4,
+    "name": "Afghanistan",
+    "flag": "🇦🇫",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Dari",
+        "native": "دری",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~50% of population",
+        "facts": [
+          "Dari is a variety of Persian and serves as the lingua franca of Afghanistan.",
+          "Dari has been the language of Afghan literature and administration for centuries."
+        ]
+      },
+      {
+        "name": "Pashto",
+        "native": "پښتو",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~35% of population",
+        "facts": [
+          "Pashto is spoken by the Pashtun people and has a rich oral poetry tradition.",
+          "Pashto uses a modified Arabic script with additional letters for unique sounds."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ALB",
+    "isoNumeric": 8,
+    "name": "Albania",
+    "flag": "🇦🇱",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Albanian",
+        "native": "Shqip",
+        "family": "Other / Isolates",
+        "speakers": "~100% of population",
+        "facts": [
+          "Albanian is one of the oldest languages in Europe with no close relatives.",
+          "The Albanian alphabet was standardized in 1908 at the Congress of Monastir."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "DZA",
+    "isoNumeric": 12,
+    "name": "Algeria",
+    "flag": "🇩🇿",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~72% of population",
+        "facts": [
+          "Arabic is one of the six official languages of the United Nations.",
+          "Modern Standard Arabic is derived from Classical Arabic, the language of the Quran."
+        ]
+      },
+      {
+        "name": "Tamazight (Berber)",
+        "native": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~27% of population",
+        "facts": [
+          "Tamazight uses the Tifinagh script, one of the world's oldest writing systems.",
+          "Berber languages have been spoken in North Africa for at least 4,000 years."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "AND",
+    "isoNumeric": 20,
+    "name": "Andorra",
+    "flag": "🇦🇩",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Catalan",
+        "native": "Català",
+        "family": "Romance",
+        "speakers": "~38% of population",
+        "facts": [
+          "Andorra is the only country in the world where Catalan is the sole official language.",
+          "Catalan is spoken by about 10 million people across Spain, France, and Italy."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "AGO",
+    "isoNumeric": 24,
+    "name": "Angola",
+    "flag": "🇦🇴",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~71% of population",
+        "facts": [
+          "Portuguese is spoken by over 250 million people worldwide.",
+          "Angola has the fastest-growing Portuguese-speaking population in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ATG",
+    "isoNumeric": 28,
+    "name": "Antigua and Barbuda",
+    "flag": "🇦🇬",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "English is the official language of 67 countries, more than any other language.",
+          "Antigua and Barbuda gained independence from Britain in 1981."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ARG",
+    "isoNumeric": 32,
+    "name": "Argentina",
+    "flag": "🇦🇷",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "Argentine Spanish is distinctive for its use of 'vos' instead of 'tú'.",
+          "Argentina has a large Italian-descended population, which influenced its Spanish dialect."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ARM",
+    "isoNumeric": 51,
+    "name": "Armenia",
+    "flag": "🇦🇲",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Armenian",
+        "native": "Հայերեն",
+        "family": "Other / Isolates",
+        "speakers": "~98% of population",
+        "facts": [
+          "Armenian has its own unique script created by Saint Mesrop Mashtots in 405 AD.",
+          "Armenian is an independent branch of the Indo-European language family."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "AUS",
+    "isoNumeric": 36,
+    "name": "Australia",
+    "flag": "🇦🇺",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~73% of population",
+        "facts": [
+          "Australian English has a unique vocabulary including words like 'arvo' (afternoon) and 'brekkie' (breakfast).",
+          "Before European settlement, Australia had over 250 Indigenous language groups."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "AUT",
+    "isoNumeric": 40,
+    "name": "Austria",
+    "flag": "🇦🇹",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "German",
+        "native": "Deutsch",
+        "family": "Germanic",
+        "speakers": "~98% of population",
+        "facts": [
+          "Austrian German has many unique words not used in Germany, such as 'Paradeiser' for tomato.",
+          "Vienna was once the centre of the German-speaking Habsburg Empire for centuries."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "AZE",
+    "isoNumeric": 31,
+    "name": "Azerbaijan",
+    "flag": "🇦🇿",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Azerbaijani",
+        "native": "Azərbaycanca",
+        "family": "Turkic",
+        "speakers": "~92% of population",
+        "facts": [
+          "Azerbaijani switched from Arabic to Latin to Cyrillic and back to Latin script in the 20th century.",
+          "Azerbaijani is mutually intelligible with Turkish to a significant degree."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BHS",
+    "isoNumeric": 44,
+    "name": "Bahamas",
+    "flag": "🇧🇸",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Bahamian English has strong influences from African languages brought by enslaved people.",
+          "The Bahamas was the first land Columbus reached in the Americas in 1492."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BHR",
+    "isoNumeric": 48,
+    "name": "Bahrain",
+    "flag": "🇧🇭",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Bahraini Arabic is a Gulf dialect with influences from Persian and English.",
+          "Arabic has 28 letters and is written from right to left."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BGD",
+    "isoNumeric": 50,
+    "name": "Bangladesh",
+    "flag": "🇧🇩",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Bengali",
+        "native": "বাংলা",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~98% of population",
+        "facts": [
+          "Bengali is the 7th most spoken language in the world with over 230 million speakers.",
+          "Bangladesh's Language Movement of 1952 is commemorated on International Mother Language Day (Feb 21)."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BRB",
+    "isoNumeric": 52,
+    "name": "Barbados",
+    "flag": "🇧🇧",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Barbadian Creole (Bajan) is an English-based creole widely spoken alongside standard English.",
+          "Barbados became a republic in 2021, removing the British monarch as head of state."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BLR",
+    "isoNumeric": 112,
+    "name": "Belarus",
+    "flag": "🇧🇾",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Belarusian",
+        "native": "Беларуская",
+        "family": "Slavic",
+        "speakers": "~23% of population",
+        "facts": [
+          "Belarusian is closely related to both Russian and Ukrainian.",
+          "Belarusian was suppressed during Soviet times and has seen revival efforts since independence."
+        ]
+      },
+      {
+        "name": "Russian",
+        "native": "Русский",
+        "family": "Slavic",
+        "speakers": "~70% of population",
+        "facts": [
+          "Russian is the most widely spoken Slavic language in the world.",
+          "Russian uses the Cyrillic alphabet, which was created in the 9th century."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BEL",
+    "isoNumeric": 56,
+    "name": "Belgium",
+    "flag": "🇧🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Dutch",
+        "native": "Nederlands",
+        "family": "Germanic",
+        "speakers": "~59% of population",
+        "facts": [
+          "The Dutch spoken in Belgium is called Flemish and has some distinct vocabulary.",
+          "Dutch has about 23 million native speakers worldwide."
+        ]
+      },
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~40% of population",
+        "facts": [
+          "French is spoken by about 300 million people worldwide.",
+          "Belgian French has some differences in vocabulary and pronunciation from European French."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BLZ",
+    "isoNumeric": 84,
+    "name": "Belize",
+    "flag": "🇧🇿",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~63% of population",
+        "facts": [
+          "Belize is the only country in Central America where English is the official language.",
+          "Belize Creole (Kriol) is widely spoken as a native language alongside official English."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BEN",
+    "isoNumeric": 204,
+    "name": "Benin",
+    "flag": "🇧🇯",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~35% literacy in French",
+        "facts": [
+          "French is the official language of Benin, a legacy of French colonisation.",
+          "Benin has over 50 indigenous languages, with Fon and Yoruba being widely spoken."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BTN",
+    "isoNumeric": 64,
+    "name": "Bhutan",
+    "flag": "🇧🇹",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Dzongkha",
+        "native": "རྫོང་ཁ",
+        "family": "Sino-Tibetan",
+        "speakers": "~25% of population",
+        "facts": [
+          "Dzongkha is closely related to Tibetan and uses the Tibetan script.",
+          "Bhutan is the only country that measures national success by Gross National Happiness."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BOL",
+    "isoNumeric": 68,
+    "name": "Bolivia",
+    "flag": "🇧🇴",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~60% of population",
+        "facts": [
+          "Bolivia has 37 official languages — the most of any country in the world.",
+          "Spanish is the most widely spoken but many Indigenous languages remain in daily use."
+        ]
+      },
+      {
+        "name": "Quechua",
+        "native": "Runasimi",
+        "family": "Other / Isolates",
+        "speakers": "~21% of population",
+        "facts": [
+          "Quechua was the language of the Inca Empire and is still spoken by millions in the Andes.",
+          "Quechua gave English words like 'llama', 'condor', and 'quinoa'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BIH",
+    "isoNumeric": 70,
+    "name": "Bosnia and Herzegovina",
+    "flag": "🇧🇦",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Bosnian",
+        "native": "Bosanski",
+        "family": "Slavic",
+        "speakers": "~53% of population",
+        "facts": [
+          "Bosnian, Croatian, and Serbian are mutually intelligible South Slavic languages.",
+          "Bosnian can be written in both Latin and Cyrillic scripts."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BWA",
+    "isoNumeric": 72,
+    "name": "Botswana",
+    "flag": "🇧🇼",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Tswana",
+        "native": "Setswana",
+        "family": "Niger-Congo",
+        "speakers": "~78% of population",
+        "facts": [
+          "Tswana is a Bantu language and is also spoken widely in South Africa.",
+          "Botswana has one of Africa's highest rates of literacy, partly due to language policy."
+        ]
+      },
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~2% native, widely used officially",
+        "facts": [
+          "English is the language of government and education in Botswana.",
+          "Botswana transformed from one of the world's poorest countries to middle-income in decades."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BRA",
+    "isoNumeric": 76,
+    "name": "Brazil",
+    "flag": "🇧🇷",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Brazil is the largest Portuguese-speaking country in the world by both area and population.",
+          "Brazilian Portuguese differs from European Portuguese in pronunciation, vocabulary, and grammar."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BRN",
+    "isoNumeric": 96,
+    "name": "Brunei",
+    "flag": "🇧🇳",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Malay",
+        "native": "Bahasa Melayu",
+        "family": "Austronesian",
+        "speakers": "~66% of population",
+        "facts": [
+          "Malay is the official language of four countries: Brunei, Malaysia, Singapore, and Indonesia.",
+          "Brunei Malay has its own dialect distinct from standard Malaysian Malay."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BGR",
+    "isoNumeric": 100,
+    "name": "Bulgaria",
+    "flag": "🇧🇬",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Bulgarian",
+        "native": "Български",
+        "family": "Slavic",
+        "speakers": "~85% of population",
+        "facts": [
+          "Bulgarian was the first Slavic language to be written, using the Glagolitic script in the 9th century.",
+          "Bulgaria is credited with giving the Cyrillic alphabet to the Slavic world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BFA",
+    "isoNumeric": 854,
+    "name": "Burkina Faso",
+    "flag": "🇧🇫",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~15% fluent",
+        "facts": [
+          "French serves as the official language though fewer than 15% speak it fluently.",
+          "Mooré, spoken by the Mossi people, is the most widely spoken native language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "BDI",
+    "isoNumeric": 108,
+    "name": "Burundi",
+    "flag": "🇧🇮",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Kirundi",
+        "native": "Ikirundi",
+        "family": "Niger-Congo",
+        "speakers": "~100% of population",
+        "facts": [
+          "Kirundi is a Bantu language and one of the rare cases where all citizens speak the same language.",
+          "Kirundi and Kinyarwanda (Rwanda's language) are closely related and largely mutually intelligible."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CPV",
+    "isoNumeric": 132,
+    "name": "Cabo Verde",
+    "flag": "🇨🇻",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "Cape Verdean Creole (Kriolu) is the native tongue of most Cape Verdeans.",
+          "Cape Verde is an island nation off the west coast of Africa colonised by Portugal."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KHM",
+    "isoNumeric": 116,
+    "name": "Cambodia",
+    "flag": "🇰🇭",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Khmer",
+        "native": "ខ្មែរ",
+        "family": "Other / Isolates",
+        "speakers": "~97% of population",
+        "facts": [
+          "Khmer has the largest alphabet in the world with 74 letters.",
+          "Khmer is one of the oldest written languages in Southeast Asia, with inscriptions dating to 611 AD."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CMR",
+    "isoNumeric": 120,
+    "name": "Cameroon",
+    "flag": "🇨🇲",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~80% of population",
+        "facts": [
+          "Cameroon is sometimes called 'Africa in miniature' for its cultural and linguistic diversity.",
+          "Over 280 languages are spoken in Cameroon alongside French and English."
+        ]
+      },
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~20% of population",
+        "facts": [
+          "Cameroon is one of the few African countries with two official colonial languages.",
+          "Camfranglais, a mixed language using French, English, and Pidgin, is widely used by youth."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CAN",
+    "isoNumeric": 124,
+    "name": "Canada",
+    "flag": "🇨🇦",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~59% of population",
+        "facts": [
+          "Canadian English has unique spellings like 'colour' and 'centre' blending British and American norms.",
+          "Canada is the world's second-largest country by area."
+        ]
+      },
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~22% of population",
+        "facts": [
+          "Quebec is the heartland of French Canada, where French is the sole official provincial language.",
+          "Quebec French (Joual) is distinct from European French in pronunciation and vocabulary."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CAF",
+    "isoNumeric": 140,
+    "name": "Central African Republic",
+    "flag": "🇨🇫",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Sango",
+        "native": "Sängö",
+        "family": "Niger-Congo",
+        "speakers": "~90% of population",
+        "facts": [
+          "Sango is a creole language based on the Ngbandi language and serves as the national tongue.",
+          "Sango is one of Africa's most widely spoken creole languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TCD",
+    "isoNumeric": 148,
+    "name": "Chad",
+    "flag": "🇹🇩",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~12% of population",
+        "facts": [
+          "Chadian Arabic is a distinct dialect used as a lingua franca across the country.",
+          "Chad has over 120 languages spoken among its many ethnic groups."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CHL",
+    "isoNumeric": 152,
+    "name": "Chile",
+    "flag": "🇨🇱",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Chilean Spanish is known for rapid speech and heavy use of colloquialisms ('chilenismos').",
+          "Chile is the longest country in the world from north to south, spanning 4,300 km."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CHN",
+    "isoNumeric": 156,
+    "name": "China",
+    "flag": "🇨🇳",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Mandarin Chinese",
+        "native": "普通话",
+        "family": "Sino-Tibetan",
+        "speakers": "~73% of population",
+        "facts": [
+          "Mandarin is the most spoken language in the world with over 1 billion speakers.",
+          "Chinese characters have been used for over 3,000 years, making it one of the oldest writing systems."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "COL",
+    "isoNumeric": 170,
+    "name": "Colombia",
+    "flag": "🇨🇴",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Colombian Spanish, especially the dialect of Bogotá, is considered one of the clearest in Latin America.",
+          "Colombia has 68 officially recognised Indigenous languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "COM",
+    "isoNumeric": 174,
+    "name": "Comoros",
+    "flag": "🇰🇲",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Comorian",
+        "native": "Shikomori",
+        "family": "Niger-Congo",
+        "speakers": "~96% of population",
+        "facts": [
+          "Comorian is a Bantu language with strong Arabic influences.",
+          "Comoros is one of the world's smallest and least visited countries."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "COD",
+    "isoNumeric": 180,
+    "name": "DR Congo",
+    "flag": "🇨🇩",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "DR Congo is the world's most populous French-speaking country.",
+          "Over 200 languages are spoken in the DR Congo."
+        ]
+      },
+      {
+        "name": "Lingala",
+        "native": "Lingála",
+        "family": "Niger-Congo",
+        "speakers": "~10 million native, ~40 million total",
+        "facts": [
+          "Lingala is a Bantu language widely used as a trade language along the Congo River.",
+          "Congolese rumba music spread Lingala across Africa and beyond."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "COG",
+    "isoNumeric": 178,
+    "name": "Republic of Congo",
+    "flag": "🇨🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "French is the official language of the Republic of Congo.",
+          "Lingala and Kituba are widely spoken national languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CRI",
+    "isoNumeric": 188,
+    "name": "Costa Rica",
+    "flag": "🇨🇷",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Costa Rican Spanish is known for 'ustedeo', using the formal 'usted' even in informal settings.",
+          "Costa Rica abolished its military in 1948 and has maintained peace ever since."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CIV",
+    "isoNumeric": 384,
+    "name": "Côte d'Ivoire",
+    "flag": "🇨🇮",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~55% of population",
+        "facts": [
+          "Dioula, a Mande trade language, is the most widely spoken native language in Côte d'Ivoire.",
+          "Ivorian French is a vibrant variety with its own slang called Nouchi."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "HRV",
+    "isoNumeric": 191,
+    "name": "Croatia",
+    "flag": "🇭🇷",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Croatian",
+        "native": "Hrvatski",
+        "family": "Slavic",
+        "speakers": "~96% of population",
+        "facts": [
+          "Croatian uses the Latin alphabet and is the official language of the EU.",
+          "Croatian, Serbian, and Bosnian are sometimes grouped together as 'Serbo-Croatian'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CUB",
+    "isoNumeric": 192,
+    "name": "Cuba",
+    "flag": "🇨🇺",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "Cuban Spanish is known for dropping the 's' at the end of syllables.",
+          "Cuba has one of the highest literacy rates in the world at over 99%."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CYP",
+    "isoNumeric": 196,
+    "name": "Cyprus",
+    "flag": "🇨🇾",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Greek",
+        "native": "Ελληνικά",
+        "family": "Other / Isolates",
+        "speakers": "~81% of population",
+        "facts": [
+          "Greek is one of the world's oldest recorded languages, with written history spanning 3,000 years.",
+          "Cypriot Greek has preserved some ancient features lost in Standard Modern Greek."
+        ]
+      },
+      {
+        "name": "Turkish",
+        "native": "Türkçe",
+        "family": "Turkic",
+        "speakers": "~17% of population",
+        "facts": [
+          "Turkish is spoken by the Turkish Cypriot community in northern Cyprus.",
+          "Turkish switched from Arabic to Latin script in 1928 under Atatürk's reforms."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CZE",
+    "isoNumeric": 203,
+    "name": "Czech Republic",
+    "flag": "🇨🇿",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Czech",
+        "native": "Čeština",
+        "family": "Slavic",
+        "speakers": "~96% of population",
+        "facts": [
+          "Czech uses diacritics like háček (ˇ), first introduced by Jan Hus in the 15th century.",
+          "Czech and Slovak are so closely related that speakers can generally understand each other."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "DNK",
+    "isoNumeric": 208,
+    "name": "Denmark",
+    "flag": "🇩🇰",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Danish",
+        "native": "Dansk",
+        "family": "Germanic",
+        "speakers": "~86% of population",
+        "facts": [
+          "Danish has a unique 'stød', a type of laryngealisation that distinguishes word meanings.",
+          "Danish, Norwegian, and Swedish are mutually intelligible to a significant degree."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "DJI",
+    "isoNumeric": 262,
+    "name": "Djibouti",
+    "flag": "🇩🇯",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Somali",
+        "native": "Soomaali",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~44% of population",
+        "facts": [
+          "Somali was only given a standardised written form in 1972.",
+          "Somali is a Cushitic language closely related to Oromo and Afar."
+        ]
+      },
+      {
+        "name": "Afar",
+        "native": "Qafar af",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~35% of population",
+        "facts": [
+          "Afar is spoken across Djibouti, Ethiopia, and Eritrea.",
+          "The Afar region includes the Danakil Depression, one of the hottest places on Earth."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "DOM",
+    "isoNumeric": 214,
+    "name": "Dominican Republic",
+    "flag": "🇩🇴",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "Dominican Spanish has strong influences from African languages due to the history of slavery.",
+          "The Dominican Republic shares the island of Hispaniola with Haiti."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ECU",
+    "isoNumeric": 218,
+    "name": "Ecuador",
+    "flag": "🇪🇨",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~95% of population",
+        "facts": [
+          "Ecuador is named after the equator, which runs through the country.",
+          "Kichwa (Quechua) is widely spoken among Indigenous communities in Ecuador."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "EGY",
+    "isoNumeric": 818,
+    "name": "Egypt",
+    "flag": "🇪🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Egyptian Arabic is the most widely understood Arabic dialect due to Egypt's film and music industry.",
+          "Ancient Egyptian hieroglyphics were used for over 3,500 years."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SLV",
+    "isoNumeric": 222,
+    "name": "El Salvador",
+    "flag": "🇸🇻",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "El Salvador is the smallest and most densely populated country in Central America.",
+          "El Salvador made Bitcoin legal tender in 2021, a world first."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GNQ",
+    "isoNumeric": 226,
+    "name": "Equatorial Guinea",
+    "flag": "🇬🇶",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~68% of population",
+        "facts": [
+          "Equatorial Guinea is the only Spanish-speaking country in Africa.",
+          "It is also one of the few African countries with Portuguese and French as official languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ERI",
+    "isoNumeric": 232,
+    "name": "Eritrea",
+    "flag": "🇪🇷",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Tigrinya",
+        "native": "ትግርኛ",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~55% of population",
+        "facts": [
+          "Tigrinya uses the Ge'ez (Ethiopic) script, one of the few alphabets native to Africa.",
+          "Eritrea became independent from Ethiopia in 1993 after a 30-year liberation war."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "EST",
+    "isoNumeric": 233,
+    "name": "Estonia",
+    "flag": "🇪🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Estonian",
+        "native": "Eesti",
+        "family": "Other / Isolates",
+        "speakers": "~68% of population",
+        "facts": [
+          "Estonian is a Finno-Ugric language related to Finnish and Hungarian, not to its Baltic neighbours.",
+          "Estonian has 14 grammatical cases — one of the most complex case systems in Europe."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SWZ",
+    "isoNumeric": 748,
+    "name": "Eswatini",
+    "flag": "🇸🇿",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Swazi",
+        "native": "siSwati",
+        "family": "Niger-Congo",
+        "speakers": "~90% of population",
+        "facts": [
+          "Swazi is a Bantu language closely related to Zulu and Ndebele.",
+          "Eswatini (formerly Swaziland) is one of the last absolute monarchies in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ETH",
+    "isoNumeric": 231,
+    "name": "Ethiopia",
+    "flag": "🇪🇹",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Amharic",
+        "native": "አማርኛ",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~32% of population",
+        "facts": [
+          "Amharic is the second most spoken Semitic language in the world after Arabic.",
+          "Amharic uses the Ge'ez script (Fidel), which has 33 base characters each with 7 forms."
+        ]
+      },
+      {
+        "name": "Oromo",
+        "native": "Afaan Oromoo",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~34% of population",
+        "facts": [
+          "Oromo is the most widely spoken language in Ethiopia.",
+          "Oromo switched to a Latin-based alphabet (Qubee) in 1991."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "FJI",
+    "isoNumeric": 242,
+    "name": "Fiji",
+    "flag": "🇫🇯",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Fijian",
+        "native": "Na Vosa Vakaviti",
+        "family": "Austronesian",
+        "speakers": "~57% of population",
+        "facts": [
+          "Fijian belongs to the Austronesian family and has about 300,000 native speakers.",
+          "Fiji is made up of over 330 islands in the Pacific Ocean."
+        ]
+      },
+      {
+        "name": "Hindi",
+        "native": "हिन्दी",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~37% of population",
+        "facts": [
+          "Fiji Hindi is a distinct form of Hindi brought by indentured labourers from India.",
+          "Hindi is the third most spoken language in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "FIN",
+    "isoNumeric": 246,
+    "name": "Finland",
+    "flag": "🇫🇮",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Finnish",
+        "native": "Suomi",
+        "family": "Other / Isolates",
+        "speakers": "~87% of population",
+        "facts": [
+          "Finnish has no grammatical gender and uses 15 grammatical cases.",
+          "Finnish is part of the Finno-Ugric family, unrelated to the surrounding Indo-European languages."
+        ]
+      },
+      {
+        "name": "Swedish",
+        "native": "Svenska",
+        "family": "Germanic",
+        "speakers": "~5% of population",
+        "facts": [
+          "Swedish is Finland's second official language, spoken by the Swedish-speaking minority.",
+          "Swedish and Finnish have coexisted in Finland for over 600 years."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "FRA",
+    "isoNumeric": 250,
+    "name": "France",
+    "flag": "🇫🇷",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "French evolved from Latin brought by the Romans and has contributed thousands of words to English.",
+          "The Académie Française, founded in 1635, is the official authority on the French language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GAB",
+    "isoNumeric": 266,
+    "name": "Gabon",
+    "flag": "🇬🇦",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~80% of population",
+        "facts": [
+          "French is the official language of Gabon and used in education and government.",
+          "Gabon has over 40 ethnic groups each with its own Bantu language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GMB",
+    "isoNumeric": 270,
+    "name": "Gambia",
+    "flag": "🇬🇲",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Gambia is the smallest country in mainland Africa, almost entirely surrounded by Senegal.",
+          "Mandinka is the most widely spoken indigenous language in Gambia."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GEO",
+    "isoNumeric": 268,
+    "name": "Georgia",
+    "flag": "🇬🇪",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Georgian",
+        "native": "ქართული",
+        "family": "Other / Isolates",
+        "speakers": "~88% of population",
+        "facts": [
+          "Georgian has its own unique alphabet (Mkhedruli), one of only 14 scripts in the world still in use.",
+          "Georgian is one of the oldest literary languages in the world, with texts dating to the 5th century."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "DEU",
+    "isoNumeric": 276,
+    "name": "Germany",
+    "flag": "🇩🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "German",
+        "native": "Deutsch",
+        "family": "Germanic",
+        "speakers": "~95% of population",
+        "facts": [
+          "German is the most widely spoken native language in Europe.",
+          "German compound words can be extremely long — 'Donaudampfschifffahrtsgesellschaftskapitän' is a real word."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GHA",
+    "isoNumeric": 288,
+    "name": "Ghana",
+    "flag": "🇬🇭",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Ghanaian English has its own distinct accent and vocabulary.",
+          "Ghana was the first sub-Saharan African country to gain independence from British rule in 1957."
+        ]
+      },
+      {
+        "name": "Akan",
+        "native": "Akan",
+        "family": "Niger-Congo",
+        "speakers": "~47% of population",
+        "facts": [
+          "Akan is a group of related languages including Twi and Fante.",
+          "Akan tonal language uses tone to distinguish between words with the same consonants and vowels."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GRC",
+    "isoNumeric": 300,
+    "name": "Greece",
+    "flag": "🇬🇷",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Greek",
+        "native": "Ελληνικά",
+        "family": "Other / Isolates",
+        "speakers": "~99% of population",
+        "facts": [
+          "Greek has the longest documented history of any Indo-European language, spanning over 3,400 years.",
+          "The Greek alphabet, created around 800 BC, is the ancestor of the Latin and Cyrillic alphabets."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GRD",
+    "isoNumeric": 308,
+    "name": "Grenada",
+    "flag": "🇬🇩",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Grenada is known as the 'Spice Isle' for its production of nutmeg and other spices.",
+          "Grenadian Creole French (Patois) is also spoken by some communities."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GTM",
+    "isoNumeric": 320,
+    "name": "Guatemala",
+    "flag": "🇬🇹",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~93% of population",
+        "facts": [
+          "Guatemala has 22 officially recognised Mayan languages spoken by Indigenous communities.",
+          "Guatemala City was once the capital of the entire Central American Federation."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GIN",
+    "isoNumeric": 324,
+    "name": "Guinea",
+    "flag": "🇬🇳",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "Guinea's official language is French though fewer than 15% speak it as a first language.",
+          "Pular (Fula) and Mandinka are the most widely spoken native languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GNB",
+    "isoNumeric": 624,
+    "name": "Guinea-Bissau",
+    "flag": "🇬🇼",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "Guinea-Bissau Creole (Crioulo) is the native tongue of most people.",
+          "Guinea-Bissau was a Portuguese colony until 1974."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GUY",
+    "isoNumeric": 328,
+    "name": "Guyana",
+    "flag": "🇬🇾",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~89% of population",
+        "facts": [
+          "Guyana is the only English-speaking country in South America.",
+          "Guyanese Creole (Creolese) is widely spoken as an informal native tongue."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "HTI",
+    "isoNumeric": 332,
+    "name": "Haiti",
+    "flag": "🇭🇹",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Haitian Creole",
+        "native": "Kreyòl ayisyen",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "Haitian Creole developed from French and African languages brought by enslaved people.",
+          "Haiti was the first Black republic in the world, achieving independence in 1804."
+        ]
+      },
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~5% fluent",
+        "facts": [
+          "French is a co-official language in Haiti but is mainly used in formal and governmental contexts.",
+          "Only a small educated minority speaks French as a first language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "HND",
+    "isoNumeric": 340,
+    "name": "Honduras",
+    "flag": "🇭🇳",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Honduras is home to Copán, one of the most important Maya archaeological sites.",
+          "Garifuna, a language of Afro-Caribbean origin, is spoken on the Caribbean coast."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "HUN",
+    "isoNumeric": 348,
+    "name": "Hungary",
+    "flag": "🇭🇺",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Hungarian",
+        "native": "Magyar",
+        "family": "Other / Isolates",
+        "speakers": "~99% of population",
+        "facts": [
+          "Hungarian is a Finno-Ugric language, completely unrelated to its Slavic and Germanic neighbours.",
+          "Hungarian has 18 grammatical cases and vowel harmony, making it famously difficult to learn."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ISL",
+    "isoNumeric": 352,
+    "name": "Iceland",
+    "flag": "🇮🇸",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Icelandic",
+        "native": "Íslenska",
+        "family": "Germanic",
+        "speakers": "~93% of population",
+        "facts": [
+          "Icelandic has changed so little that modern Icelanders can read medieval sagas written in Old Norse.",
+          "Iceland creates new Icelandic words rather than borrowing foreign words — e.g. 'tölva' (computer) from 'tala' (number) + 'völva' (prophetess)."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "IND",
+    "isoNumeric": 356,
+    "name": "India",
+    "flag": "🇮🇳",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Hindi",
+        "native": "हिन्दी",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~44% of population",
+        "facts": [
+          "Hindi is written in the Devanagari script and has about 600 million speakers worldwide.",
+          "India has 22 officially recognised scheduled languages and hundreds more spoken dialects."
+        ]
+      },
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~12% of population",
+        "facts": [
+          "India has one of the largest English-speaking populations in the world.",
+          "Indian English has unique expressions like 'prepone' (to move earlier) not found elsewhere."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "IDN",
+    "isoNumeric": 360,
+    "name": "Indonesia",
+    "flag": "🇮🇩",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Indonesian",
+        "native": "Bahasa Indonesia",
+        "family": "Austronesian",
+        "speakers": "~98% of population",
+        "facts": [
+          "Indonesian is based on Malay and was chosen as a unifying language at independence in 1945.",
+          "Indonesia has over 700 regional languages, making it one of the most linguistically diverse countries."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "IRN",
+    "isoNumeric": 364,
+    "name": "Iran",
+    "flag": "🇮🇷",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Persian (Farsi)",
+        "native": "فارسی",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~53% of population",
+        "facts": [
+          "Persian is one of the world's great literary languages with over 1,000 years of poetry tradition.",
+          "Persian gave English words such as 'paradise', 'bazaar', 'caravan', and 'chess'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "IRQ",
+    "isoNumeric": 368,
+    "name": "Iraq",
+    "flag": "🇮🇶",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~79% of population",
+        "facts": [
+          "Iraq is home to ancient Mesopotamia, where one of the earliest writing systems (cuneiform) was invented.",
+          "Iraqi Arabic is divided into distinct dialects spoken in urban and rural areas."
+        ]
+      },
+      {
+        "name": "Kurdish",
+        "native": "Kurdî",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~17% of population",
+        "facts": [
+          "Kurdish is spoken by over 30 million people across Iraq, Turkey, Syria, and Iran.",
+          "Kurdish has two main dialects: Kurmanji and Sorani."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "IRL",
+    "isoNumeric": 372,
+    "name": "Ireland",
+    "flag": "🇮🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~98% of population",
+        "facts": [
+          "Irish English (Hiberno-English) has unique grammar features influenced by the Irish language.",
+          "Ireland has produced some of the world's most celebrated English-language writers."
+        ]
+      },
+      {
+        "name": "Irish",
+        "native": "Gaeilge",
+        "family": "Other / Isolates",
+        "speakers": "~2% daily speakers",
+        "facts": [
+          "Irish is the first official language of Ireland and one of the oldest vernacular languages in Europe.",
+          "Irish is a Celtic language written in the Latin alphabet, though once written in Ogham script."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ISR",
+    "isoNumeric": 376,
+    "name": "Israel",
+    "flag": "🇮🇱",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Hebrew",
+        "native": "עברית",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~90% of population",
+        "facts": [
+          "Modern Hebrew is the only successfully revived dead language in human history.",
+          "Hebrew was revived as a spoken language in the late 19th century through the efforts of Eliezer Ben-Yehuda."
+        ]
+      },
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~20% of population",
+        "facts": [
+          "Arabic is spoken by Arab citizens of Israel and holds official-language status.",
+          "Israeli Arabic has absorbed many Hebrew loanwords over the decades."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ITA",
+    "isoNumeric": 380,
+    "name": "Italy",
+    "flag": "🇮🇹",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Italian",
+        "native": "Italiano",
+        "family": "Romance",
+        "speakers": "~94% of population",
+        "facts": [
+          "Italian is the closest living language to Latin.",
+          "Italian gave the world musical terms like piano, forte, soprano, and allegro."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "JAM",
+    "isoNumeric": 388,
+    "name": "Jamaica",
+    "flag": "🇯🇲",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Jamaican Patois is an English-based creole widely spoken alongside standard English.",
+          "Jamaica is known for Reggae music, which spread Jamaican Creole worldwide."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "JPN",
+    "isoNumeric": 392,
+    "name": "Japan",
+    "flag": "🇯🇵",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Japanese",
+        "native": "日本語",
+        "family": "Japonic",
+        "speakers": "~99% of population",
+        "facts": [
+          "Japanese uses three scripts simultaneously: Hiragana, Katakana, and Kanji (Chinese characters).",
+          "Japanese has an elaborate system of politeness levels (keigo) that change the entire grammar of speech."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "JOR",
+    "isoNumeric": 400,
+    "name": "Jordan",
+    "flag": "🇯🇴",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Levantine Arabic, spoken in Jordan, Syria, and Lebanon, is one of the most widely understood dialects.",
+          "Jordan is home to Petra, one of the world's most famous archaeological sites."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KAZ",
+    "isoNumeric": 398,
+    "name": "Kazakhstan",
+    "flag": "🇰🇿",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Kazakh",
+        "native": "Қазақша",
+        "family": "Turkic",
+        "speakers": "~74% of population",
+        "facts": [
+          "Kazakhstan is switching from Cyrillic to a Latin-based alphabet, a process ongoing since 2017.",
+          "Kazakh is a Turkic language closely related to Kyrgyz."
+        ]
+      },
+      {
+        "name": "Russian",
+        "native": "Русский",
+        "family": "Slavic",
+        "speakers": "~23% of population",
+        "facts": [
+          "Russian is widely used in business and urban life in Kazakhstan.",
+          "Kazakhstan has the largest Russian-speaking diaspora population outside Russia."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KEN",
+    "isoNumeric": 404,
+    "name": "Kenya",
+    "flag": "🇰🇪",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Swahili",
+        "native": "Kiswahili",
+        "family": "Niger-Congo",
+        "speakers": "~15 million native, ~50 million total",
+        "facts": [
+          "Swahili is the most widely spoken African language with over 200 million speakers across East Africa.",
+          "Swahili has absorbed loanwords from Arabic, Portuguese, English, and Hindi."
+        ]
+      },
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "English is a co-official language of Kenya used in government, education, and business.",
+          "Kenya has over 60 indigenous ethnic languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KIR",
+    "isoNumeric": 296,
+    "name": "Kiribati",
+    "flag": "🇰🇮",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Gilbertese",
+        "native": "Taetae ni Kiribati",
+        "family": "Austronesian",
+        "speakers": "~98% of population",
+        "facts": [
+          "Gilbertese has the unique feature of spanning both sides of the International Date Line.",
+          "Kiribati is one of the countries most threatened by rising sea levels."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PRK",
+    "isoNumeric": 408,
+    "name": "North Korea",
+    "flag": "🇰🇵",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Korean",
+        "native": "한국어",
+        "family": "Other / Isolates",
+        "speakers": "~100% of population",
+        "facts": [
+          "Korean uses Hangul, an alphabet invented in 1443 by King Sejong the Great.",
+          "North Korean Korean (Munhwaeo) and South Korean (Pyojuneo) have diverged in vocabulary since 1945."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KOR",
+    "isoNumeric": 410,
+    "name": "South Korea",
+    "flag": "🇰🇷",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Korean",
+        "native": "한국어",
+        "family": "Other / Isolates",
+        "speakers": "~99% of population",
+        "facts": [
+          "Korean has one of the world's highest literacy rates, partly due to the logical Hangul alphabet.",
+          "The Korean Wave (Hallyu) has made Korean one of the most studied languages globally."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KWT",
+    "isoNumeric": 414,
+    "name": "Kuwait",
+    "flag": "🇰🇼",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Kuwaiti Arabic is a Gulf dialect with influences from Persian and English.",
+          "Kuwait has one of the world's highest per-capita incomes."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KGZ",
+    "isoNumeric": 417,
+    "name": "Kyrgyzstan",
+    "flag": "🇰🇬",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Kyrgyz",
+        "native": "Кыргызча",
+        "family": "Turkic",
+        "speakers": "~72% of population",
+        "facts": [
+          "Kyrgyz is a Turkic language written in Cyrillic script.",
+          "The Manas, a Kyrgyz epic poem, is one of the longest epic poems in the world."
+        ]
+      },
+      {
+        "name": "Russian",
+        "native": "Русский",
+        "family": "Slavic",
+        "speakers": "~9% native, widely used officially",
+        "facts": [
+          "Russian is the co-official language of Kyrgyzstan and widely used in business.",
+          "Kyrgyzstan was part of the Soviet Union until 1991."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LAO",
+    "isoNumeric": 418,
+    "name": "Laos",
+    "flag": "🇱🇦",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Lao",
+        "native": "ພາສາລາວ",
+        "family": "Other / Isolates",
+        "speakers": "~75% of population",
+        "facts": [
+          "Lao and Thai are closely related and speakers can often understand each other.",
+          "Lao is a tonal language with 6 tones."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LVA",
+    "isoNumeric": 428,
+    "name": "Latvia",
+    "flag": "🇱🇻",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Latvian",
+        "native": "Latviešu",
+        "family": "Other / Isolates",
+        "speakers": "~62% of population",
+        "facts": [
+          "Latvian is one of only two surviving Baltic languages (along with Lithuanian).",
+          "Latvian has preserved features of Proto-Indo-European that other languages lost."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LBN",
+    "isoNumeric": 422,
+    "name": "Lebanon",
+    "flag": "🇱🇧",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~95% of population",
+        "facts": [
+          "Lebanese Arabic is a Levantine dialect known for mixing in French and English words.",
+          "Lebanon has one of the highest literacy rates in the Arab world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LSO",
+    "isoNumeric": 426,
+    "name": "Lesotho",
+    "flag": "🇱🇸",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Sotho",
+        "native": "Sesotho",
+        "family": "Niger-Congo",
+        "speakers": "~85% of population",
+        "facts": [
+          "Sesotho is a Bantu language spoken by the Basotho people.",
+          "Lesotho is one of only three countries in the world entirely surrounded by another country (South Africa)."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LBR",
+    "isoNumeric": 430,
+    "name": "Liberia",
+    "flag": "🇱🇷",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Liberian English has a distinctive accent and vocabulary.",
+          "Liberia was founded in 1847 by freed American slaves and has the oldest republic in Africa."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LBY",
+    "isoNumeric": 434,
+    "name": "Libya",
+    "flag": "🇱🇾",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Libyan Arabic is a Maghrebi dialect with Berber influences.",
+          "Libya has the largest proven oil reserves in Africa."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LIE",
+    "isoNumeric": 438,
+    "name": "Liechtenstein",
+    "flag": "🇱🇮",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "German",
+        "native": "Deutsch",
+        "family": "Germanic",
+        "speakers": "~94% of population",
+        "facts": [
+          "Liechtenstein is one of only two doubly landlocked countries in the world.",
+          "The Alemannic German dialect spoken in Liechtenstein is distinct from standard German."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LTU",
+    "isoNumeric": 440,
+    "name": "Lithuania",
+    "flag": "🇱🇹",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Lithuanian",
+        "native": "Lietuvių",
+        "family": "Other / Isolates",
+        "speakers": "~85% of population",
+        "facts": [
+          "Lithuanian is considered the most archaic surviving Indo-European language.",
+          "Lithuanian and Sanskrit (ancient India) share remarkable grammatical and vocabulary similarities."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LUX",
+    "isoNumeric": 442,
+    "name": "Luxembourg",
+    "flag": "🇱🇺",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Luxembourgish",
+        "native": "Lëtzebuergesch",
+        "family": "Germanic",
+        "speakers": "~77% of population",
+        "facts": [
+          "Luxembourgish became an official language only in 1984.",
+          "Luxembourg is officially trilingual — Luxembourgish, French, and German are all official languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MDG",
+    "isoNumeric": 450,
+    "name": "Madagascar",
+    "flag": "🇲🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Malagasy",
+        "native": "Malagasy",
+        "family": "Austronesian",
+        "speakers": "~98% of population",
+        "facts": [
+          "Malagasy is an Austronesian language, genetically related to languages of Southeast Asia, not Africa.",
+          "Madagascar was settled by Austronesian migrants from Borneo around 1,500 years ago."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MWI",
+    "isoNumeric": 454,
+    "name": "Malawi",
+    "flag": "🇲🇼",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Chewa",
+        "native": "Chichewa",
+        "family": "Niger-Congo",
+        "speakers": "~57% of population",
+        "facts": [
+          "Chewa (Chichewa) is a Bantu language also widely spoken in Zambia and Mozambique.",
+          "Malawi is known as the 'Warm Heart of Africa' for its hospitality."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MYS",
+    "isoNumeric": 458,
+    "name": "Malaysia",
+    "flag": "🇲🇾",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Malay",
+        "native": "Bahasa Malaysia",
+        "family": "Austronesian",
+        "speakers": "~80% of population",
+        "facts": [
+          "Malay is an Austronesian language and the official language of Malaysia, Indonesia, and Brunei.",
+          "Malaysian Malay uses the Latin Rumi script as the official writing system."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MDV",
+    "isoNumeric": 462,
+    "name": "Maldives",
+    "flag": "🇲🇻",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Dhivehi",
+        "native": "ދިވެހި",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~100% of population",
+        "facts": [
+          "Dhivehi is written in the Thaana script, which is written right-to-left.",
+          "The Maldives is the world's lowest-lying country, averaging just 1.5 metres above sea level."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MLI",
+    "isoNumeric": 466,
+    "name": "Mali",
+    "flag": "🇲🇱",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "French is Mali's official language, though Bambara (Dioula) is the most widely spoken indigenous tongue.",
+          "Mali is home to Timbuktu, historically one of the world's great centres of Islamic scholarship."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MLT",
+    "isoNumeric": 470,
+    "name": "Malta",
+    "flag": "🇲🇹",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Maltese",
+        "native": "Malti",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~90% of population",
+        "facts": [
+          "Maltese is the only Semitic language written in the Latin alphabet.",
+          "Maltese developed from Arabic brought by North African settlers in the 9th century."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MHL",
+    "isoNumeric": 584,
+    "name": "Marshall Islands",
+    "flag": "🇲🇭",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Marshallese",
+        "native": "Kajin M̧ajeļ",
+        "family": "Austronesian",
+        "speakers": "~98% of population",
+        "facts": [
+          "Marshallese is notable for its complex system of directional terms based on the ocean.",
+          "The Marshall Islands was the site of extensive US nuclear testing in the mid-20th century."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MRT",
+    "isoNumeric": 478,
+    "name": "Mauritania",
+    "flag": "🇲🇷",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~80% of population",
+        "facts": [
+          "Hassaniya Arabic, spoken in Mauritania, is a dialect descended from the Arabic of Bedouin tribes.",
+          "Mauritania's name comes from the ancient Berber kingdom of Mauretania."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MUS",
+    "isoNumeric": 480,
+    "name": "Mauritius",
+    "flag": "🇲🇺",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Mauritian Creole (Morisyen) is the native language of most Mauritians.",
+          "Mauritius is one of Africa's most prosperous nations and a popular tourist destination."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MEX",
+    "isoNumeric": 484,
+    "name": "Mexico",
+    "flag": "🇲🇽",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~93% of population",
+        "facts": [
+          "Mexico has the largest Spanish-speaking population in the world.",
+          "Mexico recognises 68 Indigenous language groups, including Nahuatl, Maya, and Zapotec."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "FSM",
+    "isoNumeric": 583,
+    "name": "Micronesia",
+    "flag": "🇫🇲",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "English is the official language of Micronesia, with 8 indigenous languages also spoken.",
+          "Micronesia consists of over 600 islands spread across the western Pacific."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MDA",
+    "isoNumeric": 498,
+    "name": "Moldova",
+    "flag": "🇲🇩",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Romanian",
+        "native": "Română",
+        "family": "Romance",
+        "speakers": "~74% of population",
+        "facts": [
+          "Moldovan Romanian is essentially the same language as standard Romanian.",
+          "Moldova was part of Romania between 1918 and 1940 and again briefly in 1941–1944."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MCO",
+    "isoNumeric": 492,
+    "name": "Monaco",
+    "flag": "🇲🇨",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "Monaco is the world's most densely populated country and second smallest by area.",
+          "Monégasque, the traditional language of Monaco, is a form of Ligurian."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MNG",
+    "isoNumeric": 496,
+    "name": "Mongolia",
+    "flag": "🇲🇳",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Mongolian",
+        "native": "Монгол",
+        "family": "Other / Isolates",
+        "speakers": "~95% of population",
+        "facts": [
+          "Mongolian has its own traditional vertical script, still used in Inner Mongolia (China).",
+          "Mongolia has the lowest population density of any country in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MNE",
+    "isoNumeric": 499,
+    "name": "Montenegro",
+    "flag": "🇲🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Montenegrin",
+        "native": "Crnogorski",
+        "family": "Slavic",
+        "speakers": "~43% of population",
+        "facts": [
+          "Montenegrin became an official language only in 2007 after independence.",
+          "Serbian, Bosnian, and Croatian are also official languages in Montenegro."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MAR",
+    "isoNumeric": 504,
+    "name": "Morocco",
+    "flag": "🇲🇦",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~65% of population",
+        "facts": [
+          "Moroccan Darija is a Maghrebi Arabic dialect with many Berber, French, and Spanish loanwords.",
+          "Morocco is one of the few Arab countries with a coastline on both the Atlantic Ocean and Mediterranean Sea."
+        ]
+      },
+      {
+        "name": "Tamazight (Berber)",
+        "native": "ⵜⴰⵎⴰⵣⵉⵖⵜ",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~26% of population",
+        "facts": [
+          "Tamazight was made an official language of Morocco in 2011.",
+          "The Tifinagh script used to write Tamazight has ancient roots in the Saharan region."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MOZ",
+    "isoNumeric": 508,
+    "name": "Mozambique",
+    "flag": "🇲🇿",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~50% of population",
+        "facts": [
+          "Portuguese is Mozambique's official language despite being the native tongue of only about 12% of citizens.",
+          "Mozambique has over 40 Bantu languages spoken across its regions."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MMR",
+    "isoNumeric": 104,
+    "name": "Myanmar",
+    "flag": "🇲🇲",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Burmese",
+        "native": "မြန်မာဘာသာ",
+        "family": "Sino-Tibetan",
+        "speakers": "~68% of population",
+        "facts": [
+          "Burmese has a circular script developed from Mon script, itself derived from Indian scripts.",
+          "Myanmar has over 100 languages spoken among its many ethnic groups."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NAM",
+    "isoNumeric": 516,
+    "name": "Namibia",
+    "flag": "🇳🇦",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~3% native, official",
+        "facts": [
+          "English became Namibia's sole official language in 1990 to unite the country's ethnic groups.",
+          "Oshiwambo is the most widely spoken native language in Namibia."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NRU",
+    "isoNumeric": 520,
+    "name": "Nauru",
+    "flag": "🇳🇷",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Nauruan",
+        "native": "Dorerin Naoero",
+        "family": "Austronesian",
+        "speakers": "~96% of population",
+        "facts": [
+          "Nauru is the world's smallest island nation and third smallest country overall.",
+          "Nauruan is an Austronesian language with no close relatives among other languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NPL",
+    "isoNumeric": 524,
+    "name": "Nepal",
+    "flag": "🇳🇵",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Nepali",
+        "native": "नेपाली",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~45% of population",
+        "facts": [
+          "Nepali is written in the Devanagari script, the same used for Hindi and Sanskrit.",
+          "Nepal is home to eight of the world's ten highest mountains, including Everest."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NLD",
+    "isoNumeric": 528,
+    "name": "Netherlands",
+    "flag": "🇳🇱",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Dutch",
+        "native": "Nederlands",
+        "family": "Germanic",
+        "speakers": "~95% of population",
+        "facts": [
+          "Dutch is spoken by about 23 million people and is the parent language of Afrikaans.",
+          "Dutch gave English words like 'cookie', 'yacht', 'landscape', and 'boss'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NZL",
+    "isoNumeric": 554,
+    "name": "New Zealand",
+    "flag": "🇳🇿",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~96% of population",
+        "facts": [
+          "New Zealand English has a distinctive accent where short 'i' sounds are raised.",
+          "New Zealand was the first self-governing country to grant women the vote in 1893."
+        ]
+      },
+      {
+        "name": "Māori",
+        "native": "Te Reo Māori",
+        "family": "Austronesian",
+        "speakers": "~4% of population",
+        "facts": [
+          "Māori is a Polynesian language and has been an official language of New Zealand since 1987.",
+          "The Māori language is experiencing a revival through immersion schools called kura kaupapa."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NIC",
+    "isoNumeric": 558,
+    "name": "Nicaragua",
+    "flag": "🇳🇮",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~97% of population",
+        "facts": [
+          "Nicaragua uses 'vos' instead of 'tú' for the second-person singular, like Argentina.",
+          "Lake Nicaragua is the only freshwater lake in the world containing sharks."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NER",
+    "isoNumeric": 562,
+    "name": "Niger",
+    "flag": "🇳🇪",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "French is the official language of Niger though Hausa is the most widely spoken native language.",
+          "Niger is the largest country in West Africa by area."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NGA",
+    "isoNumeric": 566,
+    "name": "Nigeria",
+    "flag": "🇳🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Nigeria has over 500 indigenous languages, more than almost any other country.",
+          "Nigerian Pidgin English is spoken by over 75 million people as a native or second language."
+        ]
+      },
+      {
+        "name": "Hausa",
+        "native": "Hausa",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~30% of population",
+        "facts": [
+          "Hausa is the most widely spoken language in West Africa.",
+          "Hausa has a rich tradition of oral literature and music."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "MKD",
+    "isoNumeric": 807,
+    "name": "North Macedonia",
+    "flag": "🇲🇰",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Macedonian",
+        "native": "Македонски",
+        "family": "Slavic",
+        "speakers": "~74% of population",
+        "facts": [
+          "Macedonian and Bulgarian are very closely related Slavic languages.",
+          "Macedonian uses the Cyrillic alphabet, officially codified in 1945."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "NOR",
+    "isoNumeric": 578,
+    "name": "Norway",
+    "flag": "🇳🇴",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Norwegian",
+        "native": "Norsk",
+        "family": "Germanic",
+        "speakers": "~95% of population",
+        "facts": [
+          "Norway has two official written standards: Bokmål (used by ~85%) and Nynorsk (used by ~15%).",
+          "Norwegian, Danish, and Swedish are mutually intelligible and form a dialect continuum."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "OMN",
+    "isoNumeric": 512,
+    "name": "Oman",
+    "flag": "🇴🇲",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Omani Arabic is a Gulf dialect with ancient roots.",
+          "Oman has a maritime tradition that spread the Arabic language along the East African coast."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PAK",
+    "isoNumeric": 586,
+    "name": "Pakistan",
+    "flag": "🇵🇰",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Urdu",
+        "native": "اردو",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~8% native, widely used as lingua franca",
+        "facts": [
+          "Urdu is the national language of Pakistan but Punjabi is the most widely spoken mother tongue.",
+          "Urdu and Hindi are mutually intelligible in spoken form but use different scripts."
+        ]
+      },
+      {
+        "name": "Punjabi",
+        "native": "ਪੰਜਾਬੀ",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~44% of population",
+        "facts": [
+          "Punjabi is the most spoken language in Pakistan by native speakers.",
+          "Punjabi has a rich literary tradition including Sufi poetry."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PLW",
+    "isoNumeric": 585,
+    "name": "Palau",
+    "flag": "🇵🇼",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Palauan",
+        "native": "Tekoi er a Belau",
+        "family": "Austronesian",
+        "speakers": "~66% of population",
+        "facts": [
+          "Palauan is an Austronesian language related to languages of Indonesia and the Philippines.",
+          "Palau is famous for its marine biodiversity and underwater caves."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PAN",
+    "isoNumeric": 591,
+    "name": "Panama",
+    "flag": "🇵🇦",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~92% of population",
+        "facts": [
+          "Panama is the only place in the world where you can see the sun rise over the Pacific and set over the Atlantic.",
+          "The Panama Canal connects the Atlantic and Pacific Oceans."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PNG",
+    "isoNumeric": 598,
+    "name": "Papua New Guinea",
+    "flag": "🇵🇬",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Tok Pisin",
+        "native": "Tok Pisin",
+        "family": "Germanic",
+        "speakers": "~50% of population",
+        "facts": [
+          "Papua New Guinea has over 800 languages, the most of any country in the world.",
+          "Tok Pisin is an English-based creole and the most widely spoken language in the country."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PRY",
+    "isoNumeric": 600,
+    "name": "Paraguay",
+    "flag": "🇵🇾",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~68% of population",
+        "facts": [
+          "Paraguay is one of the most bilingual countries in the world.",
+          "Spanish and Guaraní are both official languages of Paraguay."
+        ]
+      },
+      {
+        "name": "Guaraní",
+        "native": "Avañe'ẽ",
+        "family": "Other / Isolates",
+        "speakers": "~90% of population",
+        "facts": [
+          "Guaraní is one of the few Indigenous languages to be an official language of a country.",
+          "Guaraní gave English words like 'jaguar', 'tapioca', and 'toucan'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PER",
+    "isoNumeric": 604,
+    "name": "Peru",
+    "flag": "🇵🇪",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~84% of population",
+        "facts": [
+          "Peru was the heart of the Inca Empire, which used Quechua as its official language.",
+          "Quechua is still spoken by millions in Peru and is a co-official language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PHL",
+    "isoNumeric": 608,
+    "name": "Philippines",
+    "flag": "🇵🇭",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Filipino",
+        "native": "Filipino",
+        "family": "Austronesian",
+        "speakers": "~45 million native, ~90 million total",
+        "facts": [
+          "Filipino is based on Tagalog and is one of two official languages of the Philippines.",
+          "The Philippines has over 170 languages, reflecting its 7,000+ island archipelago."
+        ]
+      },
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~64% of population",
+        "facts": [
+          "The Philippines has the third-largest English-speaking population in the world.",
+          "Philippine English has unique local expressions and a distinctive accent."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "POL",
+    "isoNumeric": 616,
+    "name": "Poland",
+    "flag": "🇵🇱",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Polish",
+        "native": "Polski",
+        "family": "Slavic",
+        "speakers": "~97% of population",
+        "facts": [
+          "Polish has seven grammatical cases and a complex system of grammatical gender.",
+          "Polish uses the Latin alphabet with additional letters like ą, ę, ó, ś, ź, ż, and ł."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "PRT",
+    "isoNumeric": 620,
+    "name": "Portugal",
+    "flag": "🇵🇹",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Portuguese is the 6th most widely spoken language in the world.",
+          "Portugal's Age of Discovery in the 15th–16th centuries spread Portuguese across four continents."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "QAT",
+    "isoNumeric": 634,
+    "name": "Qatar",
+    "flag": "🇶🇦",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~40% of population (most residents are expatriates)",
+        "facts": [
+          "Qatari Arabic is a Gulf dialect related to Bahraini and Kuwaiti Arabic.",
+          "Qatar has the highest GDP per capita in the Arab world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ROU",
+    "isoNumeric": 642,
+    "name": "Romania",
+    "flag": "🇷🇴",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Romanian",
+        "native": "Română",
+        "family": "Romance",
+        "speakers": "~91% of population",
+        "facts": [
+          "Romanian is the only Romance language in Eastern Europe, descended from Latin spoken in the Roman province of Dacia.",
+          "Romanian has preserved the Latin case system better than French, Spanish, or Italian."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "RUS",
+    "isoNumeric": 643,
+    "name": "Russia",
+    "flag": "🇷🇺",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Russian",
+        "native": "Русский",
+        "family": "Slavic",
+        "speakers": "~85% of population",
+        "facts": [
+          "Russian is the most geographically widespread language in the world by landmass.",
+          "Russian has six grammatical cases and does not use articles."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "RWA",
+    "isoNumeric": 646,
+    "name": "Rwanda",
+    "flag": "🇷🇼",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Kinyarwanda",
+        "native": "Ikinyarwanda",
+        "family": "Niger-Congo",
+        "speakers": "~100% of population",
+        "facts": [
+          "Rwanda is one of Africa's most linguistically unified countries — almost everyone speaks Kinyarwanda.",
+          "Rwanda became an English-speaking country in 2009, joining the Commonwealth."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "KNA",
+    "isoNumeric": 659,
+    "name": "Saint Kitts and Nevis",
+    "flag": "🇰🇳",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Saint Kitts and Nevis is the smallest sovereign state in the Americas.",
+          "Saint Kitts was the first British colony in the Caribbean."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LCA",
+    "isoNumeric": 662,
+    "name": "Saint Lucia",
+    "flag": "🇱🇨",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Saint Lucian Creole French (Kwéyòl) is widely spoken alongside English.",
+          "Saint Lucia has changed hands between Britain and France 14 times."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "VCT",
+    "isoNumeric": 670,
+    "name": "Saint Vincent and the Grenadines",
+    "flag": "🇻🇨",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Vincentian Creole is widely spoken alongside standard English.",
+          "Saint Vincent is home to the active La Soufrière volcano."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "WSM",
+    "isoNumeric": 882,
+    "name": "Samoa",
+    "flag": "🇼🇸",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Samoan",
+        "native": "Gagana fa'a Sāmoa",
+        "family": "Austronesian",
+        "speakers": "~97% of population",
+        "facts": [
+          "Samoan is a Polynesian language closely related to Tongan and Fijian.",
+          "In 2011, Samoa skipped a day by moving to the west side of the International Date Line."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SMR",
+    "isoNumeric": 674,
+    "name": "San Marino",
+    "flag": "🇸🇲",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Italian",
+        "native": "Italiano",
+        "family": "Romance",
+        "speakers": "~100% of population",
+        "facts": [
+          "San Marino claims to be the world's oldest republic, founded in 301 AD.",
+          "San Marino is entirely surrounded by Italy."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "STP",
+    "isoNumeric": 678,
+    "name": "São Tomé and Príncipe",
+    "flag": "🇸🇹",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~95% of population",
+        "facts": [
+          "São Tomé and Príncipe is the second smallest country in Africa.",
+          "The islands have unique creole languages descended from Portuguese."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SAU",
+    "isoNumeric": 682,
+    "name": "Saudi Arabia",
+    "flag": "🇸🇦",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Saudi Arabic (Hejazi and Najdi) are two major dialects within the country.",
+          "Saudi Arabia is home to Mecca and Medina, the two holiest cities in Islam."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SEN",
+    "isoNumeric": 686,
+    "name": "Senegal",
+    "flag": "🇸🇳",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~25% fluent",
+        "facts": [
+          "French is the official language but Wolof is the true lingua franca, spoken by ~80% of the population.",
+          "Dakar, Senegal's capital, was once the capital of French West Africa."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SRB",
+    "isoNumeric": 688,
+    "name": "Serbia",
+    "flag": "🇷🇸",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Serbian",
+        "native": "Српски",
+        "family": "Slavic",
+        "speakers": "~88% of population",
+        "facts": [
+          "Serbian is the only European language that is officially digraphic — using both Cyrillic and Latin scripts.",
+          "Serbian, Croatian, and Bosnian are largely mutually intelligible."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SLE",
+    "isoNumeric": 694,
+    "name": "Sierra Leone",
+    "flag": "🇸🇱",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Sierra Leonean Krio, an English-based creole, is spoken by most of the population.",
+          "Sierra Leone was founded as a settlement for freed slaves in 1792."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SGP",
+    "isoNumeric": 702,
+    "name": "Singapore",
+    "flag": "🇸🇬",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~48% of population",
+        "facts": [
+          "Singlish (Singaporean Creole English) is a unique blend of English, Malay, Hokkien, and Tamil.",
+          "Singapore has four official languages: English, Mandarin, Malay, and Tamil."
+        ]
+      },
+      {
+        "name": "Mandarin Chinese",
+        "native": "普通话",
+        "family": "Sino-Tibetan",
+        "speakers": "~30% of population",
+        "facts": [
+          "Singapore's 'Speak Mandarin' campaign promoted Mandarin over other Chinese dialects.",
+          "Singapore is one of Asia's most multilingual societies."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SVK",
+    "isoNumeric": 703,
+    "name": "Slovakia",
+    "flag": "🇸🇰",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Slovak",
+        "native": "Slovenčina",
+        "family": "Slavic",
+        "speakers": "~83% of population",
+        "facts": [
+          "Slovak and Czech are so closely related that speakers can easily understand each other.",
+          "Slovak uses the Latin alphabet with diacritics including the ˇ (háček)."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SVN",
+    "isoNumeric": 705,
+    "name": "Slovenia",
+    "flag": "🇸🇮",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Slovenian",
+        "native": "Slovenščina",
+        "family": "Slavic",
+        "speakers": "~91% of population",
+        "facts": [
+          "Slovenian is one of the few languages in the world that still uses the dual grammatical number.",
+          "Slovenia is the only country whose name contains the word 'love' (ljubiti = to love in Slovenian)."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SLB",
+    "isoNumeric": 90,
+    "name": "Solomon Islands",
+    "flag": "🇸🇧",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Solomon Islands Pijin",
+        "native": "Pijin",
+        "family": "Germanic",
+        "speakers": "~65% of population",
+        "facts": [
+          "Pijin is an English-based creole that developed as a trade language among over 70 local language groups.",
+          "The Solomon Islands has one of the highest per-capita language diversities in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SOM",
+    "isoNumeric": 706,
+    "name": "Somalia",
+    "flag": "🇸🇴",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Somali",
+        "native": "Soomaali",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~98% of population",
+        "facts": [
+          "Somalia is one of the most linguistically uniform countries in Africa.",
+          "Somali poetry has a rich oral tradition; the language was not written until 1972."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ZAF",
+    "isoNumeric": 710,
+    "name": "South Africa",
+    "flag": "🇿🇦",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Zulu",
+        "native": "isiZulu",
+        "family": "Niger-Congo",
+        "speakers": "~25% of population",
+        "facts": [
+          "Zulu is South Africa's most spoken home language with over 12 million speakers.",
+          "Zulu is a Bantu language known for its click consonants adopted from neighbouring Khoisan languages."
+        ]
+      },
+      {
+        "name": "Afrikaans",
+        "native": "Afrikaans",
+        "family": "Germanic",
+        "speakers": "~14% of population",
+        "facts": [
+          "Afrikaans evolved from 17th-century Dutch and is the youngest Germanic language.",
+          "South Africa has 11 official languages — the most of any African country."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SSD",
+    "isoNumeric": 728,
+    "name": "South Sudan",
+    "flag": "🇸🇸",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "South Sudan became the world's newest country in 2011.",
+          "Dinka and Nuer are the most widely spoken native languages."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ESP",
+    "isoNumeric": 724,
+    "name": "Spain",
+    "flag": "🇪🇸",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~99% of population",
+        "facts": [
+          "Spanish is the second most spoken language in the world by native speakers, with over 500 million.",
+          "Spain recognises Catalan, Basque, Galician, and other regional languages as co-official in their regions."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "LKA",
+    "isoNumeric": 144,
+    "name": "Sri Lanka",
+    "flag": "🇱🇰",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Sinhala",
+        "native": "සිංහල",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~74% of population",
+        "facts": [
+          "Sinhala is written in the Sinhala script, one of the world's most rounded alphabets.",
+          "Sinhala is spoken only in Sri Lanka, making it a true linguistic isolate in terms of geography."
+        ]
+      },
+      {
+        "name": "Tamil",
+        "native": "தமிழ்",
+        "family": "Other / Isolates",
+        "speakers": "~18% of population",
+        "facts": [
+          "Tamil is one of the world's longest surviving classical languages with texts dating back 2,000+ years.",
+          "Tamil is spoken by millions across India, Sri Lanka, Singapore, and Malaysia."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SDN",
+    "isoNumeric": 736,
+    "name": "Sudan",
+    "flag": "🇸🇩",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~70% of population",
+        "facts": [
+          "Sudanese Arabic is a dialect with Nubian and other African language influences.",
+          "Sudan was home to the ancient Kingdom of Kush, which had its own Meroitic script."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SUR",
+    "isoNumeric": 740,
+    "name": "Suriname",
+    "flag": "🇸🇷",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Dutch",
+        "native": "Nederlands",
+        "family": "Germanic",
+        "speakers": "~60% of population",
+        "facts": [
+          "Suriname is the only Dutch-speaking country in South America.",
+          "Sranan Tongo, an English-based creole, is the most widely spoken native language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SWE",
+    "isoNumeric": 752,
+    "name": "Sweden",
+    "flag": "🇸🇪",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Swedish",
+        "native": "Svenska",
+        "family": "Germanic",
+        "speakers": "~90% of population",
+        "facts": [
+          "Swedish has a distinctive musical intonation (pitch accent) that distinguishes word meanings.",
+          "Swedish gave English words like 'smorgasbord', 'ombudsman', and 'tungsten'."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "CHE",
+    "isoNumeric": 756,
+    "name": "Switzerland",
+    "flag": "🇨🇭",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "German",
+        "native": "Deutsch",
+        "family": "Germanic",
+        "speakers": "~63% of population",
+        "facts": [
+          "Swiss German dialects (Schweizerdeutsch) differ so much from standard German that it is almost unintelligible to non-Swiss Germans.",
+          "German is the most widely spoken native language in the EU."
+        ]
+      },
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "~23% of population",
+        "facts": [
+          "French is spoken in the western cantons, a region called 'Romandy'.",
+          "About 45% of modern English words have French origins."
+        ]
+      },
+      {
+        "name": "Italian",
+        "native": "Italiano",
+        "family": "Romance",
+        "speakers": "~8% of population",
+        "facts": [
+          "Italian is spoken primarily in the canton of Ticino.",
+          "Italy has more UNESCO World Heritage Sites than any other country."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "SYR",
+    "isoNumeric": 760,
+    "name": "Syria",
+    "flag": "🇸🇾",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~90% of population",
+        "facts": [
+          "Syrian Arabic is a Levantine dialect known for its melodic quality.",
+          "Syria is home to some of the world's oldest continuously inhabited cities, including Damascus and Aleppo."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TWN",
+    "isoNumeric": 158,
+    "name": "Taiwan",
+    "flag": "🇹🇼",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Mandarin Chinese",
+        "native": "繁體中文",
+        "family": "Sino-Tibetan",
+        "speakers": "~83% of population",
+        "facts": [
+          "Taiwan uses Traditional Chinese characters, unlike Mainland China's Simplified script.",
+          "Taiwanese Hokkien (Minnan) is widely spoken alongside Mandarin."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TJK",
+    "isoNumeric": 762,
+    "name": "Tajikistan",
+    "flag": "🇹🇯",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Tajik",
+        "native": "Тоҷикӣ",
+        "family": "Indo-Aryan / Indo-Iranian",
+        "speakers": "~84% of population",
+        "facts": [
+          "Tajik is essentially a form of Persian (Farsi) written in a modified Cyrillic script.",
+          "Tajikistan's Pamir Mountains are among the highest in the world."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TZA",
+    "isoNumeric": 834,
+    "name": "Tanzania",
+    "flag": "🇹🇿",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Swahili",
+        "native": "Kiswahili",
+        "family": "Niger-Congo",
+        "speakers": "~99% of population",
+        "facts": [
+          "Tanzania is the homeland of Swahili, which originated on the East African coast.",
+          "Swahili is a Bantu language with Arabic loanwords absorbed through centuries of trade."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "THA",
+    "isoNumeric": 764,
+    "name": "Thailand",
+    "flag": "🇹🇭",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Thai",
+        "native": "ภาษาไทย",
+        "family": "Other / Isolates",
+        "speakers": "~90% of population",
+        "facts": [
+          "Thai is a tonal language with 5 tones, meaning the same syllable can have 5 different meanings.",
+          "The Thai script was developed in 1283 by King Ramkhamhaeng."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TLS",
+    "isoNumeric": 626,
+    "name": "Timor-Leste",
+    "flag": "🇹🇱",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Tetum",
+        "native": "Tetun",
+        "family": "Austronesian",
+        "speakers": "~36% native, ~80% total",
+        "facts": [
+          "Tetum is an Austronesian language that has absorbed many Portuguese loanwords.",
+          "Timor-Leste became one of the world's newest countries in 2002."
+        ]
+      },
+      {
+        "name": "Portuguese",
+        "native": "Português",
+        "family": "Romance",
+        "speakers": "~5% native, widely used officially",
+        "facts": [
+          "Portuguese is a co-official language of Timor-Leste, a legacy of Portuguese colonisation.",
+          "Timor-Leste is the only East Asian country with Portuguese as an official language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TGO",
+    "isoNumeric": 768,
+    "name": "Togo",
+    "flag": "🇹🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "French",
+        "native": "Français",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "French is the official language of Togo while Ewe and Kabiyé are national languages.",
+          "Togo is one of Africa's smallest countries but is linguistically diverse."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TON",
+    "isoNumeric": 776,
+    "name": "Tonga",
+    "flag": "🇹🇴",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Tongan",
+        "native": "lea faka-Tonga",
+        "family": "Austronesian",
+        "speakers": "~97% of population",
+        "facts": [
+          "Tongan is a Polynesian language closely related to Samoan and Māori.",
+          "Tonga is the only Pacific nation that was never colonised."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TTO",
+    "isoNumeric": 780,
+    "name": "Trinidad and Tobago",
+    "flag": "🇹🇹",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~98% of population",
+        "facts": [
+          "Trinidadian English Creole (Trinidadian Creole) blends English with French, Spanish, and African languages.",
+          "Trinidad and Tobago is the birthplace of Steelpan music and Calypso."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TUN",
+    "isoNumeric": 788,
+    "name": "Tunisia",
+    "flag": "🇹🇳",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~98% of population",
+        "facts": [
+          "Tunisian Arabic (Derja) is a Maghrebi dialect with French and Berber influences.",
+          "Tunisia was the site of ancient Carthage, once the greatest rival of Rome."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TUR",
+    "isoNumeric": 792,
+    "name": "Turkey",
+    "flag": "🇹🇷",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Turkish",
+        "native": "Türkçe",
+        "family": "Turkic",
+        "speakers": "~85% of population",
+        "facts": [
+          "Turkish switched from Arabic script to Latin alphabet in 1928 as part of Atatürk's reforms.",
+          "Turkish is the most widely spoken Turkic language with over 75 million speakers."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TKM",
+    "isoNumeric": 795,
+    "name": "Turkmenistan",
+    "flag": "🇹🇲",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Turkmen",
+        "native": "Türkmen dili",
+        "family": "Turkic",
+        "speakers": "~72% of population",
+        "facts": [
+          "Turkmen switched from Cyrillic to Latin script in 1993 after independence.",
+          "Turkmenistan has one of the world's largest natural gas reserves."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "TUV",
+    "isoNumeric": 798,
+    "name": "Tuvalu",
+    "flag": "🇹🇻",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Tuvaluan",
+        "native": "Te Ggana Tuuvalu",
+        "family": "Austronesian",
+        "speakers": "~97% of population",
+        "facts": [
+          "Tuvalu is the second smallest country in the world by area.",
+          "Tuvalu sold its internet domain '.tv' for millions, providing significant national income."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "UGA",
+    "isoNumeric": 800,
+    "name": "Uganda",
+    "flag": "🇺🇬",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Uganda has over 40 indigenous languages, with Luganda being the most widely spoken native tongue.",
+          "Uganda has one of the world's youngest and fastest-growing populations."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "UKR",
+    "isoNumeric": 804,
+    "name": "Ukraine",
+    "flag": "🇺🇦",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Ukrainian",
+        "native": "Українська",
+        "family": "Slavic",
+        "speakers": "~67% of population",
+        "facts": [
+          "Ukrainian uses the Cyrillic alphabet and is closely related to Russian and Belarusian.",
+          "Ukrainian is known for its rich folk song tradition, some of which date back hundreds of years."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ARE",
+    "isoNumeric": 784,
+    "name": "United Arab Emirates",
+    "flag": "🇦🇪",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~42% of population (most residents are expatriates)",
+        "facts": [
+          "Gulf Arabic, spoken in the UAE, is one of the most prestigious Arabic dialects.",
+          "The UAE is home to Dubai, one of the world's fastest-growing cities."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "GBR",
+    "isoNumeric": 826,
+    "name": "United Kingdom",
+    "flag": "🇬🇧",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~98% of population",
+        "facts": [
+          "English has more words than almost any other language — the Oxford English Dictionary contains 171,476 current words.",
+          "English spread across the world through British colonialism, becoming the global lingua franca."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "USA",
+    "isoNumeric": 840,
+    "name": "United States",
+    "flag": "🇺🇸",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "~79% of population",
+        "facts": [
+          "The USA has no official language at the federal level, though English is de facto.",
+          "Spanish is spoken by over 40 million people in the US, making it the second most spoken language."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "URY",
+    "isoNumeric": 858,
+    "name": "Uruguay",
+    "flag": "🇺🇾",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~98% of population",
+        "facts": [
+          "Uruguayan Spanish uses 'vos' and is heavily influenced by Italian immigration.",
+          "Uruguay was the first country in Latin America to legalise marijuana."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "UZB",
+    "isoNumeric": 860,
+    "name": "Uzbekistan",
+    "flag": "🇺🇿",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Uzbek",
+        "native": "O'zbek tili",
+        "family": "Turkic",
+        "speakers": "~74% of population",
+        "facts": [
+          "Uzbek switched from Cyrillic to Latin script in 1993 after independence from the Soviet Union.",
+          "Samarkand, in Uzbekistan, was one of the most important cities on the ancient Silk Road."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "VUT",
+    "isoNumeric": 548,
+    "name": "Vanuatu",
+    "flag": "🇻🇺",
+    "continent": "Oceania",
+    "languages": [
+      {
+        "name": "Bislama",
+        "native": "Bislama",
+        "family": "Germanic",
+        "speakers": "~23% native, ~95% total",
+        "facts": [
+          "Bislama is an English-based creole and serves as the national lingua franca.",
+          "Vanuatu has the world's highest density of languages per capita — over 110 languages for fewer than 300,000 people."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "VAT",
+    "isoNumeric": 336,
+    "name": "Vatican City",
+    "flag": "🇻🇦",
+    "continent": "Europe",
+    "languages": [
+      {
+        "name": "Latin",
+        "native": "Latina",
+        "family": "Romance",
+        "speakers": "official language",
+        "facts": [
+          "Vatican City is the only country where Latin is an official language.",
+          "Vatican City is the smallest country in the world by both area and population."
+        ]
+      },
+      {
+        "name": "Italian",
+        "native": "Italiano",
+        "family": "Romance",
+        "speakers": "daily language of most residents",
+        "facts": [
+          "Italian is the primary spoken language of Vatican daily life.",
+          "The Vatican published the world's first Latin hashtag in 2012."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "VEN",
+    "isoNumeric": 862,
+    "name": "Venezuela",
+    "flag": "🇻🇪",
+    "continent": "Americas",
+    "languages": [
+      {
+        "name": "Spanish",
+        "native": "Español",
+        "family": "Romance",
+        "speakers": "~97% of population",
+        "facts": [
+          "Venezuelan Spanish is known for its Caribbean intonation and rapid speech.",
+          "Venezuela has the world's largest proven oil reserves."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "VNM",
+    "isoNumeric": 704,
+    "name": "Vietnam",
+    "flag": "🇻🇳",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Vietnamese",
+        "native": "Tiếng Việt",
+        "family": "Other / Isolates",
+        "speakers": "~87% of population",
+        "facts": [
+          "Vietnamese uses a Latin-based alphabet with tone marks, developed by 17th-century missionaries.",
+          "Vietnamese is a tonal language with 6 tones, where each tone gives a syllable a different meaning."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "YEM",
+    "isoNumeric": 887,
+    "name": "Yemen",
+    "flag": "🇾🇪",
+    "continent": "Asia",
+    "languages": [
+      {
+        "name": "Arabic",
+        "native": "العربية",
+        "family": "Semitic / Afro-Asiatic",
+        "speakers": "~100% of population",
+        "facts": [
+          "Yemeni Arabic includes several dialects, with Sanaani being the most widely studied.",
+          "The Soqotri language, spoken on Yemen's Socotra Island, is a rare South Arabian tongue."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ZMB",
+    "isoNumeric": 894,
+    "name": "Zambia",
+    "flag": "🇿🇲",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "English",
+        "native": "English",
+        "family": "Germanic",
+        "speakers": "official language",
+        "facts": [
+          "Zambia has 73 indigenous languages, with Bemba being the most widely spoken.",
+          "Zambia is home to Victoria Falls, one of the world's largest waterfalls."
+        ]
+      }
+    ]
+  },
+  {
+    "iso": "ZWE",
+    "isoNumeric": 716,
+    "name": "Zimbabwe",
+    "flag": "🇿🇼",
+    "continent": "Africa",
+    "languages": [
+      {
+        "name": "Shona",
+        "native": "chiShona",
+        "family": "Niger-Congo",
+        "speakers": "~70% of population",
+        "facts": [
+          "Shona is a Bantu language and the most widely spoken indigenous language in Zimbabwe.",
+          "Zimbabwe has 16 official languages — more than any other country in the world."
+        ]
+      },
+      {
+        "name": "Ndebele",
+        "native": "isiNdebele",
+        "family": "Niger-Congo",
+        "speakers": "~20% of population",
+        "facts": [
+          "Ndebele is related to Zulu and was brought to Zimbabwe by Ndebele people in the 19th century.",
+          "Ndebele is known for its distinctive click consonants."
+        ]
+      }
+    ]
+  }
+]

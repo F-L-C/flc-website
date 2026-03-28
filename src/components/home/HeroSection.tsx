@@ -71,7 +71,7 @@ export default function HeroSection() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="mt-6 font-body text-xl text-text-dark/70"
         >
-          Life Long Language Learning
+          To Foster Lifelong Passion For Language Learning
         </motion.p>
         <motion.div
           variants={fadeUp}

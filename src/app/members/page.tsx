@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getMembers, getLanguages } from '@/lib/data'
 import SectionHeading from '@/components/ui/SectionHeading'
 import MembersFilter from '@/components/members/MembersFilter'
+import MembersBanner from '@/components/members/MembersBanner'
 
 export const metadata: Metadata = { title: 'Members — FLC MITAOE' }
 
@@ -11,6 +12,7 @@ export default function MembersPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-6 py-20">
+      <MembersBanner />
       <SectionHeading title="Meet the Club" subtitle="Hover over a card to flip it." />
       <MembersFilter members={members} languages={languages} />
     </div>

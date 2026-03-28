@@ -71,6 +71,8 @@ Use `font-heading` / `font-body` utility classes, not raw font-family values. Cu
 
 All GSAP components must `gsap.registerPlugin(ScrollTrigger)` at module level and clean up with `tl.kill()` / `cancelAnimationFrame` in the `useEffect` return.
 
+**Gotcha:** `SectionHeading` animates with `clipPath: inset(0 0 100% 0)`. Cormorant Garamond has tall descenders ('g', 'p', 'y') that fall below the text baseline — they get clipped unless the animated element has bottom padding. Add `pb-2` to any heading element inside a GSAP clip-path container.
+
 ### Path Alias
 
 `@/*` maps to `./src/*`. Always use this alias for imports from `src/`.

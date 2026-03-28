@@ -5,7 +5,7 @@
 <h1 align="center">Foreign Language Club — MITAOE</h1>
 
 <p align="center">
-  <em>Life Long Language Learning</em>
+  <em>To Foster Lifelong Passion For Language Learning</em>
 </p>
 
 <p align="center">
@@ -19,6 +19,55 @@
   The official website of the Foreign Language Club, MIT Academy of Engineering, Alandi.<br/>
   Covers Spanish, French, Japanese, German, and Italian.
 </p>
+
+---
+
+## Documentation
+
+| Doc | Description |
+|-----|-------------|
+| [docs/data.md](docs/data.md) | Every JSON data file — shape, fields, accessors, and which components use it |
+| [docs/features.md](docs/features.md) | Every feature and page section — what it does and where the code lives |
+| [docs/routes.md](docs/routes.md) | Full route map — every URL, what renders there, and how it's generated |
+| [docs/versioning.md](docs/versioning.md) | Release process, bundle analysis guide, and how to read the treemap |
+| [CHANGELOG.md](CHANGELOG.md) | Full version history with feature lists and bundle baselines |
+
+---
+
+## Working with AI (Claude)
+
+### Claude Code (recommended)
+
+If you have [Claude Code](https://claude.ai/code) installed, open the project folder and start chatting — it reads the codebase directly.
+
+### Claude on the web (claude.ai)
+
+For contributors without Claude Code, a ready-made context file is included:
+
+**[`prompt.md`](prompt.md)**
+
+It contains everything Claude needs to understand the project — architecture, data shapes, component inventory, styling conventions, animation patterns, and implementation rules — without having access to the actual files.
+
+**How to use it:**
+
+1. Open [claude.ai](https://claude.ai) and start a new conversation
+2. Open `prompt.md` and copy all its contents
+3. Paste it as your **first message** — this loads the full project context
+4. Then describe what you want to build or fix in the same message or as a follow-up
+
+**Example prompt after pasting `prompt.md`:**
+
+```
+[paste prompt.md contents here]
+
+---
+
+Add a "Fun Phrase of the Week" section to the home page.
+It should show a random phrase from a new data/phrases.json file,
+displaying the phrase, its translation, and which language it's from.
+```
+
+Claude will follow the correct file structure, use the right Tailwind tokens, respect the Server/Client Component split, and write code that fits the existing patterns.
 
 ---
 

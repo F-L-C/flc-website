@@ -11,7 +11,7 @@ export default function Footer() {
             <Image src="/flc-logo-removebg.png" alt="FLC logo" width={36} height={36} />
             <span className="font-heading text-xl font-semibold">Foreign Language Club</span>
           </div>
-          <p className="text-sm text-white/70">Life Long Language Learning</p>
+          <p className="text-sm text-white/70">To Foster Lifelong Passion For Language Learning</p>
           <p className="text-xs text-white/50 mt-1">MIT Academy of Engineering, Alandi</p>
         </div>
 
@@ -25,6 +25,7 @@ export default function Footer() {
               ['/', 'Home'],
               ['/about', 'About'],
               ['/languages', 'Languages'],
+              ['/classes', 'Classes'],
               ['/articles', 'Articles'],
               ['/members', 'Members'],
               ['/timeline', 'Timeline'],

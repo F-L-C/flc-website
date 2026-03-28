@@ -106,3 +106,47 @@ h1, h2, h3, h4 {
   user-select: none;
   animation: cursor-trail-fade 800ms ease-out forwards;
 }
+
+/* ── Easter egg: floating language pills ── */
+@keyframes flc-float-up {
+  0%   { transform: translateY(0) rotate(var(--pill-tilt)) scale(0.6); opacity: 0; }
+  8%   { opacity: 1; transform: translateY(-40px) rotate(var(--pill-tilt)) scale(1.05); }
+  85%  { opacity: 1; }
+  100% { transform: translateY(var(--pill-travel)) rotate(var(--pill-end-tilt)) scale(0.85); opacity: 0; }
+}
+.flc-pill {
+  position: absolute;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-family: var(--font-heading), serif;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: flc-float-up var(--pill-duration) ease-in-out forwards;
+  box-shadow: 0 2px 14px rgba(20, 90, 98, 0.3);
+}
+
+/* ── Easter egg: parth sticker ── */
+@keyframes flc-sticker-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes flc-sticker-out {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.9); }
+}
+
+/* ── Easter egg: ghibli witch flyby ── */
+@keyframes witch-fly {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-95vw, -95vh); }
+}
+
+/* ── Lingua mascot: spinning gradient ring ── */
+@keyframes lingua-spin {
+  to { transform: rotate(360deg); }
+}
+.lingua-spinner {
+  animation: lingua-spin 1.7s linear infinite;
+}

@@ -66,7 +66,7 @@ export default function TimelineEntry({ entry, index }: Props) {
 
       {/* Center dot — absolute on mobile (aligns with left line), flex item on desktop (center) */}
       <div className="absolute left-4 top-2 md:static md:relative shrink-0 flex flex-col items-center md:mt-2">
-        <div className="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 z-10" />
+        <div className="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 z-10" data-timeline-dot />
       </div>
 
       {/* Spacer — desktop only, fills the opposite half */}
