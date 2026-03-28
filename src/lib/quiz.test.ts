@@ -60,7 +60,7 @@ describe('computeQuizResult', () => {
     expect(computeQuizResult(answers, qIds)).toBe('italian')
   })
 
-  it('clear winner beats tie-break logic', () => {
+  it('breaks a 2-2 tie by last answer in question order', () => {
     const answers = {
       destination: 'german',
       content: 'german',
