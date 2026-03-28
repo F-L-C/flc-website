@@ -1,0 +1,48 @@
+'use client'
+
+import { useState, useEffect } from 'react'
+import Lottie from 'lottie-react'
+import bannerAnimation from '@/lib/lottie/landing-banner.json'
+
+export default function MembersBanner() {
+  const [visible, setVisible] = useState(false)
+  const [fading, setFading] = useState(false)
+
+  useEffect(() => {
+    if (sessionStorage.getItem('flc_members_banner_seen')) return
+    setVisible(true)
+    // Start fade at 6s, remove at 6.5s
+    const fadeTimer = setTimeout(() => setFading(true), 6000)
+    const closeTimer = setTimeout(() => {
+      setVisible(false)
+      sessionStorage.setItem('flc_members_banner_seen', '1')
+    }, 6500)
+    return () => {
+      clearTimeout(fadeTimer)
+      clearTimeout(closeTimer)
+    }
+  }, [])
+
+  if (!visible) return null
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        width: '100%',
+        aspectRatio: '4635 / 1710',
+        maxHeight: '40vh',
+        overflow: 'hidden',
+        opacity: fading ? 0 : 1,
+        transition: 'opacity 0.5s ease',
+        marginBottom: '1rem',
+      }}
+    >
+      <Lottie
+        animationData={bannerAnimation}
+        loop={false}
+        style={{ width: '100%', height: '100%' }}
+      />
+    </div>
+  )
+}
