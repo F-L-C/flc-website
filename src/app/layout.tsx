@@ -9,6 +9,7 @@ import EasterEggs from '@/components/layout/EasterEggs'
 import PageTransition from '@/components/layout/PageTransition'
 import NightGhost from '@/components/layout/NightGhost'
 import WitchFly from '@/components/layout/WitchFly'
+import LinguaMascot from '@/components/mascot/LinguaMascot'
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -25,7 +26,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: 'Foreign Language Club — MITAOE',
-  description: 'Life Long Language Learning — MIT Academy of Engineering, Alandi',
+  description: 'To Foster Lifelong Passion For Language Learning - MIT Academy of Engineering, Alandi',
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
         </PageTransition>
         <Footer />
+        <LinguaMascot />
       </body>
     </html>
   )
