@@ -136,3 +136,9 @@ h1, h2, h3, h4 {
   from { opacity: 1; transform: scale(1); }
   to   { opacity: 0; transform: scale(0.9); }
 }
+
+/* ── Easter egg: ghibli witch flyby ── */
+@keyframes witch-fly {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(-95vw, -95vh); }
+}
