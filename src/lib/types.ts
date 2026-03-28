@@ -129,3 +129,17 @@ export interface Announcement {
   linkLabel: string
   active: boolean
 }
+
+export interface ClassSession {
+  day: string
+  time: string
+  location: string
+}
+
+export interface ClassInfo {
+  languageId: string
+  flag: string
+  sessions: ClassSession[]
+  level: string
+  signUpUrl: string
+}
