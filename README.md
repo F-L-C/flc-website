@@ -34,6 +34,43 @@
 
 ---
 
+## Working with AI (Claude)
+
+### Claude Code (recommended)
+
+If you have [Claude Code](https://claude.ai/code) installed, open the project folder and start chatting — it reads the codebase directly.
+
+### Claude on the web (claude.ai)
+
+For contributors without Claude Code, a ready-made context file is included:
+
+**[`prompt.md`](prompt.md)**
+
+It contains everything Claude needs to understand the project — architecture, data shapes, component inventory, styling conventions, animation patterns, and implementation rules — without having access to the actual files.
+
+**How to use it:**
+
+1. Open [claude.ai](https://claude.ai) and start a new conversation
+2. Open `prompt.md` and copy all its contents
+3. Paste it as your **first message** — this loads the full project context
+4. Then describe what you want to build or fix in the same message or as a follow-up
+
+**Example prompt after pasting `prompt.md`:**
+
+```
+[paste prompt.md contents here]
+
+---
+
+Add a "Fun Phrase of the Week" section to the home page.
+It should show a random phrase from a new data/phrases.json file,
+displaying the phrase, its translation, and which language it's from.
+```
+
+Claude will follow the correct file structure, use the right Tailwind tokens, respect the Server/Client Component split, and write code that fits the existing patterns.
+
+---
+
 ## What's Inside
 
 | Layer | Technology |
