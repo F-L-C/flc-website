@@ -25,6 +25,7 @@ export default function Footer() {
               ['/', 'Home'],
               ['/about', 'About'],
               ['/languages', 'Languages'],
+              ['/classes', 'Classes'],
               ['/articles', 'Articles'],
               ['/members', 'Members'],
               ['/timeline', 'Timeline'],
