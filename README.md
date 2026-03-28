@@ -5,7 +5,7 @@
 <h1 align="center">Foreign Language Club — MITAOE</h1>
 
 <p align="center">
-  <em>Life Long Language Learning</em>
+  <em>To Foster Lifelong Passion For Language Learning</em>
 </p>
 
 <p align="center">
@@ -19,6 +19,16 @@
   The official website of the Foreign Language Club, MIT Academy of Engineering, Alandi.<br/>
   Covers Spanish, French, Japanese, German, and Italian.
 </p>
+
+---
+
+## Documentation
+
+| Doc | Description |
+|-----|-------------|
+| [docs/data.md](docs/data.md) | Every JSON data file — shape, fields, accessors, and which components use it |
+| [docs/features.md](docs/features.md) | Every feature and page section — what it does and where the code lives |
+| [docs/routes.md](docs/routes.md) | Full route map — every URL, what renders there, and how it's generated |
 
 ---
 
