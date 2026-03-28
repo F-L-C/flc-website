@@ -8,6 +8,23 @@
 
 ---
 
+## Dev Debug Mode
+
+Adding `?flc_debug` to any URL enables debug mode for time-based easter eggs. **Development only** — the override is a no-op in production (`process.env.NODE_ENV !== 'development'`).
+
+**What it overrides:**
+- `NightGhost`: skips the `hours === 0 || hours === 1` check → ghost always renders and cycles on home page
+- `WitchFly`: skips both the `hours === 17` check and the `sessionStorage` seen-flag check → witch flies on every page load
+
+**Implementation:** Each component reads `useSearchParams()` and checks for the `flc_debug` key. The check is wrapped in a dev-only guard:
+```tsx
+const isDebug = process.env.NODE_ENV === 'development' && searchParams.has('flc_debug')
+```
+
+`useSearchParams()` requires the component to be wrapped in a `<Suspense>` boundary. Both `NightGhost` and `WitchFly` will export an inner component that uses `useSearchParams`, wrapped in `<Suspense fallback={null}>` in the default export.
+
+---
+
 ## Lottie Files
 
 Move all four files from the project root to `src/lib/lottie/` with kebab-case names:
