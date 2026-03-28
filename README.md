@@ -29,6 +29,8 @@
 | [docs/data.md](docs/data.md) | Every JSON data file — shape, fields, accessors, and which components use it |
 | [docs/features.md](docs/features.md) | Every feature and page section — what it does and where the code lives |
 | [docs/routes.md](docs/routes.md) | Full route map — every URL, what renders there, and how it's generated |
+| [docs/versioning.md](docs/versioning.md) | Release process, bundle analysis guide, and how to read the treemap |
+| [CHANGELOG.md](CHANGELOG.md) | Full version history with feature lists and bundle baselines |
 
 ---
 
