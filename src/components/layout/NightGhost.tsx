@@ -53,7 +53,7 @@ export default function NightGhost() {
         zIndex: 9997,
       }}
     >
-      <Lottie animationData={noFaceAnimation} loop={true} />
+      <Lottie animationData={noFaceAnimation} loop={true} autoplay={show} />
     </div>
   )
 }
