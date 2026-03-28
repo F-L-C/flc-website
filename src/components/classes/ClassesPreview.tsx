@@ -20,15 +20,15 @@ export default function ClassesPreview({ classes }: Props) {
           return (
             <div
               key={c.languageId}
-              className={`flex items-center gap-4 px-6 py-4${i > 0 ? ' border-t border-primary/10' : ''}`}
+              className={`grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 px-4 py-3 sm:px-6 sm:py-4${i > 0 ? ' border-t border-primary/10' : ''}`}
             >
-              <span className="text-2xl w-8 shrink-0">{c.flag}</span>
-              <span className="font-heading text-lg text-primary w-28 shrink-0">{c.name}</span>
-              <span className="text-sm text-text-dark flex-1">
-                {first.day} · {first.time}
-              </span>
-              <span className="bg-muted text-primary text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap">
+              <span className="text-2xl row-span-2 self-center">{c.flag}</span>
+              <span className="font-heading text-base sm:text-lg text-primary">{c.name}</span>
+              <span className="row-span-2 self-center bg-muted text-primary text-xs font-medium px-2 py-1 rounded-full text-center">
                 {c.level}
+              </span>
+              <span className="text-xs sm:text-sm text-text-dark/60">
+                {first.day} · {first.time}
               </span>
             </div>
           )

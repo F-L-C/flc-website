@@ -66,7 +66,7 @@ export default function SectionHeading({ title, subtitle, center = false }: Prop
 
   return (
     <div ref={ref} className={`mb-10 ${center ? 'text-center' : ''}`}>
-      <h2 className="font-heading text-4xl md:text-5xl font-bold text-text-dark">
+      <h2 className="font-heading text-4xl md:text-5xl font-bold text-text-dark pb-2">
         {title}
       </h2>
       {subtitle && (
