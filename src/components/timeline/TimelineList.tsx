@@ -19,19 +19,29 @@ export default function TimelineList({ entries }: { entries: TEntry[] }) {
     const dot       = dotRef.current
     if (!container || !progress || !dot) return
 
-    // Set initial state
-    gsap.set(progress, { height: 0 })
-    gsap.set(dot, { top: 0, opacity: 0 })
+    // Measure the Y offset of the first and last dots relative to the container
+    // so the progress line tip starts exactly at dot 1 and ends exactly at dot N
+    const dots      = container.querySelectorAll<HTMLElement>('[data-timeline-dot]')
+    const firstDot  = dots[0]
+    const lastDot   = dots[dots.length - 1]
+    if (!firstDot || !lastDot) return
+
+    const containerTop = container.getBoundingClientRect().top
+    const startH = firstDot.getBoundingClientRect().top - containerTop + firstDot.offsetHeight / 2
+    const endH   = lastDot.getBoundingClientRect().top  - containerTop + lastDot.offsetHeight  / 2
+
+    gsap.set(progress, { height: startH })
+    gsap.set(dot, { top: startH - 5, opacity: 0 })
 
     const trigger = ScrollTrigger.create({
       trigger: container,
-      start: 'top 80%',
-      end: 'bottom 20%',
+      start: 'top center',
+      end: 'bottom center',
       scrub: 0.8,
       onUpdate: (self) => {
-        const h = self.progress * container.offsetHeight
+        const h = startH + self.progress * (endH - startH)
         gsap.set(progress, { height: h })
-        gsap.set(dot, { top: Math.max(0, h - 5), opacity: self.progress > 0.01 ? 1 : 0 })
+        gsap.set(dot, { top: h - 5, opacity: self.progress > 0.01 ? 1 : 0 })
       },
     })
 
