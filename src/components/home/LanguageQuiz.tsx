@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import SectionHeading from '@/components/ui/SectionHeading'
 import { QUIZ_QUESTIONS, WHY_BLURBS, computeQuizResult } from '@/lib/quiz'
@@ -18,6 +18,7 @@ export default function LanguageQuiz({ languages }: Props) {
   const [answers, setAnswers]   = useState<Record<string, string>>({})
   const [result, setResult]     = useState<Language | null>(null)
   const [revealed, setRevealed] = useState(false)
+  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   // On mount: restore saved result from localStorage
   useEffect(() => {
@@ -30,6 +31,12 @@ export default function LanguageQuiz({ languages }: Props) {
       setRevealed(true)
     }
   }, [languages])
+
+  useEffect(() => {
+    return () => {
+      if (revealTimerRef.current !== null) clearTimeout(revealTimerRef.current)
+    }
+  }, [])
 
   function handleAnswer(questionId: string, languageId: string) {
     const newAnswers = { ...answers, [questionId]: languageId }
@@ -50,7 +57,7 @@ export default function LanguageQuiz({ languages }: Props) {
     localStorage.setItem(STORAGE_KEY, winner.id)
     setStep('result')
     // Small delay so the opacity/scale transition is visible
-    setTimeout(() => setRevealed(true), 50)
+    revealTimerRef.current = setTimeout(() => setRevealed(true), 50)
   }
 
   function handleRetake() {
@@ -136,9 +143,9 @@ export default function LanguageQuiz({ languages }: Props) {
               {/* Cultural highlights */}
               <div className="grid grid-cols-3 gap-3 mb-6">
                 {[
-                  { emoji: '🍽️', label: result.recommendations.food[0].name },
-                  { emoji: '📍', label: result.recommendations.places[0].name },
-                  { emoji: '🎵', label: result.recommendations.music[0].name },
+                  { emoji: '🍽️', label: result.recommendations.food[0]?.name ?? '' },
+                  { emoji: '📍', label: result.recommendations.places[0]?.name ?? '' },
+                  { emoji: '🎵', label: result.recommendations.music[0]?.name ?? '' },
                 ].map(item => (
                   <div key={item.label} className="bg-muted rounded-xl p-3">
                     <div className="text-xl mb-1">{item.emoji}</div>

@@ -5,13 +5,13 @@ export interface QuizOption {
   language: string
 }
 
-export interface QuizQuestion {
+export interface MatchQuestion {
   id: string
   text: string
   options: QuizOption[]
 }
 
-export const QUIZ_QUESTIONS: QuizQuestion[] = [
+export const QUIZ_QUESTIONS: MatchQuestion[] = [
   {
     id: 'destination',
     text: 'Where would you spend a perfect week?',
