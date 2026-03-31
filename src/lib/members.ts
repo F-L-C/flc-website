@@ -1,17 +1,42 @@
 import type { Member } from './types'
 
-/** Adjacency map for the 3-3-2 honeycomb grid (8 members, indices 0–7).
- *  Row 1: 0,1,2  |  Row 2 (offset): 3,4,5  |  Row 3: 6,7
+/**
+ * Computes adjacency for any honeycomb row arrangement.
+ *
+ * Centers are computed in normalised units (hex width = 1):
+ *   x = j × 1.5 + 0.5 + (odd row ? 0.75 : 0)
+ *   y = rowIndex × 0.433          (vertical step = H×0.5, H = 0.866)
+ *
+ * Two hexes are neighbours when their centre distance < 1.55 units,
+ * which covers same-row (d = 1.5) and cross-row (d ≈ 0.866) pairs.
  */
-export const ADJACENCY: Record<number, number[]> = {
-  0: [1, 3, 4],
-  1: [0, 2, 3, 4, 5],
-  2: [1, 4, 5],
-  3: [0, 1, 4, 6, 7],
-  4: [0, 1, 2, 3, 5, 6, 7],
-  5: [1, 2, 4, 7],
-  6: [3, 4, 7],
-  7: [3, 4, 5, 6],
+export function computeAdjacency(rows: number[][]): Record<number, number[]> {
+  const centers = new Map<number, [number, number]>()
+
+  for (let r = 0; r < rows.length; r++) {
+    const xOffset = r % 2 === 1 ? 0.75 : 0
+    for (let j = 0; j < rows[r].length; j++) {
+      centers.set(rows[r][j], [j * 1.5 + 0.5 + xOffset, r * 0.433])
+    }
+  }
+
+  const adj: Record<number, number[]> = {}
+  const indices = [...centers.keys()]
+  for (const idx of indices) adj[idx] = []
+
+  for (let i = 0; i < indices.length; i++) {
+    for (let k = i + 1; k < indices.length; k++) {
+      const a = indices[i], b = indices[k]
+      const [ax, ay] = centers.get(a)!
+      const [bx, by] = centers.get(b)!
+      if (Math.hypot(bx - ax, by - ay) < 1.55) {
+        adj[a].push(b)
+        adj[b].push(a)
+      }
+    }
+  }
+
+  return adj
 }
 
 /** Returns sorted unique joinedYear values from a member list. */
