@@ -15,9 +15,9 @@ type Breakpoint = 'desktop' | 'tablet' | 'mobile'
 
 /** Pixel sizes per breakpoint per cell state */
 const SIZES: Record<Breakpoint, { base: number; active: number; neighbour: number; other: number }> = {
-  desktop: { base: 88,  active: 176, neighbour: 62, other: 72 },
-  tablet:  { base: 68,  active: 136, neighbour: 48, other: 56 },
-  mobile:  { base: 80,  active: 160, neighbour: 56, other: 68 },
+  desktop: { base: 200, active: 300, neighbour: 160, other: 180 },
+  tablet:  { base: 145, active: 218, neighbour: 116, other: 130 },
+  mobile:  { base: 115, active: 172, neighbour:  92, other: 103 },
 }
 
 /** Row arrangement: desktop/tablet = 3-3-2, mobile = 2-2-2-2 */
@@ -39,34 +39,42 @@ function useBreakpoint(): Breakpoint {
 }
 
 export default function HiveGrid({ members, activeYear }: HiveGridProps) {
-  const [activeId, setActiveId] = useState<number | null>(null)
+  const [hoveredId, setHoveredId] = useState<number | null>(null)
+  const [detailsId, setDetailsId] = useState<number | null>(null)
   const bp = useBreakpoint()
   const sizes = SIZES[bp]
   const rows = bp === 'mobile' ? MOBILE_ROWS : DESKTOP_ROWS
 
-  const handleActivate = useCallback((idx: number | null) => setActiveId(idx), [])
+  const handleHover = useCallback((idx: number | null) => {
+    setHoveredId(idx)
+    if (idx === null) setDetailsId(null)
+  }, [])
 
-  // Esc to collapse
+  const handleActivate = useCallback((idx: number | null) => {
+    setDetailsId(prev => (prev === idx ? null : idx))
+  }, [])
+
+  // Esc to hide details (hover handles collapse)
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveId(null) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDetailsId(null) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const neighbours = activeId !== null ? new Set(ADJACENCY[activeId] ?? []) : new Set<number>()
+  const neighbours = hoveredId !== null ? new Set(ADJACENCY[hoveredId] ?? []) : new Set<number>()
 
   function hexSize(idx: number) {
-    if (activeId === null) return sizes.base
-    if (idx === activeId) return sizes.active
+    if (hoveredId === null) return sizes.base
+    if (idx === hoveredId) return sizes.active
     if (neighbours.has(idx)) return sizes.neighbour
     return sizes.other
   }
 
-  // Row spacing: vertical overlap = hexHeight * 0.27 (for proper honeycomb tessellation)
+  // Proper flat-top hex tessellation geometry
+  const hexGap = Math.round(sizes.base * 0.5)
   const baseH = Math.round(sizes.base * 0.866)
-  const rowOverlap = Math.round(baseH * 0.27)
-  // Even row offset: half hex width + half gap (gap = 6px)
-  const evenOffset = Math.round(sizes.base * 0.5 + 3)
+  const rowOverlap = Math.round(baseH * 0.5)
+  const evenOffset = Math.round(sizes.base * 0.75)
 
   return (
     <div
@@ -75,12 +83,11 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
         flexDirection: 'column',
         alignItems: 'flex-start',
         width: '100%',
-        maxWidth: bp === 'mobile' ? 280 : bp === 'tablet' ? 600 : 900,
+        maxWidth: bp === 'mobile' ? 340 : bp === 'tablet' ? 650 : 900,
         margin: '0 auto',
-        ...(bp !== 'mobile' && { aspectRatio: '16/9' }),
         overflow: 'hidden',
         justifyContent: 'center',
-        padding: bp === 'mobile' ? '24px 0' : 0,
+        padding: bp === 'mobile' ? '24px 0' : '40px 0',
       }}
     >
       {rows.map((row, rowIdx) => (
@@ -88,7 +95,7 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
           key={rowIdx}
           style={{
             display: 'flex',
-            gap: 6,
+            gap: hexGap,
             alignItems: 'center',
             marginTop: rowIdx === 0 ? 0 : -rowOverlap,
             marginLeft: rowIdx % 2 === 1 ? evenOffset : 0,
@@ -99,11 +106,13 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
               key={idx}
               member={members[idx]}
               index={idx}
-              isActive={activeId === idx}
+              isExpanded={hoveredId === idx}
+              showDetails={detailsId === idx && hoveredId === idx}
               isNeighbour={neighbours.has(idx)}
               isDimmed={activeYear !== null ? members[idx]?.joinedYear !== activeYear : false}
               hexSize={hexSize(idx)}
               onActivate={handleActivate}
+              onHover={handleHover}
             />
           ))}
         </div>

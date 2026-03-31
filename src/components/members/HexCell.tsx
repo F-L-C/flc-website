@@ -10,11 +10,13 @@ import { getSideLabelSlots } from '@/lib/members'
 export interface HexCellProps {
   member: Member
   index: number
-  isActive: boolean
+  isExpanded: boolean     // driven by hover in parent
+  showDetails: boolean    // driven by click in parent
   isNeighbour: boolean
   isDimmed: boolean
   hexSize: number
-  onActivate: (index: number | null) => void
+  onActivate: (index: number | null) => void   // click handler
+  onHover: (index: number | null) => void       // hover handler
 }
 
 const HEX_CLIP = 'polygon(75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%)'
@@ -25,25 +27,24 @@ const LABEL_SLOTS = [
   { left: '50%',   top: '8%',  rotate: '0deg'   },
 ] as const
 
-export default function HexCell({ member, hexSize, isDimmed, onActivate, index, isActive, isNeighbour }: HexCellProps) {
+export default function HexCell({ member, hexSize, isDimmed, onActivate, onHover, index, isExpanded, isNeighbour, showDetails }: HexCellProps) {
   const w = hexSize
   const h = Math.round(hexSize * 0.866)
   const slots = getSideLabelSlots(member.languages)
   const [photoIndex, setPhotoIndex] = useState(0)
-  const [isHovered, setIsHovered] = useState(false)
   const cycleRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   useEffect(() => {
-    if (isHovered && !isActive) {
+    if (isExpanded) {
       cycleRef.current = setInterval(() => setPhotoIndex(i => (i + 1) % 2), 900)
     } else {
       if (cycleRef.current) clearInterval(cycleRef.current)
       setPhotoIndex(0)
     }
     return () => { if (cycleRef.current) clearInterval(cycleRef.current) }
-  }, [isHovered, isActive])
+  }, [isExpanded])
 
-  const overlayOpacity = isNeighbour ? 0.6 : isHovered && !isActive ? 0.15 : 0.35
+  const overlayOpacity = isNeighbour ? 0.6 : isExpanded ? 0.15 : 0.35
 
   return (
     <motion.div
@@ -58,14 +59,13 @@ export default function HexCell({ member, hexSize, isDimmed, onActivate, index, 
         opacity: isDimmed ? 0.3 : 1,
         transition: 'opacity 0.4s ease, filter 0.4s ease',
         filter: isNeighbour ? 'blur(1.5px)' : 'none',
-        zIndex: isActive ? 20 : 1,
+        zIndex: isExpanded ? 20 : 1,
       }}
-      onClick={() => onActivate(isActive ? null : index)}
-      onPointerEnter={() => setIsHovered(true)}
-      onPointerLeave={() => setIsHovered(false)}
+      onClick={() => onActivate(index)}
+      onPointerEnter={() => onHover(index)}
+      onPointerLeave={() => onHover(null)}
     >
-      {/* onPointer* instead of onMouse* for touch support.
-          Child-capture issue mitigated: isActive guard in useEffect already stops cycling. */}
+      {/* onPointer* instead of onMouse* for touch support. */}
       {/* Photos */}
       <Image src={member.photo} alt={member.name} fill className="object-cover" sizes={`${hexSize}px`}
         style={{ opacity: photoIndex === 0 ? 1 : 0, transition: 'opacity 0.4s ease', zIndex: 1 }} />
@@ -75,8 +75,8 @@ export default function HexCell({ member, hexSize, isDimmed, onActivate, index, 
       {/* Overlay */}
       <div style={{ position: 'absolute', inset: 0, background: `rgba(15,31,33,${overlayOpacity})`, transition: 'background 0.3s ease', zIndex: 2 }} />
 
-      {/* Side labels — hidden when active */}
-      {!isActive && slots.map((lang, i) => lang && (
+      {/* Side labels — hidden when expanded */}
+      {!isExpanded && slots.map((lang, i) => lang && (
         <span key={i} style={{
           position: 'absolute',
           left: LABEL_SLOTS[i].left, top: LABEL_SLOTS[i].top,
@@ -89,8 +89,8 @@ export default function HexCell({ member, hexSize, isDimmed, onActivate, index, 
         </span>
       ))}
 
-      {/* Idle: first name only */}
-      {!isActive && (
+      {/* Idle: first name — shown until details are clicked */}
+      {!showDetails && (
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 6 }}>
           <span className="font-heading text-white font-semibold" style={{ fontSize: hexSize * 0.115, textAlign: 'center', lineHeight: 1.2, padding: '0 12%' }}>
             {member.name.split(' ')[0]}
@@ -98,8 +98,8 @@ export default function HexCell({ member, hexSize, isDimmed, onActivate, index, 
         </div>
       )}
 
-      {/* Expanded: full detail */}
-      {isActive && (
+      {/* Expanded: full detail — shown when details clicked and hex is hovered */}
+      {showDetails && isExpanded && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
