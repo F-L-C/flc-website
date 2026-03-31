@@ -15,6 +15,7 @@ export interface HexCellProps {
   isDimmed: boolean        // year-filter non-match
   isOtherActive: boolean   // another hex has been clicked (panel is open)
   hexSize: number
+  xShift: number           // translateX to prevent right-edge clip on expand
   onActivate: (index: number) => void
   onHover: (index: number | null) => void
 }
@@ -54,7 +55,7 @@ function HexBorder({ hovered }: { hovered: boolean }) {
 }
 
 export default function HexCell({
-  member, hexSize, isDimmed, isOtherActive,
+  member, hexSize, xShift, isDimmed, isOtherActive,
   onActivate, onHover, index, isHovered, isNeighbour,
 }: HexCellProps) {
   const w = hexSize
@@ -89,7 +90,7 @@ export default function HexCell({
 
   return (
     <motion.div
-      animate={{ width: w, height: h }}
+      animate={{ width: w, height: h, x: isHovered ? xShift : 0 }}
       transition={{ type: 'spring', stiffness: 180, damping: 22 }}
       style={{
         clipPath: HEX_CLIP,
@@ -129,7 +130,7 @@ export default function HexCell({
           left: LABEL_SLOTS[i].left,
           top: LABEL_SLOTS[i].top,
           transform: `translate(-50%, -50%) rotate(${LABEL_SLOTS[i].rotate})`,
-          fontSize: Math.max(6, hexSize * 0.082),
+          fontSize: Math.max(5, hexSize * 0.062),
           fontWeight: 800,
           letterSpacing: '0.6px',
           textTransform: 'uppercase',
@@ -145,22 +146,29 @@ export default function HexCell({
         </span>
       ))}
 
-      {/* Hover reveal: member first name, centered */}
+      {/* Hover reveal: member first name, shifted toward bottom */}
       <motion.div
         initial={false}
         animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 5 }}
         transition={{ duration: 0.18, ease: 'easeOut' }}
         style={{
           position: 'absolute', inset: 0,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          display: 'flex', alignItems: 'flex-end', justifyContent: 'center',
+          paddingBottom: '10%',
           pointerEvents: 'none', zIndex: 6,
         }}
       >
-        <span className="font-heading text-white font-semibold" style={{
+        <span className="font-heading font-semibold" style={{
           fontSize: hexSize * 0.115,
           textAlign: 'center',
           lineHeight: 1.2,
           padding: '0 12%',
+          background: 'linear-gradient(90deg, #a8d5dc, #1d7a87, #5ec4d0, #a8d5dc)',
+          backgroundSize: '200% auto',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text',
+          animation: 'aurora-shift 3s linear infinite',
         }}>
           {member.name.split(' ')[0]}
         </span>

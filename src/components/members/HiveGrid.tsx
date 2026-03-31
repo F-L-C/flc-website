@@ -114,6 +114,24 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
     return Math.round(base * 0.9)
   }
 
+  function computeXShift(idx: number): number {
+    if (!layout || hoveredId !== idx) return 0
+    for (let r = 0; r < layout.rows.length; r++) {
+      const row = layout.rows[r]
+      const j = row.indexOf(idx)
+      if (j === -1) continue
+      const rowOffset = r % 2 === 1 ? oddRowLeft : 0
+      let rightEdge = rowOffset
+      for (let k = 0; k <= j; k++) {
+        if (k > 0) rightEdge += hexGap
+        rightEdge += hexSize(row[k])
+      }
+      const overflow = Math.max(0, rightEdge - containerWidth)
+      return -overflow
+    }
+    return 0
+  }
+
   const base       = layout?.baseSize ?? 200
   const hexGap     = Math.round(base * 0.5)
   const baseH      = Math.round(base * 0.866)
@@ -152,6 +170,7 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
                     isDimmed={activeYear !== null ? (members[idx]?.joinedYear !== activeYear) : false}
                     isOtherActive={activeId !== null && activeId !== idx}
                     hexSize={hexSize(idx)}
+                    xShift={computeXShift(idx)}
                     onActivate={handleActivate}
                     onHover={handleHover}
                   />
