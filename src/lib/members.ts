@@ -22,7 +22,7 @@ export function getUniqueYears(members: Member[]): number[] {
 /**
  * Returns the text for each side-label slot in order:
  *   [0] lower-left (\), [1] upper-left (/), [2] top (—)
- * Slots with no language are null.
+ * Slots with no language are null. Languages beyond index 2 are ignored.
  */
 export function getSideLabelSlots(languages: string[]): [string | null, string | null, string | null] {
   return [languages[0] ?? null, languages[1] ?? null, languages[2] ?? null]

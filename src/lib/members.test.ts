@@ -33,6 +33,9 @@ describe('getSideLabelSlots', () => {
   it('handles empty array', () => {
     expect(getSideLabelSlots([])).toEqual([null, null, null])
   })
+  it('truncates languages beyond 3', () => {
+    expect(getSideLabelSlots(['a', 'b', 'c', 'd'])).toEqual(['a', 'b', 'c'])
+  })
 })
 
 describe('ADJACENCY', () => {
