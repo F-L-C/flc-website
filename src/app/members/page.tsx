@@ -13,7 +13,7 @@ export default function MembersPage() {
   return (
     <div className="max-w-7xl mx-auto px-6 py-20">
       <MembersBanner />
-      <SectionHeading title="Meet the Club" subtitle="Hover over a card to flip it." />
+      <SectionHeading title="Meet the Club" subtitle="The club, one hex at a time." />
       <MembersFilter members={members} joinedYears={joinedYears} />
     </div>
   )

@@ -67,22 +67,6 @@ h1, h2, h3, h4 {
   clip-path: inset(0 0 0 0);
 }
 
-/* ── Member card 3D flip ── */
-.member-card-inner {
-  transform-style: preserve-3d;
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.member-card:hover .member-card-inner {
-  transform: rotateY(180deg);
-}
-.member-card-front,
-.member-card-back {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.member-card-back {
-  transform: rotateY(180deg);
-}
 
 /* ── Cursor trail ── */
 @keyframes cursor-trail-fade {
