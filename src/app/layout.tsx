@@ -10,6 +10,7 @@ import PageTransition from '@/components/layout/PageTransition'
 import NightGhost from '@/components/layout/NightGhost'
 import WitchFly from '@/components/layout/WitchFly'
 import LinguaMascot from '@/components/mascot/LinguaMascot'
+import EventPopup from '@/components/layout/EventPopup'
 import { Analytics } from '@vercel/analytics/next'
 
 const cormorant = Cormorant_Garamond({
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </PageTransition>
         <Footer />
         <LinguaMascot />
+        <EventPopup />
         <Analytics />
       </body>
     </html>

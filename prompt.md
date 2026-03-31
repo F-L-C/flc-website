@@ -59,6 +59,7 @@ flc-website/
 ├── public/                       # Static assets
 │   ├── easter-eggs/
 │   │   └── parth-sticker.png
+│   ├── Apr1-German.jpeg          # German demo class event poster (used by EventPopup)
 │   ├── flc-logo-removebg.png
 │   ├── lingua.png                # Mascot deer image
 │   ├── pen-nib-cursor.svg
@@ -86,7 +87,7 @@ flc-website/
 │   │
 │   ├── components/
 │   │   ├── articles/
-│   │   │   ├── ArticleCard.tsx
+│   │   │   ├── ArticleCard.tsx       # CodePen-inspired card: full-bleed image, date badge, hover reveal
 │   │   │   ├── ReadingProgress.tsx   # Scroll % bar on article pages
 │   │   │   └── SearchFilter.tsx      # Live search + language filter
 │   │   ├── classes/
@@ -120,7 +121,8 @@ flc-website/
 │   │   ├── layout/
 │   │   │   ├── CursorTrail.tsx         # Trailing characters on cursor
 │   │   │   ├── EasterEggs.tsx          # Konami code + "meeting" trigger
-│   │   │   ├── Footer.tsx
+│   │   │   ├── EventPopup.tsx          # Sliding event notification, appears after 8s
+│   │   │   ├── Footer.tsx              # Statement footer — watermark, language pills, social icons
 │   │   │   ├── Navbar.tsx
 │   │   │   ├── NightGhost.tsx          # No-Face Lottie, midnight–2am
 │   │   │   ├── PageTransition.tsx      # Framer Motion route transitions
@@ -389,6 +391,7 @@ const ScriptParticles = dynamic(() => import('@/components/home/ScriptParticles'
 </PageTransition>
 <Footer />
 <LinguaMascot />     // Floating deer mascot
+<EventPopup />       // Sliding event notification, bottom-left, 8s delay
 <Analytics />        // @vercel/analytics
 ```
 
@@ -450,8 +453,10 @@ import SectionHeading from '@/components/ui/SectionHeading'
 
 | Feature | File | How it works |
 |---------|------|-------------|
+| **EventPopup** | `components/layout/EventPopup.tsx` | Framer Motion sliding notification, bottom-left. Three states: `hidden` → `open` (slides up after 8s) → `minimized` (tab button anchored to left edge). Image at top is clickable — springs open to full poster height (413px), content section slides away. Minimize chevron on image. Minimized state: teal flag tile + text pill slides in from left. |
 | **Lingua Mascot** | `components/mascot/LinguaMascot.tsx` | Floating deer (`/lingua.png`). Desktop only (`hidden md:flex`). Auto-expands once per day (localStorage `lingua_last_seen`). Rotating daily tips (localStorage `lingua_tip_index`). Minimised: 58×58 circle with spinning gradient ring (`.lingua-spinner`). Expanded: speech bubble + 240×240 deer image. SSR guard: returns null until `mounted`. |
-| **WorldLanguageMap** | `components/languages/WorldLanguageMap.tsx` | D3 Natural Earth projection. 195 countries coloured by language family. 11 family colours. Continent filter chips. Hover tooltip on desktop, bottom sheet on mobile. |
+| **Footer** | `components/layout/Footer.tsx` | Statement footer. Dark bg (`#0f1f21`). 3px teal top border. Faint multilingual watermark (`LINGUA · 言語 · LANGUE…`) anchored to bottom via `absolute bottom-11`, `opacity: 0.05`, `font-heading`. Centered brand block (logo + Cormorant name + institution). Thin teal divider. 3-column grid: Explore (8 nav links), Languages We Teach (pills from `getLanguages()` using `lang.nativeScript` + `lang.slug`), Connect (3 inline-SVG social tiles + email). No `'use client'`, no icon library. |
+| **WorldLanguageMap** | `components/languages/WorldLanguageMap.tsx` | D3 Natural Earth projection. 195 countries coloured by language family. 11 family colours. Continent filter chips. Hover tooltip on desktop, bottom sheet on mobile. Mouse tracking is handled imperatively inside `MapTooltip` via `useRef` + DOM style updates (not state) to avoid re-rendering the map on every mousemove. |
 | **NightGhost** | `components/layout/NightGhost.tsx` | No-Face Lottie. Visible midnight–2am only (checked client-side). Timed appearance cycle. |
 | **WitchFly** | `components/layout/WitchFly.tsx` | Ghibli witch Lottie. Flies across screen at 5pm, once per session. |
 | **CursorTrail** | `components/layout/CursorTrail.tsx` | Script characters trail the cursor. CSS `cursor-trail-char` class. |

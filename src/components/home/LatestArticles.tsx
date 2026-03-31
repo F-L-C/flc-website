@@ -1,6 +1,5 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import Tag from '@/components/ui/Tag'
+import ArticleCard from '@/components/articles/ArticleCard'
 import type { Article } from '@/lib/types'
 
 export default function LatestArticles({ articles }: { articles: Article[] }) {
@@ -15,27 +14,7 @@ export default function LatestArticles({ articles }: { articles: Article[] }) {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {articles.slice(0, 3).map(article => (
-            <Link
-              key={article.id}
-              href={`/articles/${article.slug}`}
-              className="group bg-white rounded-2xl overflow-hidden border border-muted hover:border-primary transition-colors"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <Image
-                  src={article.coverImage}
-                  alt={article.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <div className="p-5">
-                <Tag label={article.language} className="mb-3" />
-                <h3 className="font-heading text-xl font-semibold text-text-dark group-hover:text-primary transition-colors">
-                  {article.title}
-                </h3>
-                <p className="mt-2 text-sm font-body text-text-dark/60 line-clamp-2">{article.excerpt}</p>
-              </div>
-            </Link>
+            <ArticleCard key={article.id} article={article} />
           ))}
         </div>
       </div>

@@ -1,30 +1,30 @@
 [
   {
-    "id": "tanvi-sharma",
-    "name": "Tanvi Sharma",
-    "photo": "/sample-image.png",
-    "gifPhoto": "/sample-image.png",
-    "role": "President",
+    "id": "parth-wani",
+    "name": "Parth Wani",
+    "photo": "https://res.cloudinary.com/dk92ads8c/image/upload/v1774954728/parth-1_a64jro.jpg",
+    "gifPhoto": "https://res.cloudinary.com/dk92ads8c/image/upload/v1774954816/parth-2_dct8j9.jpg",
+    "role": "Ex-President(2nd)",
     "languages": [
       "french",
-      "italian"
+      "japanese"
     ],
-    "bio": "Tanvi has been studying French since high school and picked up Italian during the pandemic. She leads the club with a focus on cultural exchange and making language learning fun for everyone.",
-    "funFact": "She once watched an entire French film series without subtitles and understood 90% of it.",
-    "joinedYear": 2022
+    "bio": "Likes to keep 5pm meetings everyday, and reminds people to attend them",
+    "funFact": "Funfact he has a Youtube channel where he plays guitar",
+    "joinedYear": 2025
   },
   {
-    "id": "arjun-mehta",
-    "name": "Arjun Mehta",
-    "photo": "/sample-image.png",
-    "gifPhoto": "/sample-image.png",
-    "role": "Secretary",
+    "id": "siddhesh-paithankar",
+    "name": "Siddhesh Paithankar",
+    "photo": "https://res.cloudinary.com/dk92ads8c/image/upload/v1774987384/IMG-20231129-WA0003-EDIT_c2fegt.jpg",
+    "gifPhoto": "https://res.cloudinary.com/dk92ads8c/image/upload/v1774987384/IMG-20231129-WA0003-EDIT_c2fegt.jpg",
+    "role": "Event Team",
     "languages": [
       "japanese"
     ],
-    "bio": "Arjun started learning Japanese out of love for anime and ended up becoming obsessed with the writing system. He manages club communications and events.",
-    "funFact": "He can write his name in kanji, hiragana, and katakana in under 10 seconds.",
-    "joinedYear": 2022
+    "bio": "Trying to learn japanese in Coperate life",
+    "funFact": "Have Watched Over 300 anime",
+    "joinedYear": 2025
   },
   {
     "id": "priya-nair",

@@ -10,6 +10,36 @@ Versioning follows [Semantic Versioning](https://semver.org/):
 
 ---
 
+## [1.0.2] - 2026-04-01
+
+### Added
+
+- **Honeycomb Members Page** — complete rebuild of `/members`. Replaced the 3D flip card grid with a fully dynamic `HiveGrid` + `HexCell` honeycomb layout. Hexagons tessellate correctly at any container width (responsive to `sm`/`md`/`lg` breakpoints). Each hex: clips to `polygon(75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%, 25% 0%)`, cycles between photo and gif-photo on hover (900ms interval), reveals member first name in an aurora gradient on hover, shows side language labels at 60°/−60°/0° on hover, expands with spring animation on click to open a detail panel. Year-based batch filter pills replace the old language chips. Neighbour dimming and blur on hover. SVG hex border brightens on hover. Hex utility functions (`getSideLabelSlots`, `getNeighbourIndices`, `filterMembersByYear`) live in `src/lib/members.ts` with full Vitest coverage.
+
+- **ArticleCard redesign** — CodePen-inspired layout (Andy Tran reference). Fixed `h-[470px]` card with full-bleed thumbnail that darkens and zooms on hover. Circular date badge (day / month / year) top-right. Teal language label floats above the content panel. Excerpt hidden by default, reveals on hover via `max-h-0 → max-h-40` + opacity transition. Applied to both `/articles` grid and the LatestArticles section on home — both now use the shared `ArticleCard` component.
+
+- **Footer redesign** — Statement footer replacing the plain 3-column layout. Faint multilingual watermark (`LINGUA · 言語 · LANGUE · SPRACHE · IDIOMA · 언어 · 语言`) anchored to the bottom at `opacity: 0.05` in `font-heading`. 3px teal top border. Centered brand block: FLC logo + Cormorant name + institution in small-caps DM Sans. Thin teal divider. Three columns: Explore nav links, Languages We Teach pills (from `getLanguages()` using `lang.nativeScript` + `lang.slug`), Connect with inline-SVG social icon tiles + contact email. No `'use client'`, no icon library dependency.
+
+- **EventPopup** — Sliding bottom-left notification for the German Demo Class (01 April 2026). Appears after an 8-second delay via `setTimeout`. Three states: `hidden` → `open` (spring slide-up) → `minimized` (teal flag tab anchored to left edge). Event poster image (`/Apr1-German.jpeg`) at top of card is clickable — springs open to full poster height (413px), content section slides away via `AnimatePresence`. Minimized state is a Chrome-tab-style pill with flag emoji, event name, and date. WhatsApp group link CTA.
+
+### Performance
+
+- **WorldLanguageMap mousemove fix** — `mousePos` state was in the parent component, causing the entire SVG (all 195 country paths, fill/stroke calculations, path generation) to re-render on every `mousemove` event even when no tooltip was visible. Mouse tracking moved into `MapTooltip` using a `useRef` + imperative `el.style.left/top` update. Parent component no longer re-renders on mouse movement.
+
+### Fixed
+
+- Members hex right-edge clip on expand — dynamic `xShift` translateX prevents hexes near the right edge from being clipped when expanding
+- HiveGrid bounds guard — `members[idx]` access guarded to prevent out-of-bounds render on last row
+- Removed dead `ROWS.tablet` constant and stale `MemberCard` / filter CSS
+
+### Docs
+
+- `prompt.md` updated — Footer redesign, EventPopup, ArticleCard, WorldLanguageMap perf note
+- Footer redesign spec: `docs/superpowers/specs/2026-04-01-footer-design.md`
+- Footer implementation plan: `docs/superpowers/plans/2026-04-01-footer-redesign.md`
+
+---
+
 ## [1.0.1] - 2026-03-28
 
 ### Added
@@ -110,6 +140,7 @@ Future release baseline table:
 |---------|------------|--------------|---------|---------|------------|-----------|--------------|
 | 1.0.0 | 818.11 KB | 2.57 MB | 497 | 6.2s | 9.7s | 940ms | 1592ms |
 | 1.0.1 | 820.40 KB | 2.57 MB | 498 | 6.0s | 10.5s | 1520ms | 1872ms |
+| 1.0.2 | 824.73 KB | 2.59 MB | 499 | 5.0s | 8.0s | 958ms | 1158ms |
 |  |  |  |  |  |  |  |  |
 
 ---
