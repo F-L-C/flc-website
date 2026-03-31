@@ -2,85 +2,126 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import Image from 'next/image'
+
+type State = 'hidden' | 'open' | 'minimized'
 
 export default function EventPopup() {
-  const [visible, setVisible] = useState(false)
+  const [state, setState] = useState<State>('hidden')
 
   useEffect(() => {
-    const t = setTimeout(() => setVisible(true), 8000)
+    const t = setTimeout(() => setState('open'), 8000)
     return () => clearTimeout(t)
   }, [])
 
   return (
-    <AnimatePresence>
-      {visible && (
-        <motion.div
-          initial={{ y: 120, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 120, opacity: 0 }}
-          transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-          className="fixed bottom-5 right-5 z-[9000] w-[320px] bg-[#0f1f21] border border-primary/40 shadow-2xl overflow-hidden"
-        >
-          {/* Teal top accent */}
-          <div className="h-[3px] bg-primary" />
-
-          <div className="p-5">
-            {/* Header row */}
-            <div className="flex items-start justify-between gap-3 mb-3">
-              <div>
-                <span className="font-body text-[9px] uppercase tracking-[3px] text-primary font-semibold block mb-1">
-                  Upcoming Event
-                </span>
-                <h3 className="font-heading text-[20px] font-bold text-white leading-tight">
-                  🇩🇪 German Made Easy
-                </h3>
-                <p className="font-body text-xs text-white/50 mt-0.5">Free Demo Class · German A1</p>
-              </div>
+    <>
+      {/* ── Full popup ── */}
+      <AnimatePresence>
+        {state === 'open' && (
+          <motion.div
+            initial={{ y: 120, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 120, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+            className="fixed bottom-5 left-5 z-[9000] w-[310px] bg-[#0f1f21] border border-primary/40 shadow-2xl overflow-hidden"
+          >
+            {/* Event poster image */}
+            <div className="relative w-full h-[170px]">
+              <Image
+                src="/Apr1-German.jpeg"
+                alt="German Made Easy — Free Demo Class"
+                fill
+                className="object-cover object-top"
+                sizes="310px"
+              />
+              {/* Gradient fade into card body */}
+              <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#0f1f21] to-transparent" />
+              {/* Minimize button overlaid on image */}
               <button
-                onClick={() => setVisible(false)}
-                aria-label="Dismiss notification"
-                className="flex-shrink-0 w-7 h-7 flex items-center justify-center text-white/40 hover:text-white border border-white/10 hover:border-primary/50 transition-colors mt-0.5"
+                onClick={() => setState('minimized')}
+                aria-label="Minimize notification"
+                className="absolute top-2 right-2 w-7 h-7 bg-[#0f1f21]/70 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-primary/60 transition-colors"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
             </div>
 
-            {/* Date badge */}
-            <div className="flex items-center gap-2 mb-4">
-              <div className="bg-primary/20 border border-primary/40 px-3 py-1.5 flex-1">
+            {/* Teal accent line */}
+            <div className="h-[2px] bg-primary" />
+
+            <div className="p-4">
+              {/* Title */}
+              <span className="font-body text-[9px] uppercase tracking-[3px] text-primary font-semibold block mb-1">
+                Upcoming Event
+              </span>
+              <h3 className="font-heading text-[22px] font-bold text-white leading-tight mb-3">
+                🇩🇪 German Made Easy
+              </h3>
+
+              {/* Date badge */}
+              <div className="bg-primary/15 border border-primary/30 px-3 py-2 mb-3">
                 <p className="font-heading text-[15px] font-bold text-white">01 April 2026</p>
                 <p className="font-body text-[10px] text-white/50">5:00 PM – 7:00 PM · MITAOE, Alandi</p>
               </div>
-            </div>
 
-            {/* Instructor */}
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-1 h-8 bg-primary flex-shrink-0" />
-              <div>
-                <p className="font-body text-[10px] text-white/40 uppercase tracking-wider">Instructor</p>
-                <p className="font-body text-sm text-white font-semibold">Rakesh Verma</p>
-                <p className="font-body text-[10px] text-white/40">Certified C1 German Instructor</p>
+              {/* Instructor */}
+              <div className="flex items-center gap-2 mb-4">
+                <div className="w-[3px] h-8 bg-primary flex-shrink-0" />
+                <div>
+                  <p className="font-body text-[10px] text-white/40 uppercase tracking-wider">Instructor</p>
+                  <p className="font-body text-sm text-white font-semibold leading-none mt-0.5">Rakesh Verma</p>
+                  <p className="font-body text-[10px] text-white/40">Certified C1 German Instructor</p>
+                </div>
               </div>
+
+              {/* CTA */}
+              <a
+                href="https://chat.whatsapp.com/LOWDHzUFJPp74wnafknc7r?mode=gi_t"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block w-full bg-primary text-white text-center font-body text-sm font-semibold py-2.5 hover:bg-accent transition-colors"
+              >
+                Join WhatsApp Group →
+              </a>
+
+              <p className="font-body text-[10px] text-white/30 text-center mt-2">
+                Full course &amp; fee details revealed at the demo
+              </p>
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            {/* CTA */}
-            <a
-              href="https://chat.whatsapp.com/LOWDHzUFJPp74wnafknc7r?mode=gi_t"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full bg-primary text-white text-center font-body text-sm font-semibold py-2.5 hover:bg-accent transition-colors"
-            >
-              Join WhatsApp Group →
-            </a>
-
-            <p className="font-body text-[10px] text-white/30 text-center mt-2">
-              Full course &amp; fee details revealed during the demo
-            </p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      {/* ── Minimized tab button ── */}
+      <AnimatePresence>
+        {state === 'minimized' && (
+          <motion.button
+            initial={{ x: -80, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: -80, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 28 }}
+            onClick={() => setState('open')}
+            aria-label="Open German Demo Class notification"
+            className="fixed bottom-5 left-0 z-[9000] flex items-center gap-2.5 bg-[#0f1f21] border border-primary/50 border-l-0 pl-0 pr-4 py-0 shadow-xl hover:border-primary transition-colors group"
+          >
+            {/* Flag tab */}
+            <div className="w-10 h-10 bg-primary flex items-center justify-center text-lg flex-shrink-0">
+              🇩🇪
+            </div>
+            <div className="text-left">
+              <p className="font-heading text-[13px] font-bold text-white leading-none">German Demo</p>
+              <p className="font-body text-[9px] text-white/40 mt-0.5">01 Apr · Tap to open</p>
+            </div>
+            {/* Up chevron */}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-primary ml-1">
+              <polyline points="18 15 12 9 6 15" />
+            </svg>
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
