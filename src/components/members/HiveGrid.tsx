@@ -15,15 +15,21 @@ interface HiveGridProps {
 
 /**
  * Given the measured container width and the number of hexes, computes:
- *  - hexesPerRow  — picked so hex size lands closest to 200px
- *  - baseSize     — hex width in px (fills the container exactly)
- *  - rows         — array of index arrays, one per row
+ *  - baseSize  — hex width in px that fills the container with no overflow
+ *  - rows      — index arrays, one per row
  *
- * Geometry: containerWidth = N × hexSize + (N−1) × (hexSize×0.5)
- *                          = hexSize × (1.5N − 0.5)
- * → hexSize = containerWidth / (1.5N − 0.5)
+ * The OFFSET rows (odd rowIdx) shift right by 0.75×base, making them the
+ * widest rows.  Their total span is:
+ *   offsetRowWidth = 0.75×base + N×base + (N−1)×0.5×base
+ *                  = base × (1.5N + 0.25)
  *
- * maxPerRow = ⌈count/2⌉ keeps at least 2 rows (honeycomb needs ≥2).
+ * Setting offsetRowWidth = containerWidth gives:
+ *   base = containerWidth / (1.5N + 0.25)   ← correct formula
+ *
+ * Non-offset rows span base×(1.5N−0.5) = containerWidth−0.75×base.
+ * Adding marginLeft = 0.375×base centres them between the offset rows.
+ *
+ * maxPerRow = ⌈count/2⌉ ensures at least 2 rows.
  */
 function computeHexLayout(containerWidth: number, count: number) {
   if (containerWidth <= 0 || count <= 0) return null
@@ -31,17 +37,17 @@ function computeHexLayout(containerWidth: number, count: number) {
   const maxPerRow = Math.ceil(count / 2)   // e.g. 4 for 8 hexes
   const TARGET = 200                        // ideal hex size in px
 
-  let bestN = Math.max(2, Math.min(3, maxPerRow))
+  let bestN = 3
   let bestScore = Infinity
 
   for (let n = 2; n <= maxPerRow; n++) {
-    const size = containerWidth / (1.5 * n - 0.5)
-    if (size < 80) continue                // below readable minimum
+    const size = containerWidth / (1.5 * n + 0.25)   // correct formula
+    if (size < 80) continue
     const score = Math.abs(size - TARGET)
     if (score < bestScore) { bestScore = score; bestN = n }
   }
 
-  const baseSize = Math.round(containerWidth / (1.5 * bestN - 0.5))
+  const baseSize = Math.min(300, Math.round(containerWidth / (1.5 * bestN + 0.25)))
 
   const rows: number[][] = []
   for (let i = 0; i < count; i += bestN) {
@@ -112,12 +118,12 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
   const hexGap     = Math.round(base * 0.5)
   const baseH      = Math.round(base * 0.866)
   const rowOverlap = Math.round(baseH * 0.5)
-  const evenOffset = Math.round(base * 0.75)
+  const oddRowLeft = Math.round(base * 0.75)   // tessellation offset for odd rows
 
   return (
     <>
-      {/* Measurement wrapper — full width, no overflow clipping */}
-      <div ref={containerRef} style={{ width: '100%' }}>
+      {/* overflowX:hidden prevents horizontal scroll from hover-expand */}
+      <div ref={containerRef} style={{ width: '100%', overflowX: 'hidden' }}>
         {layout && (
           <div style={{
             display: 'flex',
@@ -133,7 +139,7 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
                   gap: hexGap,
                   alignItems: 'center',
                   marginTop: rowIdx === 0 ? 0 : -rowOverlap,
-                  marginLeft: rowIdx % 2 === 1 ? evenOffset : 0,
+                  marginLeft: rowIdx % 2 === 1 ? oddRowLeft : 0,
                 }}
               >
                 {row.map(idx => (
