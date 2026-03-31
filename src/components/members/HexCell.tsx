@@ -64,10 +64,12 @@ export default function HexCell({ member, hexSize, isDimmed, onActivate, index, 
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
     >
+      {/* onPointer* instead of onMouse* for touch support.
+          Child-capture issue mitigated: isActive guard in useEffect already stops cycling. */}
       {/* Photos */}
-      <Image src={member.photo} alt={member.name} fill className="object-cover" sizes={`${hexSize * 2}px`}
+      <Image src={member.photo} alt={member.name} fill className="object-cover" sizes={`${hexSize}px`}
         style={{ opacity: photoIndex === 0 ? 1 : 0, transition: 'opacity 0.4s ease', zIndex: 1 }} />
-      <Image src={member.gifPhoto} alt={member.name} fill className="object-cover" sizes={`${hexSize * 2}px`}
+      <Image src={member.gifPhoto} alt={member.name} fill className="object-cover" sizes={`${hexSize}px`}
         style={{ opacity: photoIndex === 1 ? 1 : 0, transition: 'opacity 0.4s ease', zIndex: 1 }} />
 
       {/* Overlay */}
