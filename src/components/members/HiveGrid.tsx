@@ -2,9 +2,11 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import type { Member } from '@/lib/types'
 import { ADJACENCY } from '@/lib/members'
 import HexCell from './HexCell'
+import MemberFocusPanel from './MemberFocusPanel'
 
 interface HiveGridProps {
   members: Member[]
@@ -40,23 +42,22 @@ function useBreakpoint(): Breakpoint {
 
 export default function HiveGrid({ members, activeYear }: HiveGridProps) {
   const [hoveredId, setHoveredId] = useState<number | null>(null)
-  const [detailsId, setDetailsId] = useState<number | null>(null)
+  const [activeId, setActiveId] = useState<number | null>(null)
   const bp = useBreakpoint()
   const sizes = SIZES[bp]
   const rows = bp === 'mobile' ? MOBILE_ROWS : DESKTOP_ROWS
 
   const handleHover = useCallback((idx: number | null) => {
     setHoveredId(idx)
-    if (idx === null) setDetailsId(null)
   }, [])
 
-  const handleActivate = useCallback((idx: number | null) => {
-    setDetailsId(prev => (prev === idx ? null : idx))
+  const handleActivate = useCallback((idx: number) => {
+    setActiveId(prev => (prev === idx ? null : idx))
   }, [])
 
-  // Esc to hide details (hover handles collapse)
+  // Esc to close focus panel
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDetailsId(null) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setActiveId(null) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [])
@@ -77,46 +78,58 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
   const evenOffset = Math.round(sizes.base * 0.75)
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        width: '100%',
-        maxWidth: bp === 'mobile' ? 340 : bp === 'tablet' ? 650 : 900,
-        margin: '0 auto',
-        overflow: 'hidden',
-        justifyContent: 'center',
-        padding: bp === 'mobile' ? '24px 0' : '40px 0',
-      }}
-    >
-      {rows.map((row, rowIdx) => (
-        <div
-          key={rowIdx}
-          style={{
-            display: 'flex',
-            gap: hexGap,
-            alignItems: 'center',
-            marginTop: rowIdx === 0 ? 0 : -rowOverlap,
-            marginLeft: rowIdx % 2 === 1 ? evenOffset : 0,
-          }}
-        >
-          {row.map(idx => (
-            <HexCell
-              key={idx}
-              member={members[idx]}
-              index={idx}
-              isExpanded={hoveredId === idx}
-              showDetails={detailsId === idx && hoveredId === idx}
-              isNeighbour={neighbours.has(idx)}
-              isDimmed={activeYear !== null ? members[idx]?.joinedYear !== activeYear : false}
-              hexSize={hexSize(idx)}
-              onActivate={handleActivate}
-              onHover={handleHover}
-            />
-          ))}
-        </div>
-      ))}
-    </div>
+    <>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'flex-start',
+          width: '100%',
+          maxWidth: bp === 'mobile' ? 340 : bp === 'tablet' ? 650 : 900,
+          margin: '0 auto',
+          overflow: 'hidden',
+          justifyContent: 'center',
+          padding: bp === 'mobile' ? '24px 0' : '40px 0',
+        }}
+      >
+        {rows.map((row, rowIdx) => (
+          <div
+            key={rowIdx}
+            style={{
+              display: 'flex',
+              gap: hexGap,
+              alignItems: 'center',
+              marginTop: rowIdx === 0 ? 0 : -rowOverlap,
+              marginLeft: rowIdx % 2 === 1 ? evenOffset : 0,
+            }}
+          >
+            {row.map(idx => (
+              <HexCell
+                key={idx}
+                member={members[idx]}
+                index={idx}
+                isHovered={hoveredId === idx}
+                isNeighbour={neighbours.has(idx)}
+                isDimmed={activeYear !== null ? members[idx]?.joinedYear !== activeYear : false}
+                isOtherActive={activeId !== null && activeId !== idx}
+                hexSize={hexSize(idx)}
+                onActivate={handleActivate}
+                onHover={handleHover}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {activeId !== null && members[activeId] && (
+          <MemberFocusPanel
+            key={activeId}
+            member={members[activeId]}
+            onClose={() => setActiveId(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }
