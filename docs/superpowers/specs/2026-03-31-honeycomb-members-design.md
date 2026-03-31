@@ -192,9 +192,32 @@ All values from existing theme tokens — no new CSS variables needed.
 
 ---
 
+## Responsive Behaviour
+
+### Desktop (≥ 768px)
+- `HiveGrid` renders the full `3 – 3 – 2` layout inside a `max-width: 900px`, `aspect-ratio: 16/9` container
+- Base hex size `--hex-size: 88px`
+
+### Tablet (480px – 767px)
+- Same `3 – 3 – 2` grid but hex size reduced to `--hex-size: 68px`
+- Container `max-width: 100%`, `aspect-ratio: 16/9` still maintained
+- Side labels font-size drops to `6px`
+
+### Mobile (< 480px)
+- Grid switches to `2 – 2 – 2 – 2` (four rows of two, no leftover)
+- Hex size `--hex-size: 80px`, container drops the fixed aspect-ratio and becomes `height: auto` with natural flow
+- Rows still use the correct honeycomb stagger offset
+- The hive becomes vertically scrollable on small screens
+- Hover interactions replaced by **tap**: first tap = expand, second tap = collapse (no hover state on touch)
+- Photo cycling triggered on tap rather than `mouseEnter`
+
+### Batch-year filter pills
+- Wrap freely on all breakpoints (`flex-wrap: wrap`)
+
+---
+
 ## Out of Scope
 
 - Bio text is not shown in the expanded hex (too long for the hex shape)
 - Right-side or bottom-side language label slots (only left-side + top used)
-- Mobile responsive reflow (honeycomb stays fixed-ratio; mobile gets a reduced scale)
-- Accessibility beyond keyboard `Esc` to collapse
+- Accessibility beyond keyboard `Esc` to collapse and tap-to-collapse on mobile
