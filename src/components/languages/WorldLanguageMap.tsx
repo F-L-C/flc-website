@@ -46,8 +46,6 @@ interface GeoFeature {
   geometry: unknown
 }
 
-interface MousePos { x: number; y: number }
-
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function ContinentChips({
@@ -79,38 +77,46 @@ function ContinentChips({
 function MapTooltip({
   country,
   factIndex,
-  pos,
 }: {
   country: CountryEntry
   factIndex: number
-  pos: MousePos
 }) {
   const tooltipWidth = 280
-  const offsetX = 16
-  const offsetY = 16
+  const wrapperRef = useRef<HTMLDivElement>(null)
 
-  // Clamp so tooltip doesn't go off right edge
-  const left =
-    pos.x + offsetX + tooltipWidth > window.innerWidth
-      ? pos.x - tooltipWidth - offsetX
-      : pos.x + offsetX
-
-  // Clamp so tooltip doesn't go off bottom edge
-  const estimatedHeight = 120 + country.languages.length * 72
-  const top =
-    pos.y + offsetY + estimatedHeight > window.innerHeight
-      ? pos.y - estimatedHeight - offsetY
-      : pos.y + offsetY
+  // Track mouse imperatively — no parent re-renders
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const el = wrapperRef.current
+      if (!el) return
+      const offsetX = 16
+      const offsetY = 16
+      const estimatedHeight = 120 + country.languages.length * 72
+      const left =
+        e.clientX + offsetX + tooltipWidth > window.innerWidth
+          ? e.clientX - tooltipWidth - offsetX
+          : e.clientX + offsetX
+      const top =
+        e.clientY + offsetY + estimatedHeight > window.innerHeight
+          ? e.clientY - estimatedHeight - offsetY
+          : e.clientY + offsetY
+      el.style.left = `${left}px`
+      el.style.top = `${top}px`
+    }
+    window.addEventListener('mousemove', handler, { passive: true })
+    return () => window.removeEventListener('mousemove', handler)
+  }, [country.languages.length])
 
   return (
     <motion.div
+      ref={wrapperRef}
       key={country.iso}
       initial={{ opacity: 0, scale: 0.95, y: 6 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95, y: 6 }}
       transition={{ duration: 0.15 }}
       className="fixed z-50 pointer-events-none"
-      style={{ left, top, maxWidth: tooltipWidth }}
+      style={{ maxWidth: tooltipWidth }}
     >
       <div
         className="rounded-xl p-4 shadow-2xl text-sm"
@@ -234,7 +240,6 @@ export default function WorldLanguageMap({ countries }: Props) {
   const [hoveredCountry, setHoveredCountry] = useState<CountryEntry | null>(null)
   const [selectedCountry, setSelectedCountry] = useState<CountryEntry | null>(null)
   const [factIndex, setFactIndex] = useState(0)
-  const [mousePos, setMousePos] = useState<MousePos>({ x: 0, y: 0 })
   const [geoFeatures, setGeoFeatures] = useState<GeoFeature[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -263,13 +268,6 @@ export default function WorldLanguageMap({ countries }: Props) {
   useEffect(() => {
     setFactIndex(0)
   }, [hoveredCountry?.iso, selectedCountry?.iso])
-
-  // Track mouse for tooltip positioning
-  useEffect(() => {
-    const handler = (e: MouseEvent) => setMousePos({ x: e.clientX, y: e.clientY })
-    window.addEventListener('mousemove', handler)
-    return () => window.removeEventListener('mousemove', handler)
-  }, [])
 
   // Build projection
   const viewConfig = activeContinent ? CONTINENT_VIEW[activeContinent] : WORLD_VIEW
@@ -457,7 +455,6 @@ export default function WorldLanguageMap({ countries }: Props) {
             <MapTooltip
               country={hoveredCountry}
               factIndex={factIndex}
-              pos={mousePos}
             />
           </div>
         )}
