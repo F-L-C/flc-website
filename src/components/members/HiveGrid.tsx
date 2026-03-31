@@ -20,11 +20,8 @@ const SIZES: Record<Breakpoint, { base: number; active: number; neighbour: numbe
   mobile:  { base: 80,  active: 160, neighbour: 56, other: 68 },
 }
 
-/** Row arrangement: desktop = 3-3-2, mobile = 2-2-2-2 */
-const ROWS: Record<'desktop' | 'tablet', number[][]> = {
-  desktop: [[0, 1, 2], [3, 4, 5], [6, 7]],
-  tablet:  [[0, 1, 2], [3, 4, 5], [6, 7]],
-}
+/** Row arrangement: desktop/tablet = 3-3-2, mobile = 2-2-2-2 */
+const DESKTOP_ROWS: number[][] = [[0, 1, 2], [3, 4, 5], [6, 7]]
 const MOBILE_ROWS: number[][] = [[0, 1], [2, 3], [4, 5], [6, 7]]
 
 function useBreakpoint(): Breakpoint {
@@ -45,7 +42,7 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
   const [activeId, setActiveId] = useState<number | null>(null)
   const bp = useBreakpoint()
   const sizes = SIZES[bp]
-  const rows = bp === 'mobile' ? MOBILE_ROWS : ROWS.desktop
+  const rows = bp === 'mobile' ? MOBILE_ROWS : DESKTOP_ROWS
 
   const handleActivate = useCallback((idx: number | null) => setActiveId(idx), [])
 
@@ -104,7 +101,7 @@ export default function HiveGrid({ members, activeYear }: HiveGridProps) {
               index={idx}
               isActive={activeId === idx}
               isNeighbour={neighbours.has(idx)}
-              isDimmed={activeYear !== null ? members[idx].joinedYear !== activeYear : false}
+              isDimmed={activeYear !== null ? members[idx]?.joinedYear !== activeYear : false}
               hexSize={hexSize(idx)}
               onActivate={handleActivate}
             />
