@@ -23,12 +23,12 @@
   },
   {
     "id": "evt-3",
-    "title": "Italian Film Night",
-    "date": "2026-02-14",
-    "time": "6:30 PM",
-    "location": "Seminar Hall B",
-    "description": "A screening of Cinema Paradiso with live discussion on Italian cinema, culture, and the evolution of the Italian language in film.",
-    "type": "Cultural Night",
+    "title": "Japanese Workshop 2026",
+    "date": "2026-02-04",
+    "time": "05:00 PM",
+    "location": "MITAOE H105",
+    "description": "Our 4-Day Japanese Language Workshop introduced participants to Hiragana, basic vocabulary, and numbers through interactive sessions. Attendees enjoyed fun speaking activities and practiced self-introductions in Japanese. The event concluded with a special Japanese movie screening, making it both educational and culturally enriching.",
+    "type": "Language Workshop",
     "coverImage": "/sample-image.png",
     "gallery": [
       "gallery-1"
