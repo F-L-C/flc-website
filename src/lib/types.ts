@@ -86,6 +86,7 @@ export interface Article {
   language: string
   coverImage: string
   tags: string[]
+  articleOfTheWeek?: boolean
 }
 
 export interface Event {
