@@ -9,6 +9,7 @@
     "date": "2026-02-10",
     "language": "spanish",
     "coverImage": "/sample-image.png",
+    "articleOfTheWeek": true,
     "tags": [
       "spanish",
       "beginners",

@@ -50,6 +50,10 @@ export function getArticlesByLanguage(language: string): Article[] {
   return articles.filter(a => a.language === language)
 }
 
+export function getArticleOfTheWeek(): Article | undefined {
+  return articles.find(a => a.articleOfTheWeek === true)
+}
+
 export function getEvents(): Event[] {
   return events
 }
