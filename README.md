@@ -155,11 +155,11 @@ git clone <repo>
 
 ### 2 — Create Your Branch
 
-Always branch off `main`. Use this naming pattern:
+Always branch off `development`. Use this naming pattern:
 
 ```bash
-git checkout main
-git pull origin main
+git switch development
+git pull origin development
 git checkout -b <type>/<short-description>
 ```
 
