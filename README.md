@@ -24,13 +24,13 @@
 
 ## Documentation
 
-| Doc | Description |
-|-----|-------------|
-| [docs/data.md](docs/data.md) | Every JSON data file — shape, fields, accessors, and which components use it |
-| [docs/features.md](docs/features.md) | Every feature and page section — what it does and where the code lives |
-| [docs/routes.md](docs/routes.md) | Full route map — every URL, what renders there, and how it's generated |
-| [docs/versioning.md](docs/versioning.md) | Release process, bundle analysis guide, and how to read the treemap |
-| [CHANGELOG.md](CHANGELOG.md) | Full version history with feature lists and bundle baselines |
+| Doc                                      | Description                                                                  |
+| ---------------------------------------- | ---------------------------------------------------------------------------- |
+| [docs/data.md](docs/data.md)             | Every JSON data file — shape, fields, accessors, and which components use it |
+| [docs/features.md](docs/features.md)     | Every feature and page section — what it does and where the code lives       |
+| [docs/routes.md](docs/routes.md)         | Full route map — every URL, what renders there, and how it's generated       |
+| [docs/versioning.md](docs/versioning.md) | Release process, bundle analysis guide, and how to read the treemap          |
+| [CHANGELOG.md](CHANGELOG.md)             | Full version history with feature lists and bundle baselines                 |
 
 ---
 
@@ -73,13 +73,13 @@ Claude will follow the correct file structure, use the right Tailwind tokens, re
 
 ## What's Inside
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Next.js 16 (App Router, static export) |
-| Styling | Tailwind CSS v4 (CSS-config, no config file) |
+| Layer      | Technology                                              |
+| ---------- | ------------------------------------------------------- |
+| Framework  | Next.js 16 (App Router, static export)                  |
+| Styling    | Tailwind CSS v4 (CSS-config, no config file)            |
 | Animations | Lenis · GSAP + ScrollTrigger · Framer Motion · Three.js |
-| Content | Flat JSON files in `/data/` — no database |
-| Tests | Vitest |
+| Content    | Flat JSON files in `/data/` — no database               |
+| Tests      | Vitest                                                  |
 
 ---
 
@@ -147,24 +147,31 @@ flc-website/
 
 ## Contributing
 
-### 1 — Create Your Branch
-
-Always branch off `main`. Use this naming pattern:
+### 1 - Clone
 
 ```bash
-git checkout main
-git pull origin main
+git clone <repo>
+```
+
+### 2 — Create Your Branch
+
+Always branch off `development`. Use this naming pattern:
+
+```bash
+git switch development
+git pull origin development
 git checkout -b <type>/<short-description>
 ```
 
 Examples:
+
 ```bash
 git checkout -b feat/spanish-quiz
 git checkout -b fix/navbar-mobile
 git checkout -b content/add-german-articles
 ```
 
-### 2 — Make Changes & Commit
+### 3 — Make Changes & Commit
 
 Follow **Conventional Commits**:
 
@@ -172,28 +179,29 @@ Follow **Conventional Commits**:
 <type>: <short summary in present tense>
 ```
 
-| Type | When to use |
-|------|-------------|
-| `feat` | New feature or page section |
-| `fix` | Bug fix |
-| `content` | Adding/editing JSON data or images |
-| `style` | CSS/Tailwind changes with no logic change |
-| `refactor` | Code change that isn't a fix or feature |
-| `chore` | Build config, deps, tooling |
-| `docs` | README or comment updates |
+| Type       | When to use                               |
+| ---------- | ----------------------------------------- |
+| `feat`     | New feature or page section               |
+| `fix`      | Bug fix                                   |
+| `content`  | Adding/editing JSON data or images        |
+| `style`    | CSS/Tailwind changes with no logic change |
+| `refactor` | Code change that isn't a fix or feature   |
+| `chore`    | Build config, deps, tooling               |
+| `docs`     | README or comment updates                 |
 
 ```bash
 git add <files>
 git commit -m "feat: add vocab quiz to french language page"
 ```
 
-### 3 — Push & Open a PR
+### 4 — Push & Open a PR
 
 ```bash
 git push origin <your-branch>
 ```
 
-Then open a Pull Request on GitHub targeting `main`. Briefly describe what you changed and why.
+Then open a Pull Request on GitHub targeting `development`. Briefly describe what you changed and why.
+**DO NOT send PR targeting `main` branch.**
 
 ### Rules
 
@@ -209,15 +217,15 @@ Then open a Pull Request on GitHub targeting `main`. Briefly describe what you c
 
 All website content lives in `/data/*.json`. You don't need to touch any code to update most things.
 
-| File | What it controls |
-|------|-----------------|
-| `languages.json` | Language pages — facts, study materials, scholarships, quizzes |
-| `members.json` | Member cards — name, role, photo, languages, fun fact |
-| `articles.json` | Blog articles — title, content (markdown), author, tags |
-| `events.json` | Events list — upcoming and past, with cover image |
-| `gallery.json` | Photo galleries linked to events |
-| `timeline.json` | Club history timeline |
-| `announcements.json` | Ticker announcements shown at the top of the homepage |
+| File                 | What it controls                                               |
+| -------------------- | -------------------------------------------------------------- |
+| `languages.json`     | Language pages — facts, study materials, scholarships, quizzes |
+| `members.json`       | Member cards — name, role, photo, languages, fun fact          |
+| `articles.json`      | Blog articles — title, content (markdown), author, tags        |
+| `events.json`        | Events list — upcoming and past, with cover image              |
+| `gallery.json`       | Photo galleries linked to events                               |
+| `timeline.json`      | Club history timeline                                          |
+| `announcements.json` | Ticker announcements shown at the top of the homepage          |
 
 ---
 
