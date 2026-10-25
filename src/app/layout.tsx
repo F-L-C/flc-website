@@ -1,16 +1,14 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
+import Nav from '@/components/experiment/Nav'
+import ThemeProvider from '@/components/experiment/ThemeProvider'
+import RosettaCursor from '@/components/experiment/RosettaCursor'
 import SmoothScroll from '@/components/layout/SmoothScroll'
-import CursorTrail from '@/components/layout/CursorTrail'
 import EasterEggs from '@/components/layout/EasterEggs'
 import PageTransition from '@/components/layout/PageTransition'
 import NightGhost from '@/components/layout/NightGhost'
 import WitchFly from '@/components/layout/WitchFly'
-import LinguaMascot from '@/components/mascot/LinguaMascot'
-import EventPopup from '@/components/layout/EventPopup'
 import { Analytics } from '@vercel/analytics/next'
 
 const cormorant = Cormorant_Garamond({
@@ -43,19 +41,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased" suppressHydrationWarning>
-        <SmoothScroll />
-        <CursorTrail />
-        <EasterEggs />
-        <NightGhost />
-        <WitchFly />
-        <Navbar />
-        <PageTransition>
-          <main className="flex-1">{children}</main>
-        </PageTransition>
-        <Footer />
-        <LinguaMascot />
-        <EventPopup />
-        <Analytics />
+        <ThemeProvider>
+          <SmoothScroll />
+          <RosettaCursor />
+          <EasterEggs />
+          <NightGhost />
+          <WitchFly />
+          <Nav />
+          <PageTransition>
+            <main className="flex-1">{children}</main>
+          </PageTransition>
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   )

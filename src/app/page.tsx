@@ -1,34 +1,30 @@
-import { getLanguages, getArticles, getMembers, getActiveAnnouncements, getUpcomingEvents } from '@/lib/data'
-import HeroSection from '@/components/home/HeroSection'
-import AnnouncementTicker from '@/components/home/AnnouncementTicker'
-import HighlightsGrid from '@/components/home/HighlightsGrid'
-import LanguageSpotlight from '@/components/home/LanguageSpotlight'
-import UpcomingEvents from '@/components/home/UpcomingEvents'
-import LatestArticles from '@/components/home/LatestArticles'
-import LanguageQuiz from '@/components/home/LanguageQuiz'
-import ClassesTeaser from '@/components/classes/ClassesTeaser'
-import StatsBar from '@/components/home/StatsBar'
+import { getLanguages, getArticles, getMembers, getEvents, getAbout } from '@/lib/data'
+import Hero from '@/components/experiment/Hero'
+import ClubIntro from '@/components/experiment/ClubIntro'
+import WhatWeDo from '@/components/experiment/WhatWeDo'
+import Languages from '@/components/experiment/Languages'
+import Editorial from '@/components/experiment/Editorial'
+import Events from '@/components/experiment/Events'
+import Community from '@/components/experiment/Community'
+import ClosingFooter from '@/components/experiment/ClosingFooter'
 
 export default function HomePage() {
   const languages = getLanguages()
-  const announcements = getActiveAnnouncements()
-  const allEvents = getUpcomingEvents()
   const articles = getArticles()
   const members = getMembers()
-  const president = members.find(m => m.role === 'President') ?? members[0]
-  const recentEvents = allEvents.slice(0, 2)
+  const events = getEvents()
+  const about = getAbout()
 
   return (
     <>
-      <HeroSection />
-      <AnnouncementTicker announcements={announcements} />
-      <HighlightsGrid events={recentEvents} articles={articles} featuredMember={president} />
-      <LanguageSpotlight languages={languages} />
-      <UpcomingEvents events={allEvents} />
-      <LatestArticles articles={articles} />
-      <LanguageQuiz languages={languages} />
-      <ClassesTeaser />
-      <StatsBar />
+      <Hero />
+      <ClubIntro about={about} />
+      <WhatWeDo about={about} />
+      <Languages languages={languages} />
+      <Editorial articles={articles} />
+      <Events events={events} />
+      <Community members={members} />
+      <ClosingFooter />
     </>
   )
 }
