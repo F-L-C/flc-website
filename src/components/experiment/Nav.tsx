@@ -9,21 +9,10 @@ import { useTheme } from './ThemeProvider'
 const links = [
   { href: '/', label: 'Home' },
   { href: '/languages', label: 'Languages' },
-  { href: '/articles', label: 'Editorial' },
-  { href: '/members', label: 'Community' },
+  { href: '/editorial', label: 'Editorial' },
+  { href: '/community', label: 'Community' },
   { href: '/events', label: 'Events' },
 ]
-
-const SECTION_TO_HREF: Record<string, string> = {
-  hero: '/',
-  about: '/',
-  languages: '/languages',
-  editorial: '/articles',
-  events: '/events',
-  community: '/members',
-}
-
-const SECTION_IDS = Object.keys(SECTION_TO_HREF)
 
 export default function Nav() {
   const pathname = usePathname()
@@ -31,29 +20,17 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
-  const [activeSection, setActiveSection] = useState<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 60)
       const total = document.documentElement.scrollHeight - window.innerHeight
       setScrollProgress(total > 0 ? (window.scrollY / total) * 100 : 0)
-
-      if (pathname === '/') {
-        let active: string | null = null
-        for (const id of SECTION_IDS) {
-          const el = document.getElementById(id)
-          if (!el) continue
-          const rect = el.getBoundingClientRect()
-          if (rect.top <= 200 && rect.bottom > 72) active = id
-        }
-        setActiveSection(active)
-      }
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [pathname])
+  }, [])
 
   useEffect(() => {
     if (open) document.body.style.overflow = 'hidden'
@@ -61,13 +38,11 @@ export default function Nav() {
     return () => { document.body.style.overflow = '' }
   }, [open])
 
+  // Underline rule: exact match for '/', else the segment root — so /languages/french
+  // highlights Languages, but /community doesn't bleed into Events.
   const isActive = (href: string) => {
-    if (pathname === '/') {
-      const activeHref = activeSection ? (SECTION_TO_HREF[activeSection] || '/') : '/'
-      return activeHref === href
-    }
-    if (pathname === href) return true
-    return href !== '/' && pathname.startsWith(href)
+    if (href === '/') return pathname === '/'
+    return pathname === href || pathname.startsWith(href + '/')
   }
 
   return (

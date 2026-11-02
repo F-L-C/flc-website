@@ -1,209 +1,225 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import type { About } from '@/lib/types'
-import Reveal from './Reveal'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-const FLUID_VERT = `attribute vec2 a_position;varying vec2 vUv;void main(){vUv=a_position*0.5+0.5;gl_Position=vec4(a_position,0,1);}`
+gsap.registerPlugin(ScrollTrigger)
 
-const FLUID_FRAG = `
-precision mediump float;
-uniform float uTime;
-uniform vec2 uMouse;
-uniform float uActive;
-varying vec2 vUv;
+const GlassMonument = dynamic(() => import('./GlassMonument'), { ssr: false })
 
-vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}
-vec2 mod289(vec2 x){return x-floor(x*(1./289.))*289.;}
-vec3 permute(vec3 x){return mod289(((x*34.)+1.)*x);}
-float snoise(vec2 v){
-  const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);
-  vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);
-  vec2 i1;i1=(x0.x>x0.y)?vec2(1,0):vec2(0,1);
-  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;
-  i=mod289(i);vec3 p=permute(permute(i.y+vec3(0,i1.y,1))+i.x+vec3(0,i1.x,1));
-  vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.);
-  m=m*m;m=m*m;
-  vec3 x=2.*fract(p*C.www)-1.;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;
-  m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);
-  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;
-  return 130.*dot(m,g);
-}
+type MonumentShape = 'pillar' | 'tablet' | 'knot'
+const SHAPES: MonumentShape[] = ['pillar', 'tablet', 'knot']
 
-void main(){
-  vec3 void_col=vec3(0.051,0.161,0.165);
-  vec3 accent=vec3(0.09,0.388,0.416);
-  float dist=length(vUv-uMouse);
-  float wave=snoise(vUv*3.0+uTime*0.15)*0.5+0.5;
-  float ink=smoothstep(0.5,0.0,dist)*uActive;
-  vec3 c=mix(void_col,accent,ink*wave);
-  c+=accent*snoise(vUv*6.0-uTime*0.1)*0.05;
-  gl_FragColor=vec4(c,1.0);
-}
-`
-
-function FluidCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
-  const mouseRef = useRef({ x: 0.5, y: 0.5 })
-  const activeRef = useRef(0)
-
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const gl = canvas.getContext('webgl')
-    if (!gl) return
-
-    const vs = gl.createShader(gl.VERTEX_SHADER)!
-    gl.shaderSource(vs, FLUID_VERT)
-    gl.compileShader(vs)
-
-    const fs = gl.createShader(gl.FRAGMENT_SHADER)!
-    gl.shaderSource(fs, FLUID_FRAG)
-    gl.compileShader(fs)
-
-    const prog = gl.createProgram()!
-    gl.attachShader(prog, vs)
-    gl.attachShader(prog, fs)
-    gl.linkProgram(prog)
-    gl.useProgram(prog)
-
-    const buf = gl.createBuffer()
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf)
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW)
-    const aPos = gl.getAttribLocation(prog, 'a_position')
-    gl.enableVertexAttribArray(aPos)
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0)
-
-    const uTime = gl.getUniformLocation(prog, 'uTime')
-    const uMouse = gl.getUniformLocation(prog, 'uMouse')
-    const uActive = gl.getUniformLocation(prog, 'uActive')
-
-    let visible = true
-    const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { threshold: 0.05 })
-    obs.observe(canvas)
-
-    let animId = 0
-    const start = performance.now()
-    let currentActive = 0
-
-    const render = () => {
-      animId = requestAnimationFrame(render)
-      if (!visible) return
-      const t = (performance.now() - start) / 1000
-      currentActive += (activeRef.current - currentActive) * 0.05
-      canvas.width = canvas.clientWidth * Math.min(devicePixelRatio, 2)
-      canvas.height = canvas.clientHeight * Math.min(devicePixelRatio, 2)
-      gl.viewport(0, 0, canvas.width, canvas.height)
-      gl.uniform1f(uTime, t)
-      gl.uniform2f(uMouse, mouseRef.current.x, 1 - mouseRef.current.y)
-      gl.uniform1f(uActive, currentActive)
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-    }
-    render()
-
-    return () => {
-      cancelAnimationFrame(animId)
-      obs.disconnect()
-      gl.deleteProgram(prog)
-      gl.deleteShader(vs)
-      gl.deleteShader(fs)
-    }
-  }, [])
-
-  return { canvasRef, mouseRef, activeRef }
-}
+const CREAM = '#F4F3EF'
+const INK   = '#0D292A'
+const TEAL  = '#17636A'
 
 export default function WhatWeDo({ about }: { about: About }) {
-  const [activeItem, setActiveItem] = useState<number | null>(null)
-  const listRef = useRef<HTMLDivElement>(null)
-  const { canvasRef, mouseRef, activeRef } = FluidCanvas()
-
-  const onItemMove = useCallback((e: React.MouseEvent, i: number) => {
-    if (!listRef.current) return
-    const r = listRef.current.getBoundingClientRect()
-    mouseRef.current = {
-      x: (e.clientX - r.left) / r.width,
-      y: (e.clientY - r.top) / r.height,
-    }
-    if (activeItem !== i) setActiveItem(i)
-  }, [activeItem, mouseRef])
-
-  const onLeave = useCallback(() => {
-    setActiveItem(null)
-    activeRef.current = 0
-  }, [activeRef])
+  const sectionRef = useRef<HTMLElement>(null)
+  const trackRef   = useRef<HTMLDivElement>(null)
+  const barRef     = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(1)
+  const [inView, setInView] = useState(false)
 
   useEffect(() => {
-    activeRef.current = activeItem !== null ? 1 : 0
-  }, [activeItem, activeRef])
+    const el = sectionRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([e]) => setInView(e.isIntersecting),
+      { threshold: 0.1 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  // useLayoutEffect so ctx.revert() runs synchronously BEFORE React removes
+  // the DOM on route change — otherwise ScrollTrigger's pin-spacer wrapping
+  // leaves the <section> no longer a direct child of <main>, and React's
+  // removeChild throws NotFoundError.
+  useLayoutEffect(() => {
+    const section = sectionRef.current, track = trackRef.current
+    if (!section || !track) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      // Pin the section and translate the horizontal track as the user scrolls.
+      // Scroll distance = 300% of viewport height so each of the three 100vw
+      // panels gets ~1 viewport of vertical scroll to transition.
+      // xPercent is a % of the track's OWN width. For 3 100vw panels in a
+      // 300vw track, moving 2 panels = 2/3 of the track width = -66.6667%.
+      gsap.to(track, {
+        xPercent: -100 * (SHAPES.length - 1) / SHAPES.length,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: section,
+          pin: true,
+          scrub: 1,
+          start: 'top top',
+          end: '+=300%',
+          anticipatePin: 1,
+          onUpdate: self => {
+            if (barRef.current) barRef.current.style.width = `${self.progress * 100}%`
+            // Snap to 1/2/3 based on which third of the scroll range we're in.
+            const idx = Math.min(3, Math.floor(self.progress * 3) + 1)
+            setActive(idx)
+          },
+        },
+      })
+
+    }, section)
+    return () => ctx.revert()
+  }, [])
+
+  // Fallback for the first stat if about.whatWeDo isn't 3 items — guard.
+  const items = about.whatWeDo.slice(0, 3)
 
   return (
-    <section id="whatwedo" className="relative min-h-screen flex flex-col justify-center py-20 overflow-hidden" style={{ background: 'var(--t-bg)' }}>
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full"
-        style={{ opacity: 0.6 }}
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        <Reveal>
-          <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-6" style={{ color: 'var(--t-muted-fg)' }}>What we do</p>
-        </Reveal>
-
-        <div
-          ref={listRef}
-          className="mt-8"
-          onMouseLeave={onLeave}
-        >
-          {about.whatWeDo.map((item, i) => (
-            <div
-              key={item.title}
-              onMouseMove={(e) => onItemMove(e, i)}
-              className="group py-8 md:py-12 cursor-pointer transition-all duration-300"
-              style={{ borderBottom: '1px solid var(--t-border)' }}
-            >
-              <div className="flex items-start justify-between gap-8">
-                <div className="flex-1">
-                  <h3
-                    className="font-heading font-bold leading-[1.05] transition-all duration-300"
-                    style={{
-                      fontSize: 'clamp(2rem, 5vw, 4.5rem)',
-                      letterSpacing: '-0.02em',
-                      color: activeItem === i ? 'var(--t-fg)' : 'var(--t-muted-fg)',
-                      transform: activeItem === i ? 'translateX(16px)' : 'none',
-                    }}
-                  >
-                    {item.title}
-                  </h3>
-                </div>
-                <span
-                  className="font-body text-[11px] uppercase tracking-[0.25em] mt-4 flex-shrink-0 transition-opacity duration-300"
-                  style={{
-                    color: 'var(--color-primary)',
-                    opacity: activeItem === i ? 1 : 0,
-                  }}
-                >
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-              </div>
-
-              <div
-                className="overflow-hidden transition-all duration-500"
-                style={{
-                  maxHeight: activeItem === i ? '200px' : '0',
-                  opacity: activeItem === i ? 1 : 0,
-                }}
-              >
+    <section
+      id="whatwedo"
+      ref={sectionRef}
+      className="relative overflow-hidden"
+      style={{ background: CREAM, height: '100dvh' }}
+    >
+      <div
+        ref={trackRef}
+        className="flex"
+        style={{ width: `${items.length * 100}vw`, height: '100dvh' }}
+      >
+        {items.map((item, i) => (
+          <article
+            key={item.title}
+            className="shrink-0 relative flex items-center"
+            style={{ width: '100vw', height: '100dvh' }}
+          >
+            <div className="w-full max-w-7xl mx-auto px-10 md:px-16 lg:px-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              {/* Text — left half */}
+              <div className="lg:col-span-6">
                 <p
-                  className="font-body text-[15px] leading-[1.9] mt-4 max-w-lg"
-                  style={{ color: 'var(--t-muted-fg)', paddingLeft: '16px' }}
+                  className="font-body text-[10px] uppercase tracking-[0.35em] mb-6"
+                  style={{ color: TEAL, opacity: 0.75 }}
+                >
+                  Chapter {String(i + 1).padStart(2, '0')}
+                </p>
+                <h2
+                  className="font-heading font-bold leading-[1.05] mb-8"
+                  style={{ fontSize: 'clamp(2.6rem, 5.2vw, 4.8rem)', color: INK, letterSpacing: '-0.025em' }}
+                >
+                  {item.title}
+                </h2>
+                <div
+                  className="mb-8"
+                  style={{ width: '72px', height: '1px', background: TEAL, opacity: 0.6 }}
+                />
+                <p
+                  className="font-body font-medium leading-relaxed"
+                  style={{ fontSize: 'clamp(1.15rem, 1.45vw, 1.4rem)', color: INK, opacity: 0.9, maxWidth: '480px' }}
                 >
                   {item.description}
                 </p>
               </div>
+
+              {/* Monument — right half, anchored slightly to the right so text
+                  always has clear reading space. */}
+              <div className="lg:col-span-6 flex items-center justify-center">
+                <div
+                  className={`wwd-monument wwd-monument-${i}`}
+                  style={{
+                    width: '100%',
+                    maxWidth: '460px',
+                    // Hard cap vs the viewport so the monument canvas can
+                    // never clip above the pinned "WHAT WE DO" label nor
+                    // bleed past the bottom of the section.
+                    height: 'min(62vh, 500px)',
+                    maxHeight: '62vh',
+                  }}
+                >
+                  <GlassMonument shape={SHAPES[i]} />
+                </div>
+              </div>
             </div>
-          ))}
+          </article>
+        ))}
+      </div>
+
+      {/* Top horizontal progress bar */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: 0, left: 0, right: 0,
+          height: '2px',
+          background: 'rgba(13,41,42,0.08)',
+          zIndex: 10,
+        }}
+      >
+        <div
+          ref={barRef}
+          style={{
+            height: '100%',
+            width: '0%',
+            background: TEAL,
+            transformOrigin: 'left',
+            transition: 'width 120ms linear',
+          }}
+        />
+      </div>
+
+      {/* Pagination indicator — bottom left */}
+      <div
+        aria-hidden="true"
+        className="font-body text-[11px] uppercase tracking-[0.35em]"
+        style={{
+          position: 'absolute',
+          bottom: '2.5rem',
+          left: '2.5rem',
+          color: INK,
+          opacity: 0.7,
+          zIndex: 10,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
+        }}
+      >
+        <span
+          style={{
+            fontFamily: 'var(--font-cormorant), serif',
+            fontSize: '2.2rem',
+            fontWeight: 600,
+            letterSpacing: '-0.02em',
+            color: TEAL,
+            lineHeight: 1,
+            minWidth: '2.5rem',
+          }}
+        >
+          {String(active).padStart(2, '0')}
+        </span>
+        <span style={{ opacity: 0.5 }}>/ 03</span>
+      </div>
+
+      {/* Section label — pinned below the nav bar (nav height ≈ 72px) so it
+          never gets masked by the nav's semi-transparent cream fill. Lives
+          in the overarching pinned container (NOT the horizontal track) so
+          it stays statically visible as Chapters 01/02/03 slide beneath it. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 pointer-events-none"
+        style={{
+          top: '5.5rem',
+          zIndex: 50,
+          opacity: inView ? 1 : 0,
+          transition: 'opacity 400ms ease',
+        }}
+      >
+        <div className="max-w-7xl mx-auto px-10 md:px-16 lg:px-24">
+          <span
+            className="font-body text-[11px] uppercase tracking-[0.4em]"
+            style={{ color: INK, opacity: 0.75, display: 'inline-block' }}
+          >
+            What We Do
+          </span>
         </div>
       </div>
     </section>

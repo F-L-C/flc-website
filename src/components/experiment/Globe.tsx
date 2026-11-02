@@ -99,8 +99,25 @@ export default function Globe({ onHover, onClick }: Props) {
   useEffect(() => {
     if (!mountRef.current) return
     const mount: HTMLDivElement = mountRef.current
-    const W = mount.clientWidth, H = mount.clientHeight
-    if (W === 0 || H === 0) return
+
+    // Wait for the container to have a non-zero size before initializing. This
+    // avoids a race during hydration where the mount is measured as 0×0, the
+    // effect bails out, and Globe never renders. ResizeObserver fires once
+    // immediately with the current size, then on every change.
+    let initialized = false
+    let cleanup: (() => void) | null = null
+
+    const ro = new ResizeObserver(() => {
+      const W = mount.clientWidth, H = mount.clientHeight
+      if (initialized || W === 0 || H === 0) return
+      initialized = true
+      cleanup = startGlobe(W, H)
+    })
+    ro.observe(mount)
+
+    return () => { ro.disconnect(); cleanup?.() }
+
+    function startGlobe(W: number, H: number): () => void {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let alive = true
@@ -380,6 +397,7 @@ export default function Globe({ onHover, onClick }: Props) {
       renderer.dispose()
       if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement)
     }
+    } // end startGlobe
   }, [])
 
   return <div ref={mountRef} className="absolute inset-0" aria-hidden="true" />

@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Make Tailwind's `dark:` prefix match our data-theme switch.
+   Dark is the default (no attribute) and when data-theme="dark" is set. */
+@custom-variant dark (&:where(:root:not([data-theme="light"]) *, :root:not([data-theme="light"])));
+
 @theme {
   --color-deep: #0D292A;
   --color-primary: #17636A;
@@ -206,7 +210,10 @@ html.rosetta-active select {
 .rosetta-ring {
   position: absolute;
   will-change: transform;
-  opacity: calc(0.28 + var(--ink, 0) * 0.72);
+  /* Hidden by default so the welcome ring never reads as a floating "stamp"
+     over editorial content. Fades in only when hovering an interactive
+     element — the dot alone follows the pointer otherwise. */
+  opacity: calc(var(--ink, 0) * 1);
   transition: opacity 0.3s ease;
 }
 .rosetta-text {
@@ -246,4 +253,12 @@ html.rosetta-active select {
 }
 .ripple-sweep {
   animation: ripple-sweep 0.9s ease-out forwards;
+}
+
+/* ── Lang subpage accent ── blend brand hues toward the fg colour in dark mode so terracotta / brick / navy / basil don't read muddy. Components set --accent-raw inline. */
+.lang-accented {
+  --accent-display: color-mix(in oklab, var(--accent-raw) 55%, var(--t-fg));
+}
+[data-theme="light"] .lang-accented {
+  --accent-display: var(--accent-raw);
 }

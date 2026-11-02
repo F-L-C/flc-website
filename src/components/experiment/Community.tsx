@@ -1,153 +1,217 @@
 'use client'
 
-import { useRef, useCallback, useState } from 'react'
-import Image from 'next/image'
-import Reveal from './Reveal'
+import { useEffect, useState } from 'react'
 import type { Member } from '@/lib/types'
 
-const PLACEHOLDER = '/sample-image.png'
-function hasRealPhoto(src: string) { return src && src !== PLACEHOLDER }
+// Static sans-serif prefix stays constant; the typed phrase cycles beneath it.
+const TYPED_PHRASES = [
+  'an instructor.',
+  'a curious learner.',
+  'an organization.',
+]
 
-export default function Community({ members }: { members: Member[] }) {
-  const featured = members.filter(m => hasRealPhoto(m.photo)).slice(0, 9)
-  const gridRef = useRef<HTMLDivElement>(null)
-  const frostRef = useRef<HTMLDivElement>(null)
-  const [revealed, setRevealed] = useState<Member | null>(null)
+function Typewriter({ phrases }: { phrases: string[] }) {
+  const [i, setI] = useState(0)
+  const [text, setText] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
-  const onMove = useCallback((e: React.MouseEvent) => {
-    const frost = frostRef.current
-    const grid = gridRef.current
-    if (!frost || !grid) return
-    const r = grid.getBoundingClientRect()
-    const x = e.clientX - r.left
-    const y = e.clientY - r.top
-    // Radial clip-path mask centered on cursor
-    const mask = `radial-gradient(circle 120px at ${x}px ${y}px, transparent 0, transparent 80px, black 120px)`
-    frost.style.maskImage = mask
-    ;(frost.style as any).webkitMaskImage = mask
-
-    // Find closest member for role reveal
-    const cards = grid.querySelectorAll<HTMLElement>('[data-member-id]')
-    let closest: Member | null = null
-    let minDist = Infinity
-    cards.forEach(card => {
-      const cr = card.getBoundingClientRect()
-      const cx = cr.left + cr.width / 2 - r.left
-      const cy = cr.top + cr.height / 2 - r.top
-      const dist = Math.sqrt(Math.pow(x - cx, 2) + Math.pow(y - cy, 2))
-      if (dist < minDist && dist < 140) {
-        minDist = dist
-        const id = card.dataset.memberId!
-        closest = featured.find(m => m.id === id) || null
-      }
-    })
-    setRevealed(closest)
-  }, [featured])
-
-  const onLeave = useCallback(() => {
-    const frost = frostRef.current
-    if (frost) {
-      frost.style.maskImage = ''
-      ;(frost.style as any).webkitMaskImage = ''
+  useEffect(() => {
+    const current = phrases[i]
+    if (!deleting && text === current) {
+      const t = setTimeout(() => setDeleting(true), 1600)
+      return () => clearTimeout(t)
     }
-    setRevealed(null)
-  }, [])
+    if (deleting && text === '') {
+      setDeleting(false)
+      setI((i + 1) % phrases.length)
+      return
+    }
+    const delay = deleting ? 28 : 55
+    const t = setTimeout(() => {
+      setText(prev => deleting
+        ? current.slice(0, prev.length - 1)
+        : current.slice(0, prev.length + 1),
+      )
+    }, delay)
+    return () => clearTimeout(t)
+  }, [text, deleting, i, phrases])
 
-  if (featured.length < 3) {
-    return (
-      <section id="community" className="py-32 md:py-44" style={{ background: 'var(--t-bg)' }}>
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <Reveal>
-            <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-6" style={{ color: 'var(--t-muted-fg)' }}>Community</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1]" style={{ color: 'var(--t-fg)' }}>
-              Different backgrounds.<br />
-              <span className="italic" style={{ color: 'var(--color-primary)' }}>One curious community.</span>
-            </h2>
-          </Reveal>
-          <div className="mt-16 flex flex-col items-center">
-            <span className="font-heading text-[8rem] font-bold leading-none select-none" style={{ color: 'var(--t-fg)', opacity: 0.04 }}>80+</span>
-            <p className="font-body text-sm mt-4" style={{ color: 'var(--t-muted-fg)' }}>members and growing</p>
-          </div>
-        </div>
-      </section>
-    )
+  return (
+    <span
+      className="font-heading italic"
+      style={{ color: 'var(--color-primary)', fontWeight: 500 }}
+    >
+      {text}
+      <span
+        aria-hidden="true"
+        style={{
+          display: 'inline-block',
+          marginLeft: '2px',
+          width: '2px',
+          height: '0.9em',
+          verticalAlign: '-0.1em',
+          background: 'var(--color-primary)',
+          animation: 'typewriter-caret 1s steps(2) infinite',
+        }}
+      />
+    </span>
+  )
+}
+
+type FormStatus = 'idle' | 'sending' | 'sent' | 'error'
+
+export default function Community(_props: { members: Member[] }) {
+  const [status, setStatus] = useState<FormStatus>('idle')
+  const [error, setError] = useState<string | null>(null)
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') || '').trim()
+    const email = String(data.get('email') || '').trim()
+    const message = String(data.get('message') || '').trim()
+    if (!name || !email || !message) {
+      setStatus('error'); setError('Please fill all three fields.'); return
+    }
+    setStatus('sending'); setError(null)
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      }).catch(() => null)
+      if (res && res.ok) {
+        setStatus('sent')
+        form.reset()
+        return
+      }
+    } catch { /* fall through to mailto */ }
+
+    const subject = encodeURIComponent(`Hello from ${name}`)
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
+    window.location.href = `mailto:flc@mitaoe.ac.in?subject=${subject}&body=${body}`
+    setStatus('sent')
+    form.reset()
   }
 
   return (
-    <section id="community" className="py-32 md:py-44" style={{ background: 'var(--t-bg)' }}>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        <div className="text-center mb-16">
-          <Reveal>
-            <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-6" style={{ color: 'var(--t-muted-fg)' }}>Community</p>
-          </Reveal>
-          <Reveal delay={100}>
-            <h2 className="font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1]" style={{ color: 'var(--t-fg)' }}>
-              Different backgrounds.<br />
-              <span className="italic" style={{ color: 'var(--color-primary)' }}>One curious community.</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={200}>
-            <p className="font-body text-[14px] mt-4" style={{ color: 'var(--t-muted-fg)', opacity: 0.5 }}>
-              Move your cursor to melt the frost.
-            </p>
-          </Reveal>
-        </div>
+    <section
+      id="community"
+      className="relative flex-1 flex items-center"
+      style={{ background: 'var(--t-bg)', paddingTop: '5rem', paddingBottom: '2rem' }}
+    >
+      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-stretch">
 
-        {/* Frosted grid */}
-        <div
-          ref={gridRef}
-          className="relative mx-auto"
-          style={{ maxWidth: '700px' }}
-          onMouseMove={onMove}
-          onMouseLeave={onLeave}
-        >
-          {/* Clear layer (underneath) */}
-          <div className="grid grid-cols-3 gap-2">
-            {featured.map(m => (
-              <div key={m.id} data-member-id={m.id} className="relative aspect-square overflow-hidden">
-                <Image src={m.photo} alt={m.name} fill className="object-cover" sizes="230px" />
-                <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/60 to-transparent">
-                  <p className="font-body text-[10px] font-medium" style={{ color: '#F5F3ED' }}>{m.name.split(' ')[0]}</p>
-                  <p className="font-body text-[8px]" style={{ color: '#F5F3ED', opacity: 0.5 }}>{m.role}</p>
-                </div>
+          {/* Left — headline + typewriter + bottom anchor */}
+          <div className="flex flex-col h-full">
+            <div>
+              <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-6" style={{ color: 'var(--color-primary)' }}>
+                Contact
+              </p>
+              <h2
+                className="font-heading font-bold leading-[1.05] mb-10"
+                style={{ fontSize: 'clamp(2.4rem, 4.4vw, 3.8rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
+              >
+                Reach out to us.
+              </h2>
+              <div
+                className="font-heading italic"
+                style={{
+                  fontSize: 'clamp(1.6rem, 2.4vw, 2.2rem)',
+                  color: 'var(--t-fg)',
+                  lineHeight: 1.3,
+                  minHeight: '2.6em',
+                  fontWeight: 400,
+                }}
+              >
+                You may be{' '}
+                <Typewriter phrases={TYPED_PHRASES} />
               </div>
-            ))}
+            </div>
+
+            {/* Anchored at the bottom of the left column — same baseline as the Send button on the right. */}
+            <p className="font-body text-sm mt-auto pt-10" style={{ color: 'var(--t-muted-fg)' }}>
+              Write to us at{' '}
+              <a href="mailto:flc@mitaoe.ac.in" className="underline underline-offset-4" style={{ color: 'var(--color-primary)' }}>
+                flc@mitaoe.ac.in
+              </a>
+              {' '}— we'll reply within a week.
+            </p>
           </div>
 
-          {/* Frost overlay — clip-path reveals on cursor */}
-          <div
-            ref={frostRef}
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backdropFilter: 'blur(18px) saturate(0.3)',
-              WebkitBackdropFilter: 'blur(18px) saturate(0.3)',
-              background: 'var(--t-bg)',
-              opacity: 0.85,
-              transition: 'mask-image 0.2s ease, -webkit-mask-image 0.2s ease',
-            }}
-          />
-
-          {/* Revealed member info — follows cursor */}
-          {revealed && (
-            <div
-              className="fixed z-50 pointer-events-none px-3 py-1.5 rounded-lg"
-              style={{
-                background: 'var(--color-primary)',
-                color: 'var(--color-ivory)',
-                transform: 'translate(20px, 20px)',
-                animation: 'count-in 0.2s ease',
-                top: 0, left: 0,
-                position: 'absolute',
-              }}
-            >
-              <p className="font-body text-[11px] font-medium">{revealed.name}</p>
-              <p className="font-body text-[9px]" style={{ opacity: 0.7 }}>{revealed.role}</p>
+          {/* Right — compact form */}
+          <form onSubmit={onSubmit} className="flex flex-col gap-7 h-full">
+            {/* Name + Email side-by-side */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Field name="name" label="Name" type="text" autoComplete="name" />
+              <Field name="email" label="Email" type="email" autoComplete="email" />
             </div>
-          )}
+            {/* Message full-width */}
+            <Field name="message" label="Message" multiline />
+
+            {/* Send — right-aligned, framing the right edge of the form */}
+            <div className="mt-auto flex items-center justify-end gap-4">
+              {status === 'error' && error && (
+                <span className="font-body text-xs" style={{ color: '#c0574d' }}>{error}</span>
+              )}
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="group inline-flex items-center gap-3 px-7 py-3.5 font-body text-sm font-semibold rounded-full transition-opacity disabled:opacity-60 hover:opacity-85"
+                style={{ background: 'var(--color-primary)', color: 'var(--color-ivory)' }}
+              >
+                {status === 'sending' ? 'Sending…' : status === 'sent' ? 'Sent — thank you' : 'Send'}
+                <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
+
+      <style>{`
+        @keyframes typewriter-caret { to { background: transparent; } }
+        #community .contact-input {
+          border: none;
+          border-bottom: 1px solid var(--t-border);
+          transition: border-color 300ms ease;
+        }
+        #community .contact-input:focus {
+          border-bottom-color: var(--color-primary);
+        }
+      `}</style>
     </section>
+  )
+}
+
+function Field({ name, label, type = 'text', autoComplete, multiline = false }: {
+  name: string
+  label: string
+  type?: string
+  autoComplete?: string
+  multiline?: boolean
+}) {
+  const inputProps = {
+    name,
+    autoComplete,
+    required: true,
+    className: 'contact-input w-full bg-transparent font-body outline-none pt-1 pb-2',
+    style: {
+      color: 'var(--t-fg)',
+      fontSize: '1rem',
+    } as React.CSSProperties,
+  }
+  return (
+    <label className="block">
+      <span className="font-body text-xs uppercase tracking-widest block mb-1" style={{ color: 'var(--t-muted-fg)' }}>
+        {label}
+      </span>
+      {multiline
+        ? <textarea {...inputProps} rows={5} style={{ ...inputProps.style, minHeight: '120px', resize: 'vertical' }} />
+        : <input {...inputProps} type={type} />
+      }
+    </label>
   )
 }

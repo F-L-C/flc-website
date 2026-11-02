@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/experiment/Nav'
+import ClosingFooter from '@/components/experiment/ClosingFooter'
 import ThemeProvider from '@/components/experiment/ThemeProvider'
 import RosettaCursor from '@/components/experiment/RosettaCursor'
 import SmoothScroll from '@/components/layout/SmoothScroll'
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition>
             <main className="flex-1">{children}</main>
           </PageTransition>
+          <ClosingFooter />
           <Analytics />
         </ThemeProvider>
       </body>

@@ -32,12 +32,6 @@ Versioning follows [Semantic Versioning](https://semver.org/):
 - HiveGrid bounds guard — `members[idx]` access guarded to prevent out-of-bounds render on last row
 - Removed dead `ROWS.tablet` constant and stale `MemberCard` / filter CSS
 
-### Docs
-
-- `prompt.md` updated — Footer redesign, EventPopup, ArticleCard, WorldLanguageMap perf note
-- Footer redesign spec: `docs/superpowers/specs/2026-04-01-footer-design.md`
-- Footer implementation plan: `docs/superpowers/plans/2026-04-01-footer-redesign.md`
-
 ---
 
 ## [1.0.1] - 2026-03-28

@@ -1,61 +1,61 @@
 'use client'
 
-import { useState, useCallback, useRef, useEffect } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import Link from 'next/link'
 import Reveal from './Reveal'
 import type { Language } from '@/lib/types'
 import dynamic from 'next/dynamic'
+import FlagIcon from './FlagIcon'
 
 const Cryptex = dynamic(() => import('./Cryptex'), { ssr: false })
 
-const GLITCH_CHARS = 'あいうえおかきñéβàçüöäïêèÑ日本語ドイツ語'.split('')
+type FlagSlug = 'spanish' | 'french' | 'japanese' | 'german' | 'italian'
+const FLAG_SLUGS: FlagSlug[] = ['spanish', 'french', 'japanese', 'german', 'italian']
 
-function BabelButton({ href, label }: { href: string; label: string }) {
-  const [text, setText] = useState(label)
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  const onEnter = useCallback(() => {
-    let elapsed = 0
-    const interval = 16
-    const duration = 300
-    timerRef.current = setInterval(() => {
-      elapsed += interval
-      if (elapsed >= duration) {
-        setText(label)
-        if (timerRef.current) clearInterval(timerRef.current)
-        return
-      }
-      setText(
-        label
-          .split('')
-          .map((ch, i) => {
-            if (ch === ' ') return ' '
-            const progress = elapsed / duration
-            if (i / label.length < progress) return label[i]
-            return GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]
-          })
-          .join(''),
-      )
-    }, interval)
-  }, [label])
-
-  const onLeave = useCallback(() => {
-    if (timerRef.current) clearInterval(timerRef.current)
-    setText(label)
-  }, [label])
-
-  useEffect(() => () => { if (timerRef.current) clearInterval(timerRef.current) }, [])
-
+function SlotCTA({ languages, active, href }: { languages: Language[]; active: number; href: string }) {
+  const LINE = 28 // must match the inner line-height
   return (
     <Link
       href={href}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      className="group inline-flex items-center gap-2 px-7 py-3.5 bg-[var(--color-primary)] font-body text-sm font-medium rounded-full hover:opacity-85 transition-opacity"
-      style={{ color: 'var(--color-ivory)' }}
+      className="group inline-flex items-center gap-2 pl-6 pr-5 font-body text-base font-semibold rounded-full hover:opacity-90 transition-opacity"
+      style={{
+        background: '#122629',
+        color: '#F4F3EF',
+        height: '56px',
+        overflow: 'hidden',
+      }}
     >
-      {text}
-      <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
+      <span style={{ lineHeight: `${LINE}px` }}>Explore</span>
+      {/* Vertical slot — fixed line-height clip around the active language */}
+      <span
+        aria-hidden="true"
+        style={{
+          display: 'inline-block',
+          height: `${LINE}px`,
+          overflow: 'hidden',
+          position: 'relative',
+        }}
+      >
+        <span
+          style={{
+            display: 'block',
+            transform: `translateY(-${active * LINE}px)`,
+            transition: 'transform 500ms cubic-bezier(0.65, 0, 0.35, 1)',
+          }}
+        >
+          {languages.map(l => (
+            <span
+              key={l.slug}
+              style={{ display: 'block', height: `${LINE}px`, lineHeight: `${LINE}px`, whiteSpace: 'nowrap' }}
+            >
+              {l.name}
+            </span>
+          ))}
+        </span>
+      </span>
+      {/* Screen-reader label — real text for assistive tech */}
+      <span className="sr-only">{languages[active]?.name}</span>
+      <span className="inline-block transition-transform group-hover:translate-x-1" style={{ lineHeight: `${LINE}px` }}>&rarr;</span>
     </Link>
   )
 }
@@ -66,9 +66,7 @@ export default function Languages({ languages }: { languages: Language[] }) {
   const lang = languages[active]
 
   useEffect(() => {
-    const c = document.createElement('canvas')
-    const gl = c.getContext('webgl2') || c.getContext('webgl')
-    setUse3d(!!gl)
+    setUse3d(window.innerWidth >= 768)
   }, [])
 
   const onSelect = useCallback((idx: number) => {
@@ -79,7 +77,12 @@ export default function Languages({ languages }: { languages: Language[] }) {
     <section id="languages" className="py-32 md:py-44 overflow-hidden" style={{ background: 'var(--t-bg)' }}>
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <Reveal>
-          <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-6 text-center" style={{ color: 'var(--t-muted-fg)' }}>Languages we teach</p>
+          <p
+            className="font-body text-[11px] uppercase tracking-[0.35em] mb-6 text-center"
+            style={{ color: 'var(--t-muted-fg)' }}
+          >
+            Languages of our interest currently
+          </p>
         </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mt-8">
@@ -89,6 +92,7 @@ export default function Languages({ languages }: { languages: Language[] }) {
               <Cryptex
                 languages={languages.map(l => ({ name: l.name, nativeScript: l.nativeScript, slug: l.slug }))}
                 onSelect={onSelect}
+                active={active}
               />
             ) : (
               <div className="h-full flex flex-col items-center justify-center gap-2">
@@ -111,22 +115,60 @@ export default function Languages({ languages }: { languages: Language[] }) {
             </p>
           </div>
 
-          {/* Detail panel */}
-          <div className="text-center lg:text-left">
-            <span className="font-heading text-[7rem] font-bold leading-none block select-none" style={{ color: 'var(--t-fg)', opacity: 0.04 }}>
+          {/* Detail panel — watermark + flag + name + text + CTA */}
+          <div className="relative text-center lg:text-left">
+            {/* Watermark — centered behind the headline via absolute positioning */}
+            <span
+              aria-hidden="true"
+              className="font-heading font-bold select-none pointer-events-none"
+              style={{
+                position: 'absolute',
+                top: '50%',
+                left: 0,
+                right: 0,
+                transform: 'translateY(-55%)',
+                fontSize: 'clamp(5rem, 10vw, 9rem)',
+                lineHeight: 1,
+                color: 'var(--t-fg)',
+                opacity: 0.06,
+                letterSpacing: '-0.03em',
+                textAlign: 'inherit',
+                whiteSpace: 'nowrap',
+                zIndex: 0,
+                overflow: 'hidden',
+              }}
+            >
               {lang?.nativeScript}
             </span>
-            <h3 className="font-heading text-4xl md:text-5xl font-bold leading-[1.05] -mt-12" style={{ color: 'var(--t-fg)' }}>
-              {lang?.name}
-            </h3>
-            <p className="font-body text-[16px] leading-[1.8] mt-5 max-w-md mx-auto lg:mx-0" style={{ color: 'var(--t-muted-fg)' }}>
-              {lang?.tagline}
-            </p>
-            <p className="font-body text-sm leading-[1.8] mt-4 max-w-lg mx-auto lg:mx-0" style={{ color: 'var(--t-muted-fg)', opacity: 0.5 }}>
-              {lang?.about?.split('.').slice(0, 2).join('.') + '.'}
-            </p>
-            <div className="mt-8">
-              <BabelButton href={`/languages/${lang?.slug}`} label={`Explore ${lang?.name}`} />
+
+            {/* Content — above the watermark */}
+            <div style={{ position: 'relative', zIndex: 1 }}>
+              <div className="flex items-center gap-4 justify-center lg:justify-start">
+                {FLAG_SLUGS.includes(lang?.slug as FlagSlug) && (
+                  <FlagIcon flag={lang.slug as FlagSlug} size={44} />
+                )}
+                <h3
+                  className="font-heading font-bold leading-[1.05]"
+                  style={{ fontSize: 'clamp(2.7rem, 5vw, 4rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
+                >
+                  {lang?.name}
+                </h3>
+              </div>
+              <p
+                className="font-body font-medium leading-[1.65] mt-5 mx-auto lg:mx-0"
+                style={{ fontSize: 'clamp(1.1rem, 1.3vw, 1.25rem)', color: 'var(--t-fg)', opacity: 0.9, maxWidth: '520px' }}
+              >
+                {lang?.tagline}
+              </p>
+              <p
+                className="font-body leading-[1.7] mt-4 mx-auto lg:mx-0"
+                style={{ fontSize: 'clamp(0.95rem, 1.05vw, 1.05rem)', color: 'var(--t-fg)', opacity: 0.7, maxWidth: '560px' }}
+              >
+                {lang?.about?.split('.').slice(0, 2).join('.') + '.'}
+              </p>
+              <div className="mt-8">
+                <SlotCTA languages={languages} active={active} href={`/languages/${lang?.slug}`} />
+              </div>
             </div>
           </div>
         </div>

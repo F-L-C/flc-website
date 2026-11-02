@@ -28,7 +28,6 @@ function mat(color: number, opts: Partial<THREE.MeshStandardMaterialParameters> 
   })
 }
 
-/** Eiffel-style lattice: tapered square frame with a mast on top. */
 function eiffel(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -47,7 +46,6 @@ function eiffel(): THREE.Group {
   return g
 }
 
-/** Tokyo Tower: red-hinted tapered frame, slightly stockier. */
 function tokyoTower(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(PALE)
@@ -60,7 +58,6 @@ function tokyoTower(): THREE.Group {
   return g
 }
 
-/** Colosseum: short elliptical ring, two tiers. */
 function colosseum(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -71,7 +68,6 @@ function colosseum(): THREE.Group {
   return g
 }
 
-/** Brandenburg Gate: colonnade with a flat architrave. */
 function brandenburg(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -90,7 +86,6 @@ function brandenburg(): THREE.Group {
   return g
 }
 
-/** Taj Mahal: central dome, four minarets, square plinth. */
 function tajMahal(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -113,7 +108,6 @@ function tajMahal(): THREE.Group {
   return g
 }
 
-/** Chichen Itza: stepped Mesoamerican pyramid. */
 function chichen(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -131,7 +125,6 @@ function chichen(): THREE.Group {
   return g
 }
 
-/** Great Pyramid: simple square pyramid. */
 function pyramid(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -143,7 +136,6 @@ function pyramid(): THREE.Group {
   return g
 }
 
-/** Big Ben: tall clock tower. */
 function bigBen(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -156,7 +148,6 @@ function bigBen(): THREE.Group {
   return g
 }
 
-/** Sydney Opera House: a cluster of shell slices. */
 function sydney(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -177,7 +168,6 @@ function sydney(): THREE.Group {
   return g
 }
 
-/** Christ the Redeemer: figure with cross-shaped arms. */
 function christ(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(IVORY)
@@ -192,7 +182,6 @@ function christ(): THREE.Group {
   return g
 }
 
-/** Statue of Liberty: tapered figure with torch arm. */
 function liberty(): THREE.Group {
   const g = new THREE.Group()
   const skin = mat(PALE)

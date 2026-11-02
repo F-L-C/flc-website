@@ -3,17 +3,16 @@
 import { useEffect, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import type { About } from '@/lib/types'
-import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import MonumentSkyline from './MonumentSkyline'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PhaistosDisc = dynamic(() => import('./PhaistosDisc'), { ssr: false })
 const INTRO_BODY =
   'The Foreign Language Club (FLC) at MIT Academy of Engineering, Alandi, is a student-run community united by a shared passion for global linguistics and cultural exchange. Founded in 2019 with just 12 members, we have evolved into a thriving multilingual hub of over 80 students. Beyond the standard curriculum, we actively immerse ourselves in the nuances of Spanish, French, Japanese, German, and Italian. Through interactive workshops, cultural fairs, and peer-led sessions, we break down geographical barriers and foster a lifelong appreciation for the diverse voices that shape our world.'
 
-function StatRow({ value, label }: { value: string; label: string }) {
+function MetaStat({ value, label }: { value: string; label: string }) {
   const rootRef = useRef<HTMLDivElement>(null)
   const numRef  = useRef<HTMLSpanElement>(null)
   const parsed = useMemo(() => {
@@ -45,17 +44,15 @@ function StatRow({ value, label }: { value: string; label: string }) {
   }, [parsed])
 
   return (
-    <div ref={rootRef}>
-      {/* Short divider — underlines the number only, never spans the column */}
-      <span className="block" style={{ width: '72px', height: '1px', background: 'var(--t-border)' }} />
+    <div ref={rootRef} className="flex flex-col">
       <span
         ref={numRef}
-        className="font-heading font-bold block leading-none tabular-nums mt-6"
-        style={{ fontSize: 'clamp(2.75rem, 5vw, 4.5rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
+        className="font-heading font-bold leading-none tabular-nums"
+        style={{ fontSize: 'clamp(1.6rem, 2.4vw, 2.1rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
       >
         {parsed ? '0' + parsed.suffix : value}
       </span>
-      <span className="font-body text-[10px] uppercase tracking-[0.35em] mt-3 block" style={{ color: 'var(--t-muted-fg)' }}>
+      <span className="font-body text-[10px] uppercase tracking-[0.3em] mt-1.5" style={{ color: 'var(--t-muted-fg)' }}>
         {label}
       </span>
     </div>
@@ -63,53 +60,51 @@ function StatRow({ value, label }: { value: string; label: string }) {
 }
 
 export default function ClubIntro({ about }: { about: About }) {
+  const sectionRef = useRef<HTMLElement>(null)
+
   return (
     <section
       id="about"
-      className="relative py-32 md:py-44 overflow-hidden"
-      style={{ background: 'var(--t-bg)' }}
+      ref={sectionRef}
+      className="relative flex items-center overflow-hidden py-14"
+      style={{ background: 'var(--t-bg)', minHeight: '100vh', maxHeight: '100vh' }}
     >
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-          {/* Column 1: stats (3 cols). Stretches to match the right column so
-              the stats distribute evenly down the section. */}
-          <aside className="lg:col-span-3 lg:col-start-1 self-stretch flex flex-col">
-            <p className="font-body text-[11px] uppercase tracking-[0.35em] mb-10" style={{ color: 'var(--color-primary)' }}>
+          {/* Left: compact text block */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            <p className="font-body text-[11px] uppercase tracking-[0.35em]" style={{ color: 'var(--color-primary)' }}>
               The Club
             </p>
-            <div className="flex-1 flex flex-col justify-between gap-10">
-              {about.stats.map(s => (
-                <StatRow key={s.label} value={s.value} label={s.label} />
-              ))}
-            </div>
-          </aside>
-
-          {/* Column 2: Phaistos Disc in its own dedicated spatial zone (4 cols). */}
-          <div className="hidden lg:flex lg:col-span-4 self-center items-center justify-center">
-            <div style={{ width: '100%', aspectRatio: '1 / 1', maxWidth: '400px' }}>
-              <PhaistosDisc />
-            </div>
-          </div>
-
-          {/* Column 3: editorial headline + paragraph + CTA (5 cols). */}
-          <div className="lg:col-span-5">
             <h2
-              className="font-heading font-bold leading-[1.1] mb-6 md:mb-7"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
+              className="font-heading font-bold leading-[1.05]"
+              style={{ fontSize: 'clamp(1.9rem, 3.6vw, 3rem)', color: 'var(--t-fg)', letterSpacing: '-0.02em' }}
             >
-              Connecting cultures,<br />
+              Connecting cultures,{' '}
               <span className="italic font-normal" style={{ color: 'var(--color-primary)' }}>one word at a time.</span>
             </h2>
+
+            {/* Metadata bar — three stat counters bordered top + bottom */}
+            <div
+              className="flex items-end gap-10 md:gap-14 py-4 mt-1"
+              style={{ borderTop: '1px solid var(--t-border)', borderBottom: '1px solid var(--t-border)' }}
+            >
+              {about.stats.map(s => (
+                <MetaStat key={s.label} value={s.value} label={s.label} />
+              ))}
+            </div>
+
             <p
-              className="font-body leading-[1.7]"
-              style={{ fontSize: 'clamp(1.05rem, 1.4vw, 1.2rem)', color: 'var(--t-fg)', opacity: 0.88 }}
+              className="font-body leading-relaxed"
+              style={{ fontSize: 'clamp(0.9rem, 1vw, 1rem)', color: 'var(--t-fg)', opacity: 0.85 }}
             >
               {INTRO_BODY}
             </p>
-            <div className="mt-8">
+
+            <div className="mt-2">
               <Link
-                href="/about"
+                href="/community"
                 className="group inline-flex items-center gap-3 font-body text-sm transition-colors"
                 style={{ color: 'var(--t-fg)' }}
               >
@@ -117,6 +112,11 @@ export default function ClubIntro({ about }: { about: About }) {
                 <span className="inline-block transition-transform group-hover:translate-x-1" style={{ color: 'var(--color-primary)' }}>&rarr;</span>
               </Link>
             </div>
+          </div>
+
+          {/* Right: SVG monument skyline — draws itself on scroll */}
+          <div className="hidden lg:flex lg:col-span-5 items-end justify-center" style={{ height: 'min(70vh, 540px)' }}>
+            <MonumentSkyline triggerRef={sectionRef} />
           </div>
         </div>
       </div>

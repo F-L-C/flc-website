@@ -84,9 +84,10 @@ export default function Hero() {
   const [tooltip, setTooltip] = useState<Tooltip | null>(null)
 
   useEffect(() => {
-    const c = document.createElement('canvas')
-    const gl = c.getContext('webgl2') || c.getContext('webgl')
-    setUse3d(!!gl && window.innerWidth >= 768)
+    // Fallback pills only on narrow / touch-first viewports. On desktop we
+    // trust WebGL is available (universal in 2024+); the previous pre-check
+    // sometimes failed inside dev HMR and stranded the hero on the fallback.
+    setUse3d(window.innerWidth >= 768)
   }, [])
 
   useEffect(() => {
@@ -174,7 +175,7 @@ export default function Hero() {
               Explore Languages
               <span className="inline-block transition-transform group-hover:translate-x-1">&rarr;</span>
             </Link>
-            <Link href="/about" className="inline-flex items-center gap-2 px-7 py-3.5 border font-body text-sm rounded-full hover:opacity-80 transition-opacity" style={{ borderColor: 'var(--t-border)', color: 'var(--t-muted-fg)' }}>
+            <Link href="/community" className="inline-flex items-center gap-2 px-7 py-3.5 border font-body text-sm rounded-full hover:opacity-80 transition-opacity" style={{ borderColor: 'var(--t-border)', color: 'var(--t-muted-fg)' }}>
               Discover FLC
             </Link>
           </div>

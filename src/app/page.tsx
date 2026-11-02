@@ -6,7 +6,6 @@ import Languages from '@/components/experiment/Languages'
 import Editorial from '@/components/experiment/Editorial'
 import Events from '@/components/experiment/Events'
 import Community from '@/components/experiment/Community'
-import ClosingFooter from '@/components/experiment/ClosingFooter'
 
 export default function HomePage() {
   const languages = getLanguages()
@@ -24,7 +23,6 @@ export default function HomePage() {
       <Editorial articles={articles} />
       <Events events={events} />
       <Community members={members} />
-      <ClosingFooter />
     </>
   )
 }

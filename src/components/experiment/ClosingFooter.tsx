@@ -5,10 +5,9 @@ import Link from 'next/link'
 
 const NAV = [
   { label: 'Languages', href: '/languages' },
-  { label: 'Editorial', href: '/articles' },
+  { label: 'Editorial', href: '/editorial' },
+  { label: 'Community', href: '/community' },
   { label: 'Events', href: '/events' },
-  { label: 'About', href: '/about' },
-  { label: 'Quiz', href: '/quiz' },
 ]
 
 function AnimatedLine() {
