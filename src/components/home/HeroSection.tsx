@@ -81,7 +81,7 @@ export default function HeroSection() {
           className="mt-10 flex flex-wrap gap-4 justify-center"
         >
           <Button href="/languages">Explore Languages</Button>
-          <Button href="/members" variant="outline">Meet the Club</Button>
+          <Button href="/community" variant="outline">Meet the Club</Button>
         </motion.div>
       </div>
     </section>

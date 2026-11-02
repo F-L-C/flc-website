@@ -76,7 +76,7 @@ export default function HighlightsGrid({ events, articles, featuredMember }: Pro
             <Image src={featuredMember.photo} alt={featuredMember.name} fill className="object-cover" />
           </div>
           <p className="mt-4 text-sm text-white/80 italic">"{featuredMember.funFact}"</p>
-          <Link href="/members" className="mt-4 text-sm font-semibold underline underline-offset-2 hover:text-white/80 transition-colors">
+          <Link href="/community" className="mt-4 text-sm font-semibold underline underline-offset-2 hover:text-white/80 transition-colors">
             Meet all members →
           </Link>
         </div>

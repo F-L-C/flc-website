@@ -8,7 +8,7 @@ export default function LatestArticles({ articles }: { articles: Article[] }) {
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-end justify-between mb-10">
           <h2 className="font-heading text-4xl font-bold text-text-dark">Latest Articles</h2>
-          <Link href="/articles" className="text-sm font-body text-primary hover:text-accent transition-colors">
+          <Link href="/editorial" className="text-sm font-body text-primary hover:text-accent transition-colors">
             View all →
           </Link>
         </div>
