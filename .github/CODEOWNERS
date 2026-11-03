@@ -1,0 +1,16 @@
+# Default owner for everything in the repo.
+# Overrides below route specific areas to different reviewers.
+*                           @vaishnavi-eklaspur
+
+# Frontend architecture + CI
+/.github/                   @vaishnavi-eklaspur
+/next.config.ts             @vaishnavi-eklaspur
+/package.json               @vaishnavi-eklaspur
+/package-lock.json          @vaishnavi-eklaspur
+/src/app/                   @vaishnavi-eklaspur
+/src/components/            @vaishnavi-eklaspur
+/src/lib/                   @vaishnavi-eklaspur
+
+# Backend integration doc — route to both frontend and backend reviewers
+# when backend owner is known. Add the backend's GitHub handle after the @.
+/docs/backend-handoff.md    @vaishnavi-eklaspur
