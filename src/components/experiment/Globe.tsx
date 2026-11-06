@@ -353,12 +353,16 @@ export default function Globe({ onHover, onClick }: Props) {
     const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { threshold: 0.05 })
     obs.observe(mount)
 
-    const clock = new THREE.Clock()
+    // Use a plain performance.now() delta — THREE.Clock is deprecated; THREE.Timer
+    // needs an .update() tick and isn't worth the overhead for a single uniform.
+    let lastT = performance.now()
     let animId = 0
     const animate = () => {
       animId = requestAnimationFrame(animate)
       if (!visible) return
-      const d = clock.getDelta()
+      const now = performance.now()
+      const d = (now - lastT) / 1000
+      lastT = now
       if (!reduced && !isDragging && hovIso === null) rotY += 0.06 * d
       group.rotation.y = rotY
       group.rotation.x = rotX

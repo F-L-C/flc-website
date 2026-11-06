@@ -222,13 +222,17 @@ export default function GlassMonument({ shape }: { shape: MonumentShape }) {
     const obs = new IntersectionObserver(([e]) => { visible = e.isIntersecting }, { threshold: 0.02 })
     obs.observe(mount)
 
-    const clock = new THREE.Clock()
+    // Use a plain performance.now() timer — THREE.Clock is deprecated in r175+.
+    const startT = performance.now()
+    let lastT = startT
     let animId = 0
     const animate = () => {
       animId = requestAnimationFrame(animate)
       if (!visible) return
-      const dt = clock.getDelta()
-      const t = clock.getElapsedTime()
+      const now = performance.now()
+      const dt = (now - lastT) / 1000
+      const t = (now - startT) / 1000
+      lastT = now
       if (!reduced) {
         spin.rotation.y += (shape === 'pillar' ? 0.15 : 0.28) * dt
         if (shape !== 'pillar') spin.rotation.x += 0.08 * dt

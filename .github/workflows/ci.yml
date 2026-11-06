@@ -30,7 +30,6 @@ jobs:
 
       - name: Lint
         run: npm run lint
-        continue-on-error: true  # TODO: remove once pre-existing lint warnings are cleared
 
       - name: Typecheck + Build
         run: npm run build

@@ -20,10 +20,11 @@ const PLACEHOLDER = '/sample-image.png'
 function hasRealImage(src: string) { return src && src !== PLACEHOLDER }
 
 export default function Events({ events }: { events: Event[] }) {
+  // Hooks must run on every render before any conditional return.
+  const [expanded, setExpanded] = useState<string | null>(null)
   if (events.length === 0) return null
 
   const sorted = [...events].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-  const [expanded, setExpanded] = useState<string | null>(null)
 
   return (
     <section id="events" className="py-24 md:py-32" style={{ background: 'var(--t-bg)' }}>
