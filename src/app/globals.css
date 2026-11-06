@@ -262,3 +262,91 @@ html.rosetta-active select {
 [data-theme="light"] .lang-accented {
   --accent-display: var(--accent-raw);
 }
+
+/* ── Admin dashboard theme ── forces the brand palette on /admin regardless
+   of the public site's dark/light toggle. Variables declared on :root so they
+   resolve for any descendant, then .admin-root paints the shell. */
+:root {
+  --ad-bg:          #F5F3ED;
+  --ad-surface:     #FBFAF4;
+  --ad-fg:          #0D292A;
+  --ad-fg-muted:    rgba(13,41,42,0.62);
+  --ad-fg-subtle:   rgba(13,41,42,0.42);
+  --ad-border:      rgba(13,41,42,0.12);
+  --ad-border-soft: rgba(13,41,42,0.06);
+  --ad-accent:      #17636A;
+  --ad-accent-hover:#124F55;
+  --ad-accent-fg:   #F5F3ED;
+  --ad-sidebar-bg:  #0D292A;
+  --ad-sidebar-fg:  rgba(245,243,237,0.72);
+  --ad-sidebar-fg-strong: #F5F3ED;
+  --ad-sidebar-border: rgba(245,243,237,0.08);
+  --ad-danger:      #B23B2F;
+  --ad-danger-hover:#8E2F26;
+  --ad-success-bg:  #DFEDE6;
+  --ad-success-fg:  #175E3F;
+  --ad-warn-bg:     #F6E7C9;
+  --ad-warn-fg:     #6B4A14;
+}
+.admin-root,
+body:has(.admin-root) {
+  background: #F5F3ED !important;
+}
+.admin-root {
+  min-height: 100vh;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: #0D292A;
+}
+.admin-root h1, .admin-root h2, .admin-root h3 {
+  font-family: var(--font-heading), Georgia, serif;
+  letter-spacing: -0.015em;
+}
+.admin-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.8125rem; font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+}
+.admin-btn-primary {
+  background: var(--ad-accent); color: var(--ad-accent-fg);
+  border: 1px solid var(--ad-accent);
+}
+.admin-btn-primary:hover { background: var(--ad-accent-hover); border-color: var(--ad-accent-hover); }
+.admin-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.admin-btn-secondary {
+  background: transparent; color: var(--ad-fg);
+  border: 1px solid var(--ad-border);
+}
+.admin-btn-secondary:hover { background: color-mix(in oklab, var(--ad-fg) 5%, transparent); }
+
+.admin-btn-danger {
+  background: transparent; color: var(--ad-danger);
+  border: 1px solid transparent;
+}
+.admin-btn-danger:hover { color: var(--ad-danger-hover); }
+
+.admin-input {
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--ad-border);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ad-fg);
+  font-family: var(--font-body), sans-serif;
+}
+.admin-input::placeholder { color: var(--ad-fg-subtle); }
+.admin-input:focus {
+  outline: none;
+  border-color: var(--ad-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ad-accent) 20%, transparent);
+}
+
+.admin-surface {
+  background: var(--ad-surface);
+  border: 1px solid var(--ad-border);
+  border-radius: 8px;
+}
