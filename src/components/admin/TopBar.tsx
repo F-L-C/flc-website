@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { useAuth } from '@/lib/admin/auth-context'
 import { ROLE_LABELS } from '@/lib/admin/roles'
@@ -65,10 +66,20 @@ export default function TopBar() {
                   {user.email}
                 </p>
               </div>
+              <Link
+                href="/admin/account"
+                onClick={() => setOpen(false)}
+                className="block w-full text-left px-3 py-2"
+                style={{ color: 'var(--ad-fg)' }}
+                onMouseEnter={e => (e.currentTarget.style.background = 'rgba(13,41,42,0.04)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
+              >
+                My account
+              </Link>
               <button
                 onClick={logout}
                 className="w-full text-left px-3 py-2"
-                style={{ color: 'var(--ad-fg)' }}
+                style={{ color: 'var(--ad-fg)', borderTop: '1px solid var(--ad-border-soft)' }}
                 onMouseEnter={e => (e.currentTarget.style.background = 'rgba(13,41,42,0.04)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
               >

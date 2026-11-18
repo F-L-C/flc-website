@@ -102,6 +102,14 @@ export default function Sidebar() {
           active={pathname === '/admin'}
           emphasised
         />
+        {(allowed.includes('editorial') || allowed.includes('events')) && (
+          <SidebarLink
+            href="/admin/scheduled"
+            label="Scheduled queue"
+            active={pathname === '/admin/scheduled'}
+            emphasised
+          />
+        )}
 
         {groups.map(group => (
           <div key={group.section} className="mt-6">

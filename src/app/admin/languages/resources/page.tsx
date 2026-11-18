@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '@/components/admin/PageHeader'
 import DataTable, { type Column } from '@/components/admin/DataTable'
+import SearchBar, { filterRows } from '@/components/admin/SearchBar'
+import ConfirmDialog from '@/components/admin/ConfirmDialog'
 import { SelectField } from '@/components/admin/forms/inputs'
 import { api } from '@/lib/admin/api'
 import type { LanguageResource } from '@/lib/admin/schemas'
+import { useConfirmDelete } from '@/lib/admin/useConfirmDelete'
 
 const columns: Column<LanguageResource>[] = [
   { key: 'title', header: 'Title', render: r => <span className="font-medium" style={{ color: 'var(--ad-fg)' }}>{r.title}</span> },
@@ -28,6 +31,8 @@ export default function LanguageResourceListPage() {
   const [loading, setLoading] = useState(true)
   const [err, setErr] = useState<string | null>(null)
   const [lang, setLang] = useState<string>('all')
+  const [q, setQ] = useState('')
+  const confirmDelete = useConfirmDelete<LanguageResource>()
 
   useEffect(() => { load() }, [lang])
 
@@ -37,7 +42,7 @@ export default function LanguageResourceListPage() {
     try {
       const query = lang === 'all' ? undefined : { language: lang }
       const data = await api.list<LanguageResource>('language-resources', query)
-      setRows(Array.isArray(data) ? data : data.items)
+      setRows(data)
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Failed to load')
     } finally {
@@ -45,11 +50,10 @@ export default function LanguageResourceListPage() {
     }
   }
 
-  async function onDelete(row: LanguageResource) {
-    if (!confirm(`Delete "${row.title}"?`)) return
-    await api.remove('language-resources', row.id)
-    load()
-  }
+  const filtered = useMemo(
+    () => filterRows(rows, q, r => `${r.title} ${r.description} ${r.type}`),
+    [rows, q],
+  )
 
   return (
     <>
@@ -58,16 +62,13 @@ export default function LanguageResourceListPage() {
         title="Language resources"
         description="Weekly resource drops shown on each /languages/[slug] page."
         actions={
-          <Link
-            href="/admin/languages/resources/new"
-            className="admin-btn admin-btn-primary"
-          >
+          <Link href="/admin/languages/resources/new" className="admin-btn admin-btn-primary">
             + New resource
           </Link>
         }
       />
-      <div className="mb-4 flex items-center gap-2">
-        <label className="text-sm" style={{ color: 'var(--ad-fg-muted)' }}>Filter:</label>
+      <div className="mb-4 flex items-center gap-3 flex-wrap">
+        <SearchBar value={q} onChange={setQ} placeholder="Search title, description, type…" />
         <div className="w-48">
           <SelectField
             value={lang}
@@ -93,12 +94,23 @@ export default function LanguageResourceListPage() {
       ) : (
         <DataTable
           columns={columns}
-          rows={rows}
+          rows={filtered}
           editHref={r => `/admin/languages/resources/${r.id}`}
-          onDelete={onDelete}
-          emptyMessage="No resources yet."
+          onDelete={confirmDelete.ask}
+          emptyMessage={q ? 'No resources match your search.' : 'No resources yet.'}
         />
       )}
+
+      <ConfirmDialog
+        open={!!confirmDelete.target}
+        title="Delete resource?"
+        message={`"${confirmDelete.target?.title ?? ''}" will be permanently removed.`}
+        onCancel={confirmDelete.cancel}
+        onConfirm={() => confirmDelete.run(async row => {
+          await api.remove('language-resources', row.id)
+          load()
+        })}
+      />
     </>
   )
 }

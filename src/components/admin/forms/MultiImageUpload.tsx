@@ -3,6 +3,22 @@
 import { useRef, useState } from 'react'
 import { api } from '@/lib/admin/api'
 
+const CLOUDINARY_CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+const CLOUDINARY_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
+const CLOUDINARY_FOLDER = process.env.NEXT_PUBLIC_CLOUDINARY_FOLDER || 'flc'
+
+async function uploadToCloudinary(file: File, purpose?: string): Promise<string> {
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/upload`
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('upload_preset', CLOUDINARY_PRESET!)
+  fd.append('folder', purpose ? `${CLOUDINARY_FOLDER}/${purpose}` : CLOUDINARY_FOLDER)
+  const res = await fetch(url, { method: 'POST', body: fd })
+  if (!res.ok) throw new Error(`Cloudinary upload failed: ${res.status}`)
+  const data = (await res.json()) as { secure_url: string }
+  return data.secure_url
+}
+
 export default function MultiImageUpload({
   value,
   onChange,
@@ -22,8 +38,14 @@ export default function MultiImageUpload({
     setBusy(true)
     setErr(null)
     try {
-      const uploaded = await Promise.all(files.map(f => api.upload(f, purpose)))
-      onChange([...value, ...uploaded.map(u => u.url)])
+      let urls: string[]
+      if (CLOUDINARY_CLOUD && CLOUDINARY_PRESET) {
+        urls = await Promise.all(files.map(f => uploadToCloudinary(f, purpose)))
+      } else {
+        const uploaded = await Promise.all(files.map(f => api.upload(f, purpose)))
+        urls = uploaded.map(u => u.url)
+      }
+      onChange([...value, ...urls])
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Upload failed')
     } finally {

@@ -4,11 +4,13 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { api } from '@/lib/admin/api'
 import type { Event } from '@/lib/admin/schemas'
+import { reconcileStatus, STATUS_OPTIONS } from '@/lib/admin/scheduling'
 import Field from './Field'
 import FormShell from './FormShell'
 import ImageUpload from './ImageUpload'
+import MarkdownField from './MarkdownField'
 import MultiImageUpload from './MultiImageUpload'
-import { SelectField, TextArea, TextInput } from './inputs'
+import { SelectField, TextInput } from './inputs'
 
 function empty(): Partial<Event> {
   return {
@@ -17,7 +19,9 @@ function empty(): Partial<Event> {
     shortDescription: '',
     overview: '',
     date: new Date().toISOString().slice(0, 16),
-    status: 'upcoming',
+    phase: 'upcoming',
+    publishedAt: new Date().toISOString().slice(0, 16),
+    status: 'DRAFT',
     coverImage: '',
     qrImage: '',
     gallery: [],
@@ -46,8 +50,15 @@ export default function EventForm({ initial }: { initial?: Event }) {
   }
 
   async function onSubmit() {
+    const status = reconcileStatus(form.status, form.publishedAt)
+    // Phase derives from the event date (upcoming vs past); admin can still override.
+    const phase: 'upcoming' | 'past' =
+      form.phase ??
+      (form.date && new Date(form.date).getTime() < Date.now() ? 'past' : 'upcoming')
     const payload: Partial<Event> = {
       ...form,
+      status,
+      phase,
       collab: withCollab ? form.collab : undefined,
     }
     if (initial) await api.update<Event>('events', initial.id, payload)
@@ -94,7 +105,7 @@ export default function EventForm({ initial }: { initial?: Event }) {
       </Field>
 
       <div className="grid grid-cols-2 gap-5">
-        <Field label="Date & time" required>
+        <Field label="Event date & time" required hint="When the event itself takes place.">
           <TextInput
             type="datetime-local"
             required
@@ -102,10 +113,10 @@ export default function EventForm({ initial }: { initial?: Event }) {
             onChange={e => set('date', e.target.value)}
           />
         </Field>
-        <Field label="Status" required>
+        <Field label="Phase" required hint="Upcoming goes on tickets, past goes to the archive.">
           <SelectField
-            value={form.status ?? 'upcoming'}
-            onChange={e => set('status', e.target.value as Event['status'])}
+            value={form.phase ?? 'upcoming'}
+            onChange={e => set('phase', e.target.value as Event['phase'])}
             options={[
               { value: 'upcoming', label: 'Upcoming' },
               { value: 'past', label: 'Past' },
@@ -114,12 +125,34 @@ export default function EventForm({ initial }: { initial?: Event }) {
         </Field>
       </div>
 
-      <Field label="Overview" required hint="Markdown — full write-up shown on the detail page">
-        <TextArea
+      <div className="grid grid-cols-2 gap-5">
+        <Field
+          label="Announce on"
+          required
+          hint="When the event appears on the public site. Future date = scheduled."
+        >
+          <TextInput
+            type="datetime-local"
+            required
+            value={(form.publishedAt ?? '').slice(0, 16)}
+            onChange={e => set('publishedAt', e.target.value)}
+          />
+        </Field>
+        <Field label="Publication status">
+          <SelectField
+            value={form.status ?? 'DRAFT'}
+            onChange={e => set('status', e.target.value as Event['status'])}
+            options={STATUS_OPTIONS}
+          />
+        </Field>
+      </div>
+
+      <Field label="Overview" required hint="Markdown — full write-up shown on the detail page.">
+        <MarkdownField
           rows={10}
           required
           value={form.overview ?? ''}
-          onChange={e => set('overview', e.target.value)}
+          onChange={v => set('overview', v)}
         />
       </Field>
 

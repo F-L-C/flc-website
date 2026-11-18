@@ -1,5 +1,7 @@
 // Shared types for the admin CRUD screens. Mirror backend-handoff.md §2.
 
+export type PublishStatus = 'DRAFT' | 'SCHEDULED' | 'PUBLISHED' | 'ARCHIVED'
+
 export interface Article {
   id: string
   slug: string
@@ -10,7 +12,8 @@ export interface Article {
   author: string
   authorRating?: number
   coverImage: string
-  publishedAt: string
+  publishedAt: string          // ISO datetime — when set in future + SCHEDULED, auto-publishes at that time
+  status: PublishStatus
   body: string
   tags: string[]
   priority?: number
@@ -36,6 +39,7 @@ export interface Newsletter {
   country: string
   countryCode: string
   publishedAt: string
+  status: PublishStatus
   pdfUrl?: string
   body?: string
   quiz: { questions: QuizQuestion[] }
@@ -104,8 +108,10 @@ export interface Event {
   title: string
   shortDescription: string
   overview: string
-  date: string
-  status: 'upcoming' | 'past'
+  date: string                 // when the event happens
+  phase: 'upcoming' | 'past'   // derived from date — admin can override
+  publishedAt: string          // when the announcement goes live on the public site
+  status: PublishStatus        // DRAFT / SCHEDULED / PUBLISHED / ARCHIVED
   coverImage: string
   qrImage?: string
   gallery: string[]

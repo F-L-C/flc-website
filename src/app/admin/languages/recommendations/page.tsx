@@ -1,12 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '@/components/admin/PageHeader'
 import DataTable, { type Column } from '@/components/admin/DataTable'
+import SearchBar, { filterRows } from '@/components/admin/SearchBar'
+import ConfirmDialog from '@/components/admin/ConfirmDialog'
 import { SelectField } from '@/components/admin/forms/inputs'
 import { api } from '@/lib/admin/api'
 import type { LanguageRecommendation } from '@/lib/admin/schemas'
+import { useConfirmDelete } from '@/lib/admin/useConfirmDelete'
 
 const columns: Column<LanguageRecommendation>[] = [
   {
@@ -18,7 +21,7 @@ const columns: Column<LanguageRecommendation>[] = [
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={r.image} alt="" className="w-8 h-8 rounded object-cover" />
         ) : (
-          <span className="w-8 h-8 rounded bg-slate-200" />
+          <span className="w-8 h-8 rounded" style={{ background: 'rgba(13,41,42,0.08)' }} />
         )}
         <span className="font-medium" style={{ color: 'var(--ad-fg)' }}>{r.title}</span>
       </span>
@@ -34,6 +37,8 @@ export default function LanguageRecommendationListPage() {
   const [loading, setLoading] = useState(true)
   const [err, setErr] = useState<string | null>(null)
   const [lang, setLang] = useState<string>('all')
+  const [q, setQ] = useState('')
+  const confirmDelete = useConfirmDelete<LanguageRecommendation>()
 
   useEffect(() => { load() }, [lang])
 
@@ -43,7 +48,7 @@ export default function LanguageRecommendationListPage() {
     try {
       const query = lang === 'all' ? undefined : { language: lang }
       const data = await api.list<LanguageRecommendation>('language-recommendations', query)
-      setRows(Array.isArray(data) ? data : data.items)
+      setRows(data)
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Failed to load')
     } finally {
@@ -51,11 +56,10 @@ export default function LanguageRecommendationListPage() {
     }
   }
 
-  async function onDelete(row: LanguageRecommendation) {
-    if (!confirm(`Delete "${row.title}"?`)) return
-    await api.remove('language-recommendations', row.id)
-    load()
-  }
+  const filtered = useMemo(
+    () => filterRows(rows, q, r => `${r.title} ${r.description} ${r.category}`),
+    [rows, q],
+  )
 
   return (
     <>
@@ -64,16 +68,13 @@ export default function LanguageRecommendationListPage() {
         title="Language recommendations"
         description="Movies, food, places shown on each language sub-page."
         actions={
-          <Link
-            href="/admin/languages/recommendations/new"
-            className="admin-btn admin-btn-primary"
-          >
+          <Link href="/admin/languages/recommendations/new" className="admin-btn admin-btn-primary">
             + New recommendation
           </Link>
         }
       />
-      <div className="mb-4 flex items-center gap-2">
-        <label className="text-sm" style={{ color: 'var(--ad-fg-muted)' }}>Filter:</label>
+      <div className="mb-4 flex items-center gap-3 flex-wrap">
+        <SearchBar value={q} onChange={setQ} placeholder="Search title, description, category…" />
         <div className="w-48">
           <SelectField
             value={lang}
@@ -99,12 +100,23 @@ export default function LanguageRecommendationListPage() {
       ) : (
         <DataTable
           columns={columns}
-          rows={rows}
+          rows={filtered}
           editHref={r => `/admin/languages/recommendations/${r.id}`}
-          onDelete={onDelete}
-          emptyMessage="No recommendations yet."
+          onDelete={confirmDelete.ask}
+          emptyMessage={q ? 'No recommendations match your search.' : 'No recommendations yet.'}
         />
       )}
+
+      <ConfirmDialog
+        open={!!confirmDelete.target}
+        title="Delete recommendation?"
+        message={`"${confirmDelete.target?.title ?? ''}" will be permanently removed.`}
+        onCancel={confirmDelete.cancel}
+        onConfirm={() => confirmDelete.run(async row => {
+          await api.remove('language-recommendations', row.id)
+          load()
+        })}
+      />
     </>
   )
 }

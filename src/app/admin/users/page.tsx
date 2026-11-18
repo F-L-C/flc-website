@@ -149,6 +149,7 @@ export default function UsersPage() {
         <DataTable
           columns={columns}
           rows={rows}
+          editHref={r => `/admin/users/${r.id}`}
           onDelete={onDelete}
           emptyMessage="No users yet."
         />

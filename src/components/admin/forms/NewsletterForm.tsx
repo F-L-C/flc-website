@@ -4,11 +4,13 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { api } from '@/lib/admin/api'
 import type { Newsletter } from '@/lib/admin/schemas'
+import { reconcileStatus, STATUS_OPTIONS } from '@/lib/admin/scheduling'
 import Field from './Field'
 import FormShell from './FormShell'
 import ImageUpload from './ImageUpload'
+import MarkdownField from './MarkdownField'
 import QuizEditor from './QuizEditor'
-import { TextArea, TextInput } from './inputs'
+import { SelectField, TextInput } from './inputs'
 
 function empty(): Partial<Newsletter> {
   return {
@@ -19,7 +21,8 @@ function empty(): Partial<Newsletter> {
     coverImage: '',
     country: '',
     countryCode: '',
-    publishedAt: new Date().toISOString().slice(0, 10),
+    publishedAt: new Date().toISOString().slice(0, 16),
+    status: 'DRAFT',
     pdfUrl: '',
     body: '',
     quiz: { questions: [] },
@@ -36,8 +39,10 @@ export default function NewsletterForm({ initial }: { initial?: Newsletter }) {
   }
 
   async function onSubmit() {
-    if (initial) await api.update<Newsletter>('newsletters', initial.id, form)
-    else await api.create<Newsletter>('newsletters', form)
+    const status = reconcileStatus(form.status, form.publishedAt)
+    const payload = { ...form, status }
+    if (initial) await api.update<Newsletter>('newsletters', initial.id, payload)
+    else await api.create<Newsletter>('newsletters', payload)
     router.push(base)
   }
 
@@ -108,14 +113,23 @@ export default function NewsletterForm({ initial }: { initial?: Newsletter }) {
         </Field>
       </div>
 
-      <Field label="Published at" required>
-        <TextInput
-          type="date"
-          required
-          value={(form.publishedAt ?? '').slice(0, 10)}
-          onChange={e => set('publishedAt', e.target.value)}
-        />
-      </Field>
+      <div className="grid grid-cols-2 gap-5">
+        <Field label="Publish on" required hint="Pick a future date to schedule the drop.">
+          <TextInput
+            type="datetime-local"
+            required
+            value={(form.publishedAt ?? '').slice(0, 16)}
+            onChange={e => set('publishedAt', e.target.value)}
+          />
+        </Field>
+        <Field label="Status">
+          <SelectField
+            value={form.status ?? 'DRAFT'}
+            onChange={e => set('status', e.target.value as Newsletter['status'])}
+            options={STATUS_OPTIONS}
+          />
+        </Field>
+      </div>
 
       <Field label="Cover image" required>
         <ImageUpload
@@ -133,11 +147,11 @@ export default function NewsletterForm({ initial }: { initial?: Newsletter }) {
         />
       </Field>
 
-      <Field label="Body" hint="Optional in-page content (markdown)">
-        <TextArea
+      <Field label="Body" hint="Optional in-page content — markdown supported.">
+        <MarkdownField
           rows={10}
           value={form.body ?? ''}
-          onChange={e => set('body', e.target.value)}
+          onChange={v => set('body', v)}
         />
       </Field>
 

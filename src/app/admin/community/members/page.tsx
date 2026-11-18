@@ -1,11 +1,14 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageHeader from '@/components/admin/PageHeader'
 import DataTable, { type Column } from '@/components/admin/DataTable'
+import SearchBar, { filterRows } from '@/components/admin/SearchBar'
+import ConfirmDialog from '@/components/admin/ConfirmDialog'
 import { api } from '@/lib/admin/api'
 import type { Member } from '@/lib/admin/schemas'
+import { useConfirmDelete } from '@/lib/admin/useConfirmDelete'
 
 const columns: Column<Member>[] = [
   {
@@ -17,7 +20,7 @@ const columns: Column<Member>[] = [
           /* eslint-disable-next-line @next/next/no-img-element */
           <img src={r.image} alt="" className="w-7 h-7 rounded-full object-cover" />
         ) : (
-          <span className="w-7 h-7 rounded-full bg-slate-200" />
+          <span className="w-7 h-7 rounded-full" style={{ background: 'rgba(13,41,42,0.08)' }} />
         )}
         <span className="font-medium" style={{ color: 'var(--ad-fg)' }}>{r.name}</span>
       </span>
@@ -32,6 +35,8 @@ export default function MemberListPage() {
   const [rows, setRows] = useState<Member[]>([])
   const [loading, setLoading] = useState(true)
   const [err, setErr] = useState<string | null>(null)
+  const [q, setQ] = useState('')
+  const confirmDelete = useConfirmDelete<Member>()
 
   useEffect(() => { load() }, [])
 
@@ -40,7 +45,7 @@ export default function MemberListPage() {
     setErr(null)
     try {
       const data = await api.list<Member>('members')
-      setRows(Array.isArray(data) ? data : data.items)
+      setRows(data)
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Failed to load')
     } finally {
@@ -48,11 +53,10 @@ export default function MemberListPage() {
     }
   }
 
-  async function onDelete(row: Member) {
-    if (!confirm(`Delete "${row.name}"?`)) return
-    await api.remove('members', row.id)
-    load()
-  }
+  const filtered = useMemo(
+    () => filterRows(rows, q, r => `${r.name} ${r.designation} ${r.department}`),
+    [rows, q],
+  )
 
   return (
     <>
@@ -61,14 +65,12 @@ export default function MemberListPage() {
         title="Members"
         description="Signature wall + yearbook collage sources."
         actions={
-          <Link
-            href="/admin/community/members/new"
-            className="admin-btn admin-btn-primary"
-          >
+          <Link href="/admin/community/members/new" className="admin-btn admin-btn-primary">
             + New member
           </Link>
         }
       />
+      <SearchBar value={q} onChange={setQ} placeholder="Search name, role, department…" />
       {err && (
         <div className="mb-4 text-sm px-3 py-2 rounded-md" style={{ background: 'color-mix(in oklab, var(--ad-danger) 10%, #fff)', color: 'var(--ad-danger)', border: '1px solid color-mix(in oklab, var(--ad-danger) 25%, transparent)' }}>
           {err}
@@ -79,12 +81,23 @@ export default function MemberListPage() {
       ) : (
         <DataTable
           columns={columns}
-          rows={rows}
+          rows={filtered}
           editHref={r => `/admin/community/members/${r.id}`}
-          onDelete={onDelete}
-          emptyMessage="No members yet."
+          onDelete={confirmDelete.ask}
+          emptyMessage={q ? 'No members match your search.' : 'No members yet.'}
         />
       )}
+
+      <ConfirmDialog
+        open={!!confirmDelete.target}
+        title="Remove member?"
+        message={`"${confirmDelete.target?.name ?? ''}" will be removed from the roster. This cannot be undone.`}
+        onCancel={confirmDelete.cancel}
+        onConfirm={() => confirmDelete.run(async row => {
+          await api.remove('members', row.id)
+          load()
+        })}
+      />
     </>
   )
 }

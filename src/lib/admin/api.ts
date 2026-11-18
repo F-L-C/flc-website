@@ -1,6 +1,16 @@
-// Thin fetch client for the admin dashboard. All writes go through this.
-// Auth: the login endpoint sets an httpOnly cookie server-side; we also keep the
-// token in memory so Bearer auth works for uploads / cross-origin cases.
+// Admin dashboard fetch client.
+//
+// Contract locked in Phase 0:
+//   - Admin paths:    /api/admin/<resource>
+//   - Public paths:   /api/public/<resource>   (not used by this client)
+//   - Pagination:     ?pageNumber&pageSize (Spring defaults)
+//   - List envelope:  Spring Page<T>; unwrapList() flattens .content to T[]
+//   - Auth:           Authorization: Basic base64(email:password)
+//   - Uploads:        pending decision — Cloudinary direct (ImageUpload.tsx) with
+//                     api.upload() backend fallback kept wired but inactive
+//
+// Dev mock: when NEXT_PUBLIC_API_URL is empty, auth calls short-circuit with
+//   admin@flc.local / admin1234 so the dashboard is browseable locally.
 
 import type {
   ApiError,
@@ -12,9 +22,6 @@ import type {
 
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? ''
 
-// Dev preview mode: when there's no backend URL configured, the api module
-// intercepts auth calls and returns a mock super-admin so the dashboard is
-// browseable locally. Content endpoints still 404 — that's expected.
 const MOCK_MODE = !BASE
 const MOCK_EMAIL = 'admin@flc.local'
 const MOCK_PASSWORD = 'admin1234'
@@ -26,7 +33,10 @@ const MOCK_USER = {
   createdAt: new Date().toISOString(),
   lastLoginAt: new Date().toISOString(),
 }
-const MOCK_TOKEN = 'preview-token'
+const MOCK_TOKEN =
+  typeof btoa !== 'undefined'
+    ? btoa(`${MOCK_EMAIL}:${MOCK_PASSWORD}`)
+    : 'preview-token'
 
 let inMemoryToken: string | null = null
 
@@ -46,6 +56,11 @@ export function getToken(): string | null {
     return t
   }
   return null
+}
+
+function basicToken(email: string, password: string): string {
+  if (typeof btoa !== 'undefined') return btoa(`${email}:${password}`)
+  return Buffer.from(`${email}:${password}`).toString('base64')
 }
 
 interface Options {
@@ -72,7 +87,7 @@ async function request<T>(path: string, init: Options = {}): Promise<T> {
   }
 
   const token = getToken()
-  if (token) headers.Authorization = `Bearer ${token}`
+  if (token) headers.Authorization = `Basic ${token}`
 
   const res = await fetch(url, {
     method: init.method,
@@ -95,8 +110,26 @@ async function request<T>(path: string, init: Options = {}): Promise<T> {
   return data as T
 }
 
+// Spring Page<T> envelope; unwrapped transparently to T[] for every list call.
+interface SpringPage<T> {
+  content: T[]
+  totalElements?: number
+  totalPages?: number
+  number?: number
+  size?: number
+}
+
+function unwrapList<T>(
+  data: T[] | SpringPage<T> | { items: T[] },
+): T[] {
+  if (Array.isArray(data)) return data
+  if (data && 'content' in data && Array.isArray(data.content)) return data.content
+  if (data && 'items' in data && Array.isArray(data.items)) return data.items
+  return []
+}
+
 export const api = {
-  // Auth
+  // ── Auth ──────────────────────────────────────────────────────────────
   login: async (email: string, password: string): Promise<LoginResponse> => {
     if (MOCK_MODE) {
       if (email !== MOCK_EMAIL || password !== MOCK_PASSWORD) {
@@ -104,20 +137,35 @@ export const api = {
       }
       return { token: MOCK_TOKEN, user: MOCK_USER }
     }
-    return request<LoginResponse>('/api/auth/login', {
-      method: 'POST',
-      body: { email, password },
-    })
+    // Basic auth: the token IS base64(email:password). Set it BEFORE calling
+    // the endpoint so the header is attached on the validation request.
+    const token = basicToken(email, password)
+    setToken(token)
+    try {
+      const res = await request<LoginResponse | { user: AdminUser }>(
+        '/api/auth/login',
+        { method: 'POST', body: { email, password } },
+      )
+      const user =
+        (res as LoginResponse).user ?? (res as { user: AdminUser }).user
+      return { token, user }
+    } catch (e) {
+      setToken(null)
+      throw e
+    }
   },
 
   logout: async (): Promise<void> => {
     if (MOCK_MODE) return
-    return request<void>('/api/auth/logout', { method: 'POST' })
+    try {
+      await request<void>('/api/auth/logout', { method: 'POST' })
+    } finally {
+      setToken(null)
+    }
   },
 
   me: async (): Promise<{ user: AdminUser }> => {
     if (MOCK_MODE) {
-      // Only "authenticate" if a mock token has already been issued.
       if (getToken() === MOCK_TOKEN) return { user: MOCK_USER }
       const err = new Error('Not authenticated') as Error & { status?: number }
       err.status = 401
@@ -132,45 +180,62 @@ export const api = {
       body: { currentPassword, newPassword },
     }),
 
-  // Stats
+  // ── Stats ─────────────────────────────────────────────────────────────
   stats: () => request<AdminStats>('/api/admin/stats'),
 
-  // Generic CRUD against any resource path. Lists always pass all=true so
-  // admin sees drafts + published; public GETs on the same endpoints don't.
-  list: <T>(resource: string, query?: Record<string, string | number | boolean>) => {
+  // ── Generic CRUD ──────────────────────────────────────────────────────
+  // All admin endpoints live under /api/admin/<resource>.
+  // List endpoints send Spring pagination params and we unwrap Page<T>.
+  list: async <T>(
+    resource: string,
+    query?: Record<string, string | number | boolean>,
+    opts: { pageNumber?: number; pageSize?: number } = {},
+  ): Promise<T[]> => {
     const params = new URLSearchParams()
-    params.set('all', 'true')
+    params.set('pageNumber', String(opts.pageNumber ?? 0))
+    params.set('pageSize', String(opts.pageSize ?? 100))
     if (query) {
       for (const [k, v] of Object.entries(query)) params.set(k, String(v))
     }
-    return request<T[] | { items: T[]; total: number }>(
-      `/api/${resource}?${params.toString()}`,
+    const data = await request<T[] | SpringPage<T> | { items: T[] }>(
+      `/api/admin/${resource}?${params.toString()}`,
     )
+    return unwrapList<T>(data)
   },
 
   get: <T>(resource: string, id: string) =>
-    request<T>(`/api/${resource}/${id}`),
+    request<T>(`/api/admin/${resource}/${id}`),
 
   create: <T>(resource: string, body: Partial<T>) =>
-    request<T>(`/api/${resource}`, { method: 'POST', body }),
+    request<T>(`/api/admin/${resource}`, { method: 'POST', body }),
 
   update: <T>(resource: string, id: string, body: Partial<T>) =>
-    request<T>(`/api/${resource}/${id}`, { method: 'PUT', body }),
+    request<T>(`/api/admin/${resource}/${id}`, { method: 'PUT', body }),
 
   remove: (resource: string, id: string) =>
-    request<void>(`/api/${resource}/${id}`, { method: 'DELETE' }),
+    request<void>(`/api/admin/${resource}/${id}`, { method: 'DELETE' }),
 
-  // Uploads
+  // ── Uploads ───────────────────────────────────────────────────────────
+  // Backend fallback. ImageUpload.tsx prefers Cloudinary direct upload when
+  // NEXT_PUBLIC_CLOUDINARY_* env vars are set.
   upload: async (file: File, purpose?: string): Promise<UploadResponse> => {
     const fd = new FormData()
     fd.append('file', file)
     if (purpose) fd.append('purpose', purpose)
-    return request<UploadResponse>('/api/uploads', { method: 'POST', body: fd })
+    return request<UploadResponse>('/api/admin/uploads', {
+      method: 'POST',
+      body: fd,
+    })
   },
 
-  // Admin user management (super-admin only)
+  // ── Admin user management (super-admin only) ──────────────────────────
   users: {
-    list: () => request<AdminUser[]>('/api/admin/users'),
+    list: async () => {
+      const data = await request<
+        AdminUser[] | SpringPage<AdminUser> | { items: AdminUser[] }
+      >('/api/admin/users?pageNumber=0&pageSize=100')
+      return unwrapList<AdminUser>(data)
+    },
     create: (body: Partial<AdminUser> & { password: string }) =>
       request<AdminUser>('/api/admin/users', { method: 'POST', body }),
     update: (id: string, body: Partial<AdminUser> & { password?: string }) =>

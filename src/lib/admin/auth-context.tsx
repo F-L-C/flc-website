@@ -1,7 +1,8 @@
 'use client'
 
 // Session state for the admin dashboard. Holds the current AdminUser,
-// handles login/logout, and redirects to /admin/login when unauthenticated.
+// handles login/logout, redirects to /admin/login when unauthenticated,
+// and routes 403 API responses to the /admin/forbidden screen.
 
 import {
   createContext,
@@ -55,6 +56,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!user && !onLogin) router.replace('/admin/login')
     if (user && onLogin) router.replace('/admin')
   }, [user, loading, pathname, router])
+
+  // Global 403 handler: if any API call rejects with status 403, bounce to the
+  // forbidden screen instead of leaving the user staring at an error toast.
+  useEffect(() => {
+    function onUnhandled(ev: PromiseRejectionEvent) {
+      const err = ev.reason as { status?: number } | undefined
+      if (err?.status === 403 && pathname !== '/admin/forbidden') {
+        router.replace(`/admin/forbidden?from=${encodeURIComponent(pathname)}`)
+      }
+    }
+    window.addEventListener('unhandledrejection', onUnhandled)
+    return () => window.removeEventListener('unhandledrejection', onUnhandled)
+  }, [pathname, router])
 
   const login = useCallback(
     async (email: string, password: string) => {

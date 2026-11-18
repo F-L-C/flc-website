@@ -3,6 +3,32 @@
 import { useRef, useState } from 'react'
 import { api } from '@/lib/admin/api'
 
+// Cloudinary configuration. Set these in .env.local (and on the hosting
+// provider) to upload directly from the browser to Cloudinary:
+//   NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=flc-club
+//   NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=flc_admin
+// When missing, falls back to the backend upload endpoint.
+const CLOUDINARY_CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
+const CLOUDINARY_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
+const CLOUDINARY_FOLDER = process.env.NEXT_PUBLIC_CLOUDINARY_FOLDER || 'flc'
+
+async function uploadToCloudinary(file: File, purpose?: string): Promise<string> {
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/upload`
+  const fd = new FormData()
+  fd.append('file', file)
+  fd.append('upload_preset', CLOUDINARY_PRESET!)
+  // Organise uploads by purpose — logos/qr/signatures/covers/… each get a folder.
+  fd.append('folder', purpose ? `${CLOUDINARY_FOLDER}/${purpose}` : CLOUDINARY_FOLDER)
+  const res = await fetch(url, { method: 'POST', body: fd })
+  if (!res.ok) {
+    const txt = await res.text().catch(() => '')
+    throw new Error(`Cloudinary upload failed: ${res.status} ${txt}`)
+  }
+  const data = (await res.json()) as { secure_url: string }
+  if (!data.secure_url) throw new Error('Cloudinary returned no URL')
+  return data.secure_url
+}
+
 export default function ImageUpload({
   value,
   onChange,
@@ -26,8 +52,14 @@ export default function ImageUpload({
     setBusy(true)
     setErr(null)
     try {
-      const res = await api.upload(file, purpose)
-      onChange(res.url)
+      let url: string
+      if (CLOUDINARY_CLOUD && CLOUDINARY_PRESET) {
+        url = await uploadToCloudinary(file, purpose)
+      } else {
+        const res = await api.upload(file, purpose)
+        url = res.url
+      }
+      onChange(url)
     } catch (ex) {
       setErr(ex instanceof Error ? ex.message : 'Upload failed')
     } finally {

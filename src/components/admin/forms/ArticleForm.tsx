@@ -4,11 +4,13 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { api } from '@/lib/admin/api'
 import type { Article } from '@/lib/admin/schemas'
+import { reconcileStatus, STATUS_OPTIONS } from '@/lib/admin/scheduling'
 import Field from './Field'
 import FormShell from './FormShell'
 import ImageUpload from './ImageUpload'
+import MarkdownField from './MarkdownField'
 import TagsInput from './TagsInput'
-import { SelectField, TextArea, TextInput, Toggle } from './inputs'
+import { SelectField, TextInput, Toggle } from './inputs'
 
 function emptyArticle(isRecommendation: boolean): Partial<Article> {
   return {
@@ -19,7 +21,8 @@ function emptyArticle(isRecommendation: boolean): Partial<Article> {
     genre: '',
     author: '',
     coverImage: '',
-    publishedAt: new Date().toISOString().slice(0, 10),
+    publishedAt: new Date().toISOString().slice(0, 16),  // yyyy-mm-ddThh:mm for datetime-local
+    status: 'DRAFT',
     body: '',
     tags: [],
     isRecommendation,
@@ -48,7 +51,8 @@ export default function ArticleForm({
   }
 
   async function onSubmit() {
-    const payload = { ...form, isRecommendation }
+    const status = reconcileStatus(form.status, form.publishedAt)
+    const payload = { ...form, isRecommendation, status }
     if (initial) {
       await api.update<Article>('articles', initial.id, payload)
     } else {
@@ -117,15 +121,27 @@ export default function ArticleForm({
             onChange={e => set('author', e.target.value)}
           />
         </Field>
-        <Field label="Published at" required>
+        <Field
+          label="Publish on"
+          required
+          hint="Pick a future date to schedule — the backend will auto-publish it then."
+        >
           <TextInput
-            type="date"
+            type="datetime-local"
             required
-            value={(form.publishedAt ?? '').slice(0, 10)}
+            value={(form.publishedAt ?? '').slice(0, 16)}
             onChange={e => set('publishedAt', e.target.value)}
           />
         </Field>
       </div>
+
+      <Field label="Status" hint="Draft stays hidden. Scheduled auto-publishes at the date above.">
+        <SelectField
+          value={form.status ?? 'DRAFT'}
+          onChange={e => set('status', e.target.value as Article['status'])}
+          options={STATUS_OPTIONS}
+        />
+      </Field>
 
       <Field label="Cover image" required>
         <ImageUpload
@@ -134,12 +150,12 @@ export default function ArticleForm({
         />
       </Field>
 
-      <Field label="Body" required hint="Markdown supported">
-        <TextArea
+      <Field label="Body" required hint="Markdown supported — tap Preview to see the rendered article.">
+        <MarkdownField
           rows={14}
           required
           value={form.body ?? ''}
-          onChange={e => set('body', e.target.value)}
+          onChange={v => set('body', v)}
         />
       </Field>
 

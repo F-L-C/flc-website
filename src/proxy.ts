@@ -17,7 +17,7 @@ function unlockSecret(): string {
   return process.env.ADMIN_UNLOCK_SECRET || DEFAULT_SECRET
 }
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl
   if (!pathname.startsWith('/admin')) return NextResponse.next()
 

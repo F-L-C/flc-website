@@ -13,12 +13,13 @@ Two frontend consumers: the **public site** (GET only) and the **admin dashboard
 | Protocol | REST + JSON |
 | Dates | ISO 8601 strings (`2026-11-02T10:30:00Z`). No local formats. |
 | IDs | String (UUID or slug). Each resource also has a `slug` where the frontend uses pretty URLs. |
-| Lists | `GET /api/<resource>` returns an array (or `{ items: [...], total: N }` if paginated — see below). |
-| Pagination | `?page=1&limit=20` on list endpoints that can grow (articles, events, members). Default page=1, limit=20. |
+| Paths | **Public reads:** `/api/public/<resource>`. **Admin writes:** `/api/admin/<resource>`. (Locked in Phase 0.) |
+| Lists | Admin list endpoints return Spring `Page<T>` (`{ content, totalElements, totalPages, number, size }`). Frontend unwraps `content`. |
+| Pagination | `?pageNumber=0&pageSize=20` (Spring defaults). Default pageNumber=0, pageSize=20. |
 | Sorting | `?sort=recent` (default newest first by `publishedAt` or `date`) and `?sort=priority` for admin-pinned (see Article). |
 | Filtering | `?status=upcoming` / `?status=past` for events; `?language=french` for language-scoped resources & recommendations. |
 | Errors | `{ "error": "message" }` with correct HTTP status (400 / 401 / 403 / 404 / 500). |
-| Auth | Public GETs — no auth needed. Admin writes require an `Authorization: Bearer <jwt>` header (see §9). |
+| Auth | Public GETs — no auth needed. Admin writes require an `Authorization: Basic <base64(email:password)>` header. (HTTP Basic chosen for launch; JWT migration is post-launch.) |
 | CORS | Must allow the frontend's deployed origin + `http://localhost:3000` for dev. |
 | Image uploads | Admin dashboard uploads images; API stores them and returns a public URL. The public frontend only receives the final URL — it never uploads. |
 | File uploads | Same as images for PDFs (newsletters) and QR images (events). |
