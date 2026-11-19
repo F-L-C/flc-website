@@ -24,25 +24,22 @@
 
 ## Documentation
 
-| Doc                                      | Description                                                                  |
-| ---------------------------------------- | ---------------------------------------------------------------------------- |
-| [docs/data.md](docs/data.md)             | Every JSON data file — shape, fields, accessors, and which components use it |
-| [docs/features.md](docs/features.md)     | Every feature and page section — what it does and where the code lives       |
-| [docs/routes.md](docs/routes.md)         | Full route map — every URL, what renders there, and how it's generated       |
-| [docs/versioning.md](docs/versioning.md) | Release process, bundle analysis guide, and how to read the treemap          |
-| [CHANGELOG.md](CHANGELOG.md)             | Full version history with feature lists and bundle baselines                 |
+| Doc                                                | Description                                                                               |
+| -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [docs/backend-handoff.md](docs/backend-handoff.md) | Content schemas, API endpoints, admin requirements, and page-by-page mapping for backend  |
+| [CHANGELOG.md](CHANGELOG.md)                       | Version history                                                                           |
 
 ---
 
-## What's Inside
+## Stack
 
 | Layer      | Technology                                              |
 | ---------- | ------------------------------------------------------- |
-| Framework  | Next.js 16 (App Router, static export)                  |
-| Styling    | Tailwind CSS v4 (CSS-config, no config file)            |
+| Framework  | Next.js 16 (App Router)                                 |
+| UI         | React 19, TypeScript 5                                  |
+| Styling    | Tailwind CSS v4 (CSS-config, no `tailwind.config` file) |
 | Animations | Lenis · GSAP + ScrollTrigger · Framer Motion · Three.js |
-| Content    | Flat JSON files in `/data/` — no database               |
-| Tests      | Vitest                                                  |
+| Content    | Backend REST API — see [backend-handoff.md](docs/backend-handoff.md) |
 
 ---
 
@@ -80,45 +77,89 @@ npm test         # run all tests
 
 ---
 
+## Routes
+
+| URL                              | Page                                                                           |
+| -------------------------------- | ------------------------------------------------------------------------------ |
+| `/`                              | Home — hero, club intro, pinned What We Do, Languages, Editorial, Events, Community strips |
+| `/languages`                     | Language overview — Star Map, Bento, Quiz, Untranslatable Marquee              |
+| `/languages/[slug]`              | Per-language page (Japanese, French, Spanish, German, Italian) with its own signature module |
+| `/editorial`                     | Editorial home — Volume Spines shelf, Editor's Desk, Magazine Rack, Vinyl Wall recommendations, newsletter track |
+| `/editorial/[slug]`              | Article reader                                                                 |
+| `/editorial/newsletter/[slug]`   | Newsletter with embedded interactive quiz                                      |
+| `/community`                     | Yearbook hero, Decade Scrubber milestones, Signature Wall roster, Plinth Gallery of patrons |
+| `/events`                        | Departure Board hero, Ticket Stubs for upcoming, Rubber Stamp Archive          |
+| `/events/[id]`                   | Event detail — overview, collab card, gallery                                  |
+| `/events/[id]/gallery`           | Full-screen gallery view                                                       |
+
+---
+
 ## Project Structure
 
 ```
 flc-website/
-├── data/               # JSON content (languages, members, events, articles, …)
-├── public/             # Static assets & images
+├── docs/
+│   └── backend-handoff.md       # Backend integration doc
+├── public/                      # Static assets, logos, newsletter files
 └── src/
-    ├── app/            # Next.js routes (App Router)
-    │   ├── page.tsx              # Home
-    │   ├── languages/            # /languages and /languages/[slug]
-    │   ├── articles/             # /articles and /articles/[slug]
-    │   ├── members/              # /members
-    │   ├── events/               # /events and /events/[id]/gallery
-    │   └── timeline/             # /timeline
+    ├── app/                     # Next.js App Router routes
+    │   ├── page.tsx             # /
+    │   ├── languages/
+    │   │   ├── page.tsx         # /languages
+    │   │   └── [slug]/page.tsx  # /languages/[slug]
+    │   ├── editorial/
+    │   │   ├── page.tsx         # /editorial
+    │   │   ├── [slug]/page.tsx  # /editorial/[slug]
+    │   │   └── newsletter/[slug]/page.tsx
+    │   ├── community/page.tsx   # /community
+    │   └── events/
+    │       ├── page.tsx         # /events
+    │       └── [id]/
+    │           ├── page.tsx
+    │           └── gallery/page.tsx
     ├── components/
-    │   ├── home/       # Sections used only on the homepage
-    │   ├── layout/     # Navbar, Footer, PageTransition, SmoothScroll
-    │   ├── ui/         # Shared primitives (Button, Tag, SectionHeading, CountUp)
-    │   └── …           # Feature-specific components (articles/, events/, etc.)
+    │   ├── experiment/          # Shared layout: Nav, ClosingFooter, ThemeProvider, Hero sections
+    │   ├── home/                # Home-page strips
+    │   ├── languages-page/      # /languages sections
+    │   ├── languages-detail/    # /languages/[slug] sections + per-language signature modules
+    │   ├── editorial/           # Editorial sections and readers
+    │   ├── community/           # Community sections
+    │   ├── events-detail/       # Events hero, tickets, archive, reader
+    │   ├── layout/              # PageTransition, SmoothScroll, EasterEggs, NightGhost, WitchFly
+    │   └── ui/                  # Shared primitives (Button, Tag, SectionHeading, CountUp)
     └── lib/
-        ├── types.ts    # TypeScript interfaces for all data models
-        └── data.ts     # Typed accessor functions over the JSON files
+        ├── types.ts             # TypeScript interfaces for data models
+        ├── data.ts              # Data accessors (to be wired to the backend API)
+        ├── editorialContent.ts  # Editorial items + newsletter quiz placeholders
+        ├── eventsContent.ts     # Events placeholders
+        ├── communityContent.ts  # Roster + patrons placeholders
+        ├── milestonesContent.ts # Milestone placeholders
+        ├── languagePageContent.ts
+        ├── languageResources.ts
+        └── languageSignature.ts # Per-language accent, city, native scripts, pullquote
 ```
 
-> **Adding content?** Edit the relevant file in `/data/` — no component code changes needed. Images currently use `/sample-image.png` as a placeholder; swap in real paths when ready.
+> Content is served by the backend API and managed via the admin dashboard — see [docs/backend-handoff.md](docs/backend-handoff.md). The `*Content.ts` files hold placeholder data used until the API swap-in.
+
+---
+
+## Theming
+
+The site is theme-reactive (dark/light inversion). Theme state is held in `ThemeProvider` and surfaces as `data-theme="dark" | "light"` on `<html>`. Colors are driven by CSS custom properties (`--t-bg`, `--t-fg`, `--t-muted-fg`, `--t-border`, `--color-primary`) defined in `src/app/globals.css`. Per-language accents on the language sub-pages soften automatically in dark mode via the `.lang-accented` helper.
 
 ---
 
 ## Contributing
 
-### 1 - Clone
+### 1 — Clone
 
 ```bash
-git clone <repo>
+git clone https://github.com/F-L-C/flc-website.git
 ```
 
 ### 2 — Create Your Branch
 
-Always branch off `development`. Use this naming pattern:
+Branch off `development` using this pattern:
 
 ```bash
 git switch development
@@ -131,10 +172,9 @@ Examples:
 ```bash
 git checkout -b feat/spanish-quiz
 git checkout -b fix/navbar-mobile
-git checkout -b content/add-german-articles
 ```
 
-### 3 — Make Changes & Commit
+### 3 — Commit
 
 Follow **Conventional Commits**:
 
@@ -146,16 +186,10 @@ Follow **Conventional Commits**:
 | ---------- | ----------------------------------------- |
 | `feat`     | New feature or page section               |
 | `fix`      | Bug fix                                   |
-| `content`  | Adding/editing JSON data or images        |
 | `style`    | CSS/Tailwind changes with no logic change |
 | `refactor` | Code change that isn't a fix or feature   |
 | `chore`    | Build config, deps, tooling               |
-| `docs`     | README or comment updates                 |
-
-```bash
-git add <files>
-git commit -m "feat: add vocab quiz to french language page"
-```
+| `docs`     | README or doc updates                     |
 
 ### 4 — Push & Open a PR
 
@@ -163,31 +197,13 @@ git commit -m "feat: add vocab quiz to french language page"
 git push origin <your-branch>
 ```
 
-Then open a Pull Request on GitHub targeting `development`. Briefly describe what you changed and why.
-**DO NOT send PR targeting `main` branch.**
+Open a Pull Request on GitHub **targeting `development`**, not `main`.
 
 ### Rules
 
-- **Never commit directly to `main`.**
+- Never commit directly to `main`.
 - Keep PRs focused — one feature or fix per PR.
-- Run `npm test` and `npm run lint` before pushing. Fix any failures.
-- Use `/sample-image.png` as a placeholder if real images aren't ready yet.
-
----
-
-## Content Guide (For Club Members)
-
-All website content lives in `/data/*.json`. You don't need to touch any code to update most things.
-
-| File                 | What it controls                                               |
-| -------------------- | -------------------------------------------------------------- |
-| `languages.json`     | Language pages — facts, study materials, scholarships, quizzes |
-| `members.json`       | Member cards — name, role, photo, languages, fun fact          |
-| `articles.json`      | Blog articles — title, content (markdown), author, tags        |
-| `events.json`        | Events list — upcoming and past, with cover image              |
-| `gallery.json`       | Photo galleries linked to events                               |
-| `timeline.json`      | Club history timeline                                          |
-| `announcements.json` | Ticker announcements shown at the top of the homepage          |
+- Run `npm run build` and `npm run lint` before pushing.
 
 ---
 

@@ -40,6 +40,7 @@ export default function EasterEggs() {
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
+      if (typeof e.key !== 'string') return
       if (e.key.startsWith('Arrow')) {
         arrowBufRef.current = [...arrowBufRef.current, e.key].slice(-8)
         if (!konamiCoolingRef.current && matchesKonami(arrowBufRef.current)) {

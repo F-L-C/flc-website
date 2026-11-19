@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Backend integration
+    url: https://github.com/F-L-C/flc-website/blob/main/docs/backend-handoff.md
+    about: Schemas, endpoints, and admin requirements for backend work.

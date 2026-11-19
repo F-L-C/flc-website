@@ -13,7 +13,9 @@ export interface Patron {
   name: string
   logo: string      // image path (uses Unsplash abstract shots as stand-ins)
   tier: 'Platinum' | 'Gold' | 'Silver' | 'Community'
-  link: string
+  link: string      // outbound website — only shown inside the popup
+  startYear: number // "collaborating since"
+  collaborationStory: string
 }
 
 // Placeholder photos — reused across the roster to keep the file lean.
@@ -89,12 +91,76 @@ export const ROSTER_YEARS: number[] = Object.keys(ROSTER)
 // Patrons — mocked with Unsplash shots as logo placeholders.
 // Replace `logo` paths with real brand assets when they land.
 export const PATRONS: Patron[] = [
-  { name: 'MITAOE',             logo: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Platinum',  link: '#' },
-  { name: 'Alliance Française', logo: 'https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Platinum',  link: '#' },
-  { name: 'Goethe-Institut',    logo: 'https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Gold',      link: '#' },
-  { name: 'Instituto Cervantes',logo: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Gold',      link: '#' },
-  { name: 'Japan Foundation',   logo: 'https://images.unsplash.com/photo-1557682260-96773eb01377?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Gold',      link: '#' },
-  { name: 'Istituto Italiano',  logo: 'https://images.unsplash.com/photo-1557682268-e3955ed5c82f?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Silver',    link: '#' },
-  { name: 'DAAD India',         logo: 'https://images.unsplash.com/photo-1557683304-673a23048d34?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Silver',    link: '#' },
-  { name: 'MITAOE Alumni Assoc.',logo:'https://images.unsplash.com/photo-1557683311-eac922347aa1?auto=format&fit=crop&w=400&h=200&q=80', tier: 'Community', link: '#' },
+  {
+    name: 'MITAOE',
+    logo: 'https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Platinum',
+    link: 'https://mitaoe.ac.in',
+    startYear: 2018,
+    collaborationStory:
+      'Our founding patron. The Institute provides the hall, the scholarships that send members to CEFR exams abroad, and the standing invitation to collaborate with every other technical club on campus. Every signature event since 2018 — Nihongo Night, the Bastille Day picnic, the Spanish Film Week — has carried the MITAOE seal.',
+  },
+  {
+    name: 'Alliance Française',
+    logo: 'https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Platinum',
+    link: 'https://afpune.com',
+    startYear: 2019,
+    collaborationStory:
+      'Alliance Française Pune has backed our French programme since 2019. They run our DELF prep workshops each semester, loan us their library for Reading Room evenings, and send a guest speaker to the Bastille Day event every year without fail.',
+  },
+  {
+    name: 'Goethe-Institut',
+    logo: 'https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Gold',
+    link: 'https://www.goethe.de/ins/in/en/index.html',
+    startYear: 2020,
+    collaborationStory:
+      'Goethe-Institut Mumbai joined us for Oktoberfest 2020 and never left. Their contribution funds the German section’s Zertifikat A2 and B1 exam fees for members who clear internal shortlists, and they share full access to their online learning portal with our roster.',
+  },
+  {
+    name: 'Instituto Cervantes',
+    logo: 'https://images.unsplash.com/photo-1557682250-33bd709cbe85?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Gold',
+    link: 'https://www.cervantes.es',
+    startYear: 2021,
+    collaborationStory:
+      'Partnership began in 2021 after a joint Día del Español event. Cervantes now supplies the Spanish section with official DELE materials and runs an end-of-semester oral-exam clinic for shortlisted members.',
+  },
+  {
+    name: 'Japan Foundation',
+    logo: 'https://images.unsplash.com/photo-1557682260-96773eb01377?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Gold',
+    link: 'https://www.jpf.go.jp',
+    startYear: 2022,
+    collaborationStory:
+      'Japan Foundation underwrites our Nihongo Night annually and donated the seed collection for our Japanese library expansion in 2022. Their visiting lecturer programme has brought two Kyoto-based professors to campus so far.',
+  },
+  {
+    name: 'Istituto Italiano',
+    logo: 'https://images.unsplash.com/photo-1557682268-e3955ed5c82f?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Silver',
+    link: 'https://iicmumbai.esteri.it',
+    startYear: 2023,
+    collaborationStory:
+      'Our newest institutional partner, joining in 2023 to support the Italian section. They sponsored the Dante Readings evening in October and co-curate our monthly Cinema Italiano screenings.',
+  },
+  {
+    name: 'DAAD India',
+    logo: 'https://images.unsplash.com/photo-1557683304-673a23048d34?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Silver',
+    link: 'https://www.daad.in',
+    startYear: 2023,
+    collaborationStory:
+      'DAAD India began mentoring our German-section members on study-abroad applications in 2023. Three of our alumni are currently on DAAD-backed exchanges in Berlin, Heidelberg, and Freiburg.',
+  },
+  {
+    name: 'MITAOE Alumni Assoc.',
+    logo: 'https://images.unsplash.com/photo-1557683311-eac922347aa1?auto=format&fit=crop&w=400&h=200&q=80',
+    tier: 'Community',
+    link: 'https://alumni.mitaoe.ac.in',
+    startYear: 2020,
+    collaborationStory:
+      'The Alumni Association funds the Patron Prize — awarded each year to the member who makes the biggest contribution to the club. They also run informal mentorship pairings between current members and alumni working abroad.',
+  },
 ]

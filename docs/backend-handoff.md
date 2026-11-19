@@ -1,7 +1,7 @@
 # FLC Website — Backend Hand-off
 
 Everything the backend needs to build so the frontend can go dynamic.
-Scope: the admin dashboard writes; the frontend only reads (GET only).
+Two frontend consumers: the **public site** (GET only) and the **admin dashboard** (full CRUD with auth).
 
 ---
 
@@ -13,14 +13,15 @@ Scope: the admin dashboard writes; the frontend only reads (GET only).
 | Protocol | REST + JSON |
 | Dates | ISO 8601 strings (`2026-11-02T10:30:00Z`). No local formats. |
 | IDs | String (UUID or slug). Each resource also has a `slug` where the frontend uses pretty URLs. |
-| Lists | `GET /api/<resource>` returns an array (or `{ items: [...], total: N }` if paginated — see below). |
-| Pagination | `?page=1&limit=20` on list endpoints that can grow (articles, events, members). Default page=1, limit=20. |
+| Paths | **Public reads:** `/api/public/<resource>`. **Admin writes:** `/api/admin/<resource>`. (Locked in Phase 0.) |
+| Lists | Admin list endpoints return Spring `Page<T>` (`{ content, totalElements, totalPages, number, size }`). Frontend unwraps `content`. |
+| Pagination | `?pageNumber=0&pageSize=20` (Spring defaults). Default pageNumber=0, pageSize=20. |
 | Sorting | `?sort=recent` (default newest first by `publishedAt` or `date`) and `?sort=priority` for admin-pinned (see Article). |
 | Filtering | `?status=upcoming` / `?status=past` for events; `?language=french` for language-scoped resources & recommendations. |
-| Errors | `{ "error": "message" }` with correct HTTP status (400 / 404 / 500). |
-| Auth | **Public GETs — no auth needed from the frontend.** Admin writes (POST / PUT / DELETE) go through the admin dashboard and are the backend's concern. |
+| Errors | `{ "error": "message" }` with correct HTTP status (400 / 401 / 403 / 404 / 500). |
+| Auth | Public GETs — no auth needed. Admin writes require an `Authorization: Basic <base64(email:password)>` header. (HTTP Basic chosen for launch; JWT migration is post-launch.) |
 | CORS | Must allow the frontend's deployed origin + `http://localhost:3000` for dev. |
-| Image uploads | Admin dashboard uploads images; API stores them and returns a public URL. The frontend only receives the final URL — it never uploads. |
+| Image uploads | Admin dashboard uploads images; API stores them and returns a public URL. The public frontend only receives the final URL — it never uploads. |
 | File uploads | Same as images for PDFs (newsletters) and QR images (events). |
 
 ---
@@ -318,6 +319,164 @@ For each content type above, the dashboard needs standard CRUD:
 5. Frontend reads the URL and renders it directly. **The frontend never uploads anything.**
 
 Note: `next.config.ts` already allows `images.unsplash.com` and `res.cloudinary.com`. If the backend serves images from a different host, add it to `remotePatterns`.
+
+---
+
+## 9. Admin authentication & RBAC
+
+The admin dashboard lives at `/admin` on the frontend, URL not linked from the public site, blocked in `robots.txt`.
+Every admin write must be gated by both a valid JWT and a role check.
+
+### 9.1 AdminUser schema
+
+```ts
+{
+  id: string
+  email: string
+  name?: string
+  role: 'admin' | 'editorial' | 'events' | 'community' | 'languages'
+  createdAt: string
+  lastLoginAt?: string
+}
+```
+
+Only **one `admin`** account exists at a time (the super-admin). Everyone else is scoped to one section.
+
+### 9.2 Role → permission matrix
+
+| Role         | Can CRUD                                                              |
+| ------------ | --------------------------------------------------------------------- |
+| `admin`      | Everything (all sections + user management)                           |
+| `editorial`  | Articles, Newsletters, Recommendations (recommendations = articles with `isRecommendation=true`) |
+| `events`     | Events (upcoming, past, galleries)                                    |
+| `community`  | Members, Patrons, Milestones                                          |
+| `languages`  | Untranslatable Words, Language Resources, Language Recommendations    |
+
+Server-side enforcement: every POST/PUT/DELETE on a resource must verify the caller's `role` against this matrix. Return `403` if the role doesn't match.
+
+### 9.3 Auth endpoints
+
+| Method | URL | Body / Behavior |
+| --- | --- | --- |
+| POST | `/api/auth/login` | `{ email, password }` → `{ token, user }`. `token` is a JWT. Set as httpOnly, Secure, SameSite=Lax cookie named `flc_admin_token`. Also return in body for optional Bearer usage. |
+| POST | `/api/auth/logout` | Clears the cookie. Returns `204`. |
+| GET  | `/api/auth/me` | Returns `{ user }` for the current session, or `401` if unauthenticated. The dashboard calls this on every page load to confirm the session is still alive. |
+| POST | `/api/auth/change-password` | `{ currentPassword, newPassword }` — authenticated. |
+
+JWT contents: `{ sub: userId, email, role, iat, exp }`. 24-hour expiry. Backend rotates signing secret periodically.
+
+### 9.4 Admin write endpoints (CRUD)
+
+For every content type in §2, expose the full CRUD set:
+
+| Method | URL | Who can call |
+| --- | --- | --- |
+| GET    | `/api/<resource>?all=true` | Role with read access — returns ALL records incl. drafts/unpublished. Public GET returns only published/live. |
+| POST   | `/api/<resource>` | Role with write access — create |
+| PUT    | `/api/<resource>/:id` | Role with write access — update |
+| DELETE | `/api/<resource>/:id` | Role with write access — delete |
+
+Where `<resource>` is `articles`, `newsletters`, `events`, `members`, `patrons`, `milestones`, `untranslatable-words`, `language-resources`, `language-recommendations`.
+
+### 9.5 Upload endpoint
+
+```
+POST /api/uploads
+Content-Type: multipart/form-data
+Authorization: Bearer <jwt>
+
+Body: file (single file, max 10 MB for images, 25 MB for PDFs)
+
+Returns: { url: "https://cdn.example.com/abc123.jpg", filename: "abc123.jpg", size: 123456 }
+```
+
+Separate endpoint for QR images is fine, or reuse `/api/uploads` with a `?purpose=qr` hint.
+
+### 9.6 User management (admin role only)
+
+| Method | URL |
+| --- | --- |
+| GET    | `/api/admin/users` |
+| POST   | `/api/admin/users` — create a scoped editor (email, role, temp password) |
+| PUT    | `/api/admin/users/:id` — change role, reset password |
+| DELETE | `/api/admin/users/:id` |
+
+Only the super-admin can hit these. Return `403` for any other role.
+
+### 9.7 Dashboard home stats
+
+```
+GET /api/admin/stats
+Authorization: Bearer <jwt>
+
+Returns (fields scoped to what the caller's role can see):
+{
+  counts: {
+    articles: number,
+    newsletters: number,
+    events: { upcoming: number, past: number },
+    members: number,
+    patrons: number,
+    milestones: number,
+    untranslatableWords: number,
+    languageResources: number,
+    languageRecommendations: number
+  },
+  recentEdits: Array<{
+    id: string,
+    type: string,         // "article" | "newsletter" | ...
+    title: string,
+    editedAt: string,
+    editedBy: string
+  }>
+}
+```
+
+The dashboard home consumes this and renders cards + a recent-edits list.
+
+### 9.8 Integration notes — dashboard ↔ backend
+
+Hard requirements the admin dashboard already assumes.
+
+**CORS with credentials.** Every admin fetch is sent with `credentials: 'include'`, so the backend's CORS layer **must**:
+- Set `Access-Control-Allow-Origin` to the exact frontend origin (dev: `http://localhost:3000`). Not `*` — wildcards are rejected by browsers when credentials are included.
+- Set `Access-Control-Allow-Credentials: true`.
+- Allow headers `Content-Type, Authorization`.
+- Allow methods `GET, POST, PUT, DELETE, OPTIONS`.
+- Respond `204` to `OPTIONS` preflight.
+
+**Dual auth.** The dashboard stores the returned JWT in `sessionStorage` AND relies on the httpOnly cookie. Every request sends both:
+- `Authorization: Bearer <jwt>` header
+- The `flc_admin_token` cookie (set by the backend on login)
+Backend's auth middleware should accept **either** — the dashboard works with cookie-only too, but the Bearer header is required for cross-origin uploads.
+
+**Resource paths used by the dashboard (plural, kebab-case):**
+`articles`, `newsletters`, `events`, `members`, `patrons`, `milestones`, `untranslatable-words`, `language-resources`, `language-recommendations`.
+
+**Query params the dashboard sends on list endpoints:**
+- `?all=true` — admin wants drafts + published (public GETs omit this).
+- `?isRecommendation=true` or `?isRecommendation=false` — splits articles into editorial vs. recommendation tiles.
+- `?language=<slug>` — filters language resources and recommendations by language.
+
+**Upload payload shape.** `POST /api/uploads` body is `multipart/form-data` with:
+- field `file` — the file
+- field `purpose` — optional tag (`qr`, `logo`, `signature`). Backend can use it to route storage or ignore it.
+
+Return `{ url: string, filename: string, size: number }`. Max sizes: 10 MB image, 25 MB PDF. Reject anything else with 413.
+
+**Role strings must match exactly.** The dashboard sidebar filters by `user.role` and expects one of:
+`admin` | `editorial` | `events` | `community` | `languages`. No capitalization, no suffixes.
+
+**Stats scoping.** `GET /api/admin/stats` should return only the counts the caller's role is allowed to see — e.g. an `editorial` editor's response should omit `events`, `members`, etc. The dashboard renders whichever fields are present, so leaving irrelevant fields out is the right behavior.
+
+**Error shape.** `{ "error": "message" }` with the correct status code. The dashboard shows the `message` verbatim to the admin, so write it for humans.
+
+**Dates.** The dashboard submits:
+- plain `YYYY-MM-DD` for date-only fields (article `publishedAt`, resource `addedAt`, …)
+- `YYYY-MM-DDTHH:mm` for datetime fields (`event.date`)
+Accept either and normalize to ISO 8601 in storage + responses.
+
+**Mock mode (dev only).** When `NEXT_PUBLIC_API_URL` is empty, the frontend intercepts `login` / `me` and returns a dev super-admin (`admin@flc.local` / `admin1234`). Setting the env var to the real/staging API URL automatically disables the mock — no code change needed at cutover.
 
 ---
 

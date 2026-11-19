@@ -10,6 +10,7 @@ import EasterEggs from '@/components/layout/EasterEggs'
 import PageTransition from '@/components/layout/PageTransition'
 import NightGhost from '@/components/layout/NightGhost'
 import WitchFly from '@/components/layout/WitchFly'
+import PublicChrome from '@/components/layout/PublicChrome'
 import { Analytics } from '@vercel/analytics/next'
 
 const cormorant = Cormorant_Garamond({
@@ -42,19 +43,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${cormorant.variable} ${dmSans.variable}`}>
       <body className="min-h-screen flex flex-col antialiased" suppressHydrationWarning>
-        <ThemeProvider>
-          <SmoothScroll />
-          <RosettaCursor />
-          <EasterEggs />
-          <NightGhost />
-          <WitchFly />
-          <Nav />
-          <PageTransition>
-            <main className="flex-1">{children}</main>
-          </PageTransition>
-          <ClosingFooter />
-          <Analytics />
-        </ThemeProvider>
+        <PublicChrome
+          adminChildren={
+            <>
+              {children}
+              <Analytics />
+            </>
+          }
+        >
+          <ThemeProvider>
+            <SmoothScroll />
+            <RosettaCursor />
+            <EasterEggs />
+            <NightGhost />
+            <WitchFly />
+            <Nav />
+            <PageTransition>
+              <main className="flex-1">{children}</main>
+            </PageTransition>
+            <ClosingFooter />
+            <Analytics />
+          </ThemeProvider>
+        </PublicChrome>
       </body>
     </html>
   )
