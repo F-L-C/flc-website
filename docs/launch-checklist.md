@@ -86,14 +86,24 @@ Executed as a repeating per-section cycle. Sections may be sequenced according t
 
 ### Content types to be cleared in this phase
 
-1. Events (upcoming, past, gallery, QR, collaboration block)
-2. Newsletters (with embedded Quiz)
-3. Members
-4. Patrons (with collaboration story overlay)
-5. Milestones
-6. Untranslatable Words
-7. Language Resources
-8. Language Recommendations
+Agreed sequence:
+
+**Editorial (completes Phase 1):**
+1. Newsletters (with embedded Quiz)
+2. Recommendations (reuses Article shape with isRecommendation=true)
+
+**Languages:**
+3. Untranslatable Words
+4. Language Resources
+5. Language Recommendations
+
+**Community:**
+6. Members
+7. Patrons (with collaboration story overlay)
+8. Milestones
+
+**Events:**
+9. Events (upcoming, past, gallery, QR, collaboration block)
 
 **Exit criterion for Phase 2:** all ten content types editable through the dashboard.
 
