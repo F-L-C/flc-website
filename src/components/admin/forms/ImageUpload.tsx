@@ -49,6 +49,11 @@ export default function ImageUpload({
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     if (!file) return
+    if (file.size > 3_000_000) {
+      setErr('Image too large — max 3 MB')
+      if (inputRef.current) inputRef.current.value = ''
+      return
+    }
     setBusy(true)
     setErr(null)
     try {

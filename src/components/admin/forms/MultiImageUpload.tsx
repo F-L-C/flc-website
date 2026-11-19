@@ -35,6 +35,12 @@ export default function MultiImageUpload({
   async function onFiles(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? [])
     if (files.length === 0) return
+    const oversized = files.find(f => f.size > 3_000_000)
+    if (oversized) {
+      setErr(`${oversized.name} is too large — max 3 MB per image`)
+      if (inputRef.current) inputRef.current.value = ''
+      return
+    }
     setBusy(true)
     setErr(null)
     try {

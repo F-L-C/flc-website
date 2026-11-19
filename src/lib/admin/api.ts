@@ -143,7 +143,7 @@ export const api = {
     setToken(token)
     try {
       const res = await request<LoginResponse | { user: AdminUser }>(
-        '/api/auth/login',
+        '/auth/login',
         { method: 'POST', body: { email, password } },
       )
       const user =
@@ -158,7 +158,7 @@ export const api = {
   logout: async (): Promise<void> => {
     if (MOCK_MODE) return
     try {
-      await request<void>('/api/auth/logout', { method: 'POST' })
+      await request<void>('/auth/logout', { method: 'POST' })
     } finally {
       setToken(null)
     }
@@ -171,11 +171,11 @@ export const api = {
       err.status = 401
       throw err
     }
-    return request<{ user: AdminUser }>('/api/auth/me')
+    return request<{ user: AdminUser }>('/auth/me')
   },
 
   changePassword: (currentPassword: string, newPassword: string) =>
-    request<void>('/api/auth/change-password', {
+    request<void>('/auth/change-password', {
       method: 'POST',
       body: { currentPassword, newPassword },
     }),
