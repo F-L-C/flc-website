@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
+import { Cormorant_Garamond } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import './globals.css'
 import Nav from '@/components/experiment/Nav'
 import ClosingFooter from '@/components/experiment/ClosingFooter'
