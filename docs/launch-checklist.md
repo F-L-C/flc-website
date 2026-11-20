@@ -126,13 +126,19 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 
 ---
 
-## Phase 4 — Public site data wiring
+## Phase 4 — Public site data wiring (IN PROGRESS)
 
-- [ ] [F] Replace `src/lib/*Content.ts` files and `src/lib/data.ts` with API fetches to `/api/public/<resource>` endpoints
-- [ ] [F] Apply `next: { revalidate: 300 }` caching (5 minutes) on every public GET
-- [ ] [J] Walk every public page (`/`, `/editorial`, `/editorial/[slug]`, `/community`, `/languages/[slug]`, `/events`, `/events/[id]`, `/timeline`) and verify live data renders
-- [ ] [J] Verify dark/light theme on every page
-- [ ] [J] Verify mobile viewport on every page
+- [x] [F] `src/lib/publicApi.ts` — server-only fetcher with `next: { revalidate: 300 }` cache, DTOs mirroring Public*ResponseDTO shapes, graceful empty fallback when `NEXT_PUBLIC_API_URL` is unset
+- [x] [F] `/editorial`, `/editorial/[slug]`, `/editorial/newsletter/[slug]` — await backend-backed `fetchEditorialItems` / `fetchEditorialItem` (map articles + newsletters → EditorialItem; fall back to hardcoded `EDITORIAL_ITEMS` when backend empty)
+- [x] [F] `/community` — awaits `fetchRoster` (members grouped by year) + `fetchPatrons` + `fetchMilestones`; falls back to hardcoded when backend empty
+- [x] [F] `/events`, `/events/[id]` — await `fetchUpcoming` / `fetchPast` / `fetchPastYears` / `fetchEvent` / `fetchRelated` + `generateStaticParams` from backend slugs; falls back to hardcoded
+- [x] [J] Confirmed live backend data renders on `/editorial` (backend articles + newsletter all visible)
+- [ ] [F] `/languages` + `/languages/[slug]` — complex: page combines per-language static content (heritage, hook, quirk, exams, signature pack) with resources + recommendations. Only the latter two map to backend. Will replace just those two slices while keeping the rest static.
+- [ ] [F] `/` (homepage) — uses `src/lib/data.ts` which has many hardcoded helpers. Needs case-by-case review: some are display-only mock (keep), some map to backend (wire).
+- [ ] [F] `/timeline` — uses `src/lib/data.ts getTimeline`. Could reuse milestones fetcher.
+- [ ] [F] `/events/[id]/gallery` — uses `src/lib/data.ts getGalleryByEventId`. Gallery URLs now live on the Event JSONB, so this can derive from `fetchEvent(slug).gallery`.
+- [ ] [J] Verify dark/light theme on every page after wiring
+- [ ] [J] Verify mobile viewport on every page after wiring
 
 **Exit criterion for Phase 4:** the public site renders live content from the backend on every page.
 
