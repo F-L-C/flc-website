@@ -170,6 +170,7 @@ export const PATRONS: Patron[] = [
 import {
   fetchMembers,
   fetchPatrons as fetchPublicPatrons,
+  imageOrPlaceholder,
   type PublicMember,
   type PublicPatron,
 } from '@/lib/publicApi'
@@ -177,7 +178,7 @@ import {
 function memberToRoster(m: PublicMember): RosterPerson {
   return {
     name: m.name,
-    photo: m.image ?? '',
+    photo: imageOrPlaceholder(m.image),
     designation: m.designation,
     department: m.department,
     tenure: String(m.year),
@@ -187,7 +188,7 @@ function memberToRoster(m: PublicMember): RosterPerson {
 function patronToFrontend(p: PublicPatron): Patron {
   return {
     name: p.name,
-    logo: p.logo ?? '',
+    logo: imageOrPlaceholder(p.logo),
     tier: 'Community', // backend has no tier column; default placeholder
     link: p.website ?? '',
     startYear: p.startYear,

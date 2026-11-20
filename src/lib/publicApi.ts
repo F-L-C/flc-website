@@ -12,6 +12,15 @@
 const BASE = process.env.NEXT_PUBLIC_API_URL ?? ''
 const REVALIDATE_SECONDS = 300
 
+/** Public URL to a dark "No cover" placeholder — used anywhere a content
+ *  type's optional image is missing so <img src> never receives "". */
+export const PLACEHOLDER_IMAGE = '/placeholder-cover.svg'
+
+/** Return the given URL, or the placeholder if the URL is empty/null. */
+export function imageOrPlaceholder(url: string | null | undefined): string {
+  return url && url.trim() ? url : PLACEHOLDER_IMAGE
+}
+
 export interface SpringPage<T> {
   content: T[]
   totalElements?: number

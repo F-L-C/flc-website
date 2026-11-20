@@ -29,7 +29,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ id: st
         ← Back to Events
       </Link>
       <SectionHeading title={event.title} subtitle={event.date} />
-      <GalleryGrid images={event.gallery.map(src => ({ src, caption: '' }))} />
+      <GalleryGrid images={event.gallery.filter(Boolean).map(src => ({ src, caption: '' }))} />
     </div>
   )
 }

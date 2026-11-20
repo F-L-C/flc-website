@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice">
+  <rect width="400" height="520" fill="#1b2a2b"/>
+  <text x="200" y="265" font-family="Georgia, serif" font-size="18" fill="rgba(244,243,239,0.35)" text-anchor="middle" letter-spacing="4">NO COVER</text>
+  <rect x="80" y="290" width="240" height="1" fill="rgba(244,243,239,0.15)"/>
+</svg>

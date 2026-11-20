@@ -305,6 +305,7 @@ export function getRelated(slug: string, n = 3): EventItem[] {
 import {
   fetchEvents as fetchPublicEvents,
   fetchEventBySlug as fetchPublicEventBySlug,
+  imageOrPlaceholder,
   type PublicEvent,
 } from '@/lib/publicApi'
 
@@ -318,7 +319,7 @@ function publicToItem(e: PublicEvent): EventItem {
     year,
     type: 'Event',                     // backend has no type column yet
     location: '',                      // backend has no location column yet
-    image: e.coverImage ?? '',
+    image: imageOrPlaceholder(e.coverImage),
     overview: e.overview ?? e.shortDescription ?? '',
     chiefGuests: [],                   // backend has no chief_guests column yet
     upcoming: e.phase === 'upcoming',

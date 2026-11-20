@@ -7,6 +7,7 @@ import { LANG_SIGNATURE } from '@/lib/languageSignature'
 import {
   fetchLanguageResources,
   fetchLanguageRecommendations,
+  imageOrPlaceholder,
 } from '@/lib/publicApi'
 import type { LangResource, ResourceKind } from '@/lib/languageResources'
 import type { Recommendations, MusicItem, MovieItem } from '@/lib/types'
@@ -80,7 +81,7 @@ export default async function LanguagePage({
   if (backendRecs.length) {
     const emptyBuckets: Recommendations = { food: [], places: [], music: [], movies: [] }
     for (const r of backendRecs) {
-      const base = { name: r.title, image: r.image ?? '' }
+      const base = { name: r.title, image: imageOrPlaceholder(r.image) }
       if (r.category === 'food') emptyBuckets.food.push(base)
       else if (r.category === 'place') emptyBuckets.places.push(base)
       else if (r.category === 'music') emptyBuckets.music.push({ ...base, artist: '' } as MusicItem)

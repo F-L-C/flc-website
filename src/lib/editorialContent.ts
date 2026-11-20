@@ -279,6 +279,7 @@ import {
   fetchArticleBySlug,
   fetchNewsletters,
   fetchNewsletterBySlug,
+  imageOrPlaceholder,
   type PublicArticle,
   type PublicNewsletter,
 } from '@/lib/publicApi'
@@ -299,7 +300,7 @@ function articleToItem(a: PublicArticle): EditorialItem {
     body: a.body ?? '',
     author: a.authors?.[0]?.name ?? '',
     date: (a.publishedAt ?? '').slice(0, 10),
-    image: a.coverAsset?.storageKey ?? '',
+    image: imageOrPlaceholder(a.coverAsset?.storageKey),
     category: a.category ?? a.tags?.[0]?.name ?? 'Essay',
     recKind: isRec && (a.recKind === 'book' || a.recKind === 'movie') ? a.recKind : undefined,
   }
@@ -314,7 +315,7 @@ function newsletterToItem(n: PublicNewsletter): EditorialItem {
     body: n.body ?? '',
     author: '',
     date: (n.publishedAt ?? '').slice(0, 10),
-    image: n.coverAsset?.storageKey ?? '',
+    image: imageOrPlaceholder(n.coverAsset?.storageKey),
     category: 'Newsletter',
     issueNumber: n.issueNumber,
     country: n.country ?? undefined,

@@ -1,5 +1,5 @@
 import { getLanguages, getArticles, getMembers, getEvents, getAbout } from '@/lib/data'
-import { fetchArticles, fetchEvents, fetchMembers } from '@/lib/publicApi'
+import { fetchArticles, fetchEvents, fetchMembers, imageOrPlaceholder } from '@/lib/publicApi'
 import type { Article, Event, Member } from '@/lib/types'
 import Hero from '@/components/experiment/Hero'
 import ClubIntro from '@/components/experiment/ClubIntro'
@@ -31,7 +31,7 @@ export default async function HomePage() {
         author: a.authors?.[0]?.name ?? '',
         date: (a.publishedAt ?? '').slice(0, 10),
         language: a.category ?? a.tags?.[0]?.name ?? '',
-        coverImage: a.coverAsset?.storageKey ?? '',
+        coverImage: imageOrPlaceholder(a.coverAsset?.storageKey),
         tags: a.tags?.map(t => t.name) ?? [],
       }))
     : getArticles()
@@ -45,7 +45,7 @@ export default async function HomePage() {
         location: '',
         description: e.overview ?? e.shortDescription ?? '',
         type: 'Other' as const,
-        coverImage: e.coverImage ?? '',
+        coverImage: imageOrPlaceholder(e.coverImage),
         gallery: e.gallery ?? [],
       }))
     : getEvents()
@@ -54,7 +54,7 @@ export default async function HomePage() {
     ? backendMembers.map(m => ({
         id: String(m.id),
         name: m.name,
-        photo: m.image ?? '',
+        photo: imageOrPlaceholder(m.image),
         gifPhoto: '',
         role: 'General Member' as const,
         languages: [],

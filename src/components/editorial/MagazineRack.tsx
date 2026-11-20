@@ -79,13 +79,22 @@ export default function MagazineRack({ items }: { items: EditorialItem[] }) {
                   boxShadow: '0 20px 40px rgba(0,0,0,0.35), 0 6px 12px rgba(0,0,0,0.25)',
                 }}
               >
-                <img
-                  src={n.image}
-                  alt={n.title}
-                  loading="lazy"
-                  draggable={false}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                {n.image ? (
+                  <img
+                    src={n.image}
+                    alt={n.title}
+                    loading="lazy"
+                    draggable={false}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 flex items-center justify-center text-[11px] uppercase tracking-[0.2em]"
+                    style={{ background: '#1b2a2b', color: 'rgba(244,243,239,0.4)' }}
+                  >
+                    No cover
+                  </div>
+                )}
                 {/* Issue number stripe */}
                 <div
                   className="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-[0.3em] px-2 py-1 rounded"
