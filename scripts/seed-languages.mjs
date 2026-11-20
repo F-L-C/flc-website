@@ -79,9 +79,16 @@ const RESOURCES = [
   { language: 'japanese', type: 'app',     title: 'WaniKani', description: 'SRS-based kanji + vocabulary. 60 levels, 2000 kanji.', url: 'https://wanikani.com' },
   { language: 'japanese', type: 'app',     title: 'Anki — Japanese Core 10k', description: 'Classic spaced-repetition deck. 10k common words.', url: 'https://apps.ankiweb.net' },
   { language: 'japanese', type: 'video',   title: 'Nihongo no Mori (YouTube)', description: 'JLPT N3 \u2192 N1 grammar lectures from teachers in Japan.', url: 'https://youtube.com/@nihongonomori2015' },
+  { language: 'japanese', type: 'article', title: 'Jisho.org', description: 'The best free online Japanese-English dictionary.', url: 'https://jisho.org' },
+  { language: 'japanese', type: 'podcast', title: 'Nihongo con Teppei', description: 'Short daily episodes in simple Japanese for beginners.', url: 'https://nihongoconteppei.com' },
+  { language: 'japanese', type: 'article', title: 'NHK Easy News', description: 'Real news rewritten in simple Japanese with furigana.', url: 'https://www3.nhk.or.jp/news/easy/' },
   // German
   { language: 'german',   type: 'article', title: 'Deutsche Welle — Nicos Weg', description: 'Free narrative course from A1 to B1, with video + exercises.', url: 'https://learngerman.dw.com/en/overview' },
   { language: 'german',   type: 'video',   title: 'Easy German (YouTube)', description: 'Street interviews in slow, clearly-subtitled German.', url: 'https://youtube.com/easygerman' },
+  { language: 'german',   type: 'app',     title: 'Duolingo German', description: 'Gamified bite-size lessons from A1 upward.', url: 'https://www.duolingo.com/course/de/en/Learn-German' },
+  { language: 'german',   type: 'article', title: 'Dict.cc', description: 'The best community-maintained German-English dictionary.', url: 'https://www.dict.cc' },
+  { language: 'german',   type: 'podcast', title: 'Coffee Break German', description: 'Weekly short lessons in English about German fundamentals.', url: 'https://coffeebreaklanguages.com/coffeebreakgerman/' },
+  { language: 'german',   type: 'article', title: 'Goethe-Institut', description: 'Free self-study materials + official test information.', url: 'https://www.goethe.de/en/spr/ueb.html' },
   // French
   { language: 'french',   type: 'article', title: 'TV5Monde — Apprendre', description: 'Free structured lessons from Francophone broadcasters.', url: 'https://apprendre.tv5monde.com' },
   { language: 'french',   type: 'article', title: 'Reverso Context', description: 'Find French words in real sentence-pair contexts.', url: 'https://context.reverso.net' },
