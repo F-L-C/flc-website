@@ -6,11 +6,11 @@ const ACCENT = '#2A3F8F'
 const POP    = '#D7303A'
 
 const CHANSONS = [
-  { artist: 'Édith Piaf',       title: 'La Vie en Rose',          year: '1947', note: 'The quintessential ballad.',                         videoId: 'kFzViYkZAz4' },
-  { artist: 'Jacques Brel',     title: 'Ne me quitte pas',        year: '1959', note: 'A letter to a departing lover.',                     videoId: 'WOtxRY2TlbU' },
-  { artist: 'Serge Gainsbourg', title: 'Je t’aime… moi non plus', year: '1969', note: 'France’s most famous whispered duet.',               videoId: 'RARQ11kipGQ' },
-  { artist: 'Carla Bruni',      title: 'Quelqu’un m’a dit',       year: '2003', note: 'Soft, intimate, folk-leaning.',                      videoId: 'AVfRDPPSH-E' },
-  { artist: 'Stromae',          title: 'Papaoutai',               year: '2013', note: 'Pop built around the question of an absent father.', videoId: 'oiKj0Z_Xnjc' },
+  { artist: 'Édith Piaf',       title: 'La Vie en Rose',          year: '1947', note: 'The quintessential ballad.',                         spotifySearch: 'La Vie en Rose Édith Piaf' },
+  { artist: 'Jacques Brel',     title: 'Ne me quitte pas',        year: '1959', note: 'A letter to a departing lover.',                     spotifySearch: 'Ne me quitte pas Jacques Brel' },
+  { artist: 'Serge Gainsbourg', title: 'Je t’aime… moi non plus', year: '1969', note: 'France’s most famous whispered duet.',               spotifySearch: 'Je t aime moi non plus Serge Gainsbourg' },
+  { artist: 'Carla Bruni',      title: 'Quelqu’un m’a dit',       year: '2003', note: 'Soft, intimate, folk-leaning.',                      spotifySearch: 'Quelqu un m a dit Carla Bruni' },
+  { artist: 'Stromae',          title: 'Papaoutai',               year: '2013', note: 'Pop built around the question of an absent father.', spotifySearch: 'Papaoutai Stromae' },
 ]
 
 export default function ChansonsJukebox() {
@@ -165,48 +165,58 @@ export default function ChansonsJukebox() {
               {current.note}
             </p>
 
-            {/* On-site player — iframe reloads when the user picks a new track */}
+            {/* Listen-on card — opens in the user's own Spotify/YouTube.
+                We don't embed because YouTube often refuses to inline-play
+                these classic recordings; a clean card never looks broken. */}
             <div
-              className="mt-8 overflow-hidden"
+              className="mt-8 p-6 flex flex-col gap-4"
               style={{
-                aspectRatio: '16 / 9',
                 maxWidth: 520,
-                borderRadius: 2,
+                borderRadius: 12,
                 border: `1px solid color-mix(in oklab, ${ACCENT} 35%, transparent)`,
-                boxShadow: `0 12px 28px color-mix(in oklab, ${ACCENT} 30%, transparent)`,
-                background: '#000',
+                background: 'color-mix(in oklab, var(--t-bg) 92%, #000 8%)',
+                boxShadow: `0 12px 28px color-mix(in oklab, ${ACCENT} 20%, transparent)`,
               }}
             >
-              <iframe
-                key={current.videoId}
-                src={`https://www.youtube-nocookie.com/embed/${current.videoId}?rel=0&modestbranding=1`}
-                title={`${current.title} — ${current.artist}`}
-                width="100%"
-                height="100%"
-                frameBorder={0}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-                style={{ display: 'block' }}
-              />
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
               <p
                 className="font-mono text-[10px] uppercase tracking-[0.25em]"
                 style={{ color: 'var(--t-muted-fg)' }}
               >
-                Press play — pick another button on the jukebox to change the track.
+                Now playing · {current.year}
               </p>
-              <a
-                href={`https://www.youtube.com/watch?v=${current.videoId}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-[10px] uppercase tracking-[0.25em] underline underline-offset-4 hover:opacity-80 transition-opacity"
-                style={{ color: ACCENT }}
-              >
-                Can’t play? Open on YouTube ↗
-              </a>
+              <p className="font-heading text-xl leading-tight" style={{ color: 'var(--t-fg)' }}>
+                {current.title}
+                <span className="font-body text-sm block mt-1" style={{ color: 'var(--t-muted-fg)' }}>
+                  by {current.artist}
+                </span>
+              </p>
+              <div className="flex flex-wrap gap-3 mt-1">
+                <a
+                  href={`https://open.spotify.com/search/${encodeURIComponent(current.spotifySearch)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all hover:scale-105"
+                  style={{ background: '#1DB954', color: '#000' }}
+                >
+                  ▶ Listen on Spotify
+                </a>
+                <a
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(current.spotifySearch)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all hover:scale-105"
+                  style={{ background: '#FF0000', color: '#fff' }}
+                >
+                  ▶ Listen on YouTube
+                </a>
+              </div>
             </div>
+            <p
+              className="mt-3 font-mono text-[10px] uppercase tracking-[0.25em]"
+              style={{ color: 'var(--t-muted-fg)' }}
+            >
+              Pick another button on the jukebox to change the track.
+            </p>
           </div>
         </div>
       </div>
