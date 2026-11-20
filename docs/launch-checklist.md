@@ -131,63 +131,94 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 ### Infrastructure ✅
 
 - [x] [F] `src/lib/publicApi.ts` — server-only fetcher with `next: { revalidate: 300 }` cache, DTOs mirroring Public*ResponseDTO shapes, graceful empty fallback when `NEXT_PUBLIC_API_URL` is unset or the backend is unreachable
+- [x] [F] `/public/placeholder-cover.svg` + `imageOrPlaceholder()` — every adapter uses it so no `<img src="">` warning
 
-### All 11 public pages wired ✅
+### All 11 public pages wired ✅ (verified against local backend)
 
 | Page | Helper(s) | Live-verified |
 |---|---|---|
 | `/` (homepage) | `fetchArticles` + `fetchEvents` + `fetchMembers`; static `getLanguages` + `getAbout` | ✅ Jane Doe, Mickey Mouse, Polyglot Panel, articles all visible |
-| `/editorial` | `fetchEditorialItems` | ✅ backend articles + Spain Issue visible |
+| `/editorial` | `fetchEditorialItems` + auto-promote top-2 newest articles into the EditorsDesk hero | ✅ backend articles + Spain Issue + EditorsDesk cards visible |
 | `/editorial/[slug]` | `fetchEditorialItem` + `generateStaticParams` from live slugs | ✅ |
 | `/editorial/newsletter/[slug]` | same | ✅ |
 | `/community` | `fetchRoster` + `fetchPatrons` + `fetchMilestones` | ✅ Jane Doe + Alliance Francaise + FLC founded visible |
 | `/languages` | static closed set + backend `fetchUntranslatableWords` for the marquee | ✅ Saudade visible in marquee |
-| `/languages/[slug]` | static chapters + backend `fetchLanguageResources(slug)` and `fetchLanguageRecommendations(slug)` | ✅ `Amelie` visible on `/languages/french` |
+| `/languages/[slug]` | static chapters + backend `fetchLanguageResources(slug)` and `fetchLanguageRecommendations(slug)` | ✅ `Amelie` visible on `/languages/french`; all 7 resource filters populated for every language |
 | `/events` | `fetchUpcoming` + `fetchPast` + `fetchPastYears` | ✅ Polyglot Panel 2026 visible |
 | `/events/[id]` | `fetchEvent` + `fetchRelated` + `fetchAllEvents` for static params | ✅ |
 | `/events/[id]/gallery` | reads `event.gallery` JSONB from `fetchEvent` | ✅ 200 |
 | `/timeline` | adapter from backend `fetchMilestones` → TimelineEntry | ✅ FLC founded visible |
 
-### Admin dashboard stats
+### Admin dashboard
 
-- [x] [B] `/api/admin/stats` endpoint shipped — counts + recent edits (PR #14 on flcServer)
-- [x] [F] Dashboard home consumes it
+- [x] [B] `/api/admin/stats` endpoint — counts + recent edits (PR #14 on flcServer)
+- [x] [F] Dashboard home consumes it (composite key fix on recent edits)
+- [x] [B] `/api/admin/persons` CRUD (PR #15) — powers the Author picker
+- [x] [F] AuthorPicker on ArticleForm — dropdown of existing persons + inline "+ Add new"
+- [x] [B] `language_resources.type` extended with `book` + `film` (PR #16) so all 7 LangResourceLibrary filters have content
+
+### Seed script
+
+- [x] [J] `scripts/seed-languages.mjs` — idempotent seeder for the Languages section (10 words, ~46 real-link resources across every kind, ~60 food/places/music/movie recommendations). Documented in `scripts/README.md`. Runs against prod with `FLC_API=... FLC_EMAIL=... FLC_PASSWORD=... node scripts/seed-languages.mjs`
 
 ### Verification (remaining)
 
 - [ ] [J] Verify dark/light theme on every page
 - [ ] [J] Verify mobile viewport on every page
 
-**Exit criterion for Phase 4:** the public site renders live content from the backend on every page. ✅ **MET** (verification remains).
+**Exit criterion for Phase 4:** the public site renders live content from the backend on every page. ✅ **MET** (viewport + theme sweeps remain).
 
 ---
 
-## Phase 5 — Production hosting
+## Phase 5 — Production hosting (CURRENT)
 
 ### Infrastructure
 
-- [ ] [J] Confirm the Render backend URL from the backend owner and record it in this doc
-- [ ] [J] Register and configure the production domain
-- [ ] [B] Provision a managed PostgreSQL instance for production (the Render free Postgres expires after 90 days — upgrade before launch)
-- [ ] [B] Run migrations against the production database
-- [ ] [B] Configure backend env vars: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`, `ALLOWED_ORIGINS` (production frontend host + any staging hosts)
-- [ ] [B] Attach the backend to a subdomain (for example, `api.<domain>`) with SSL
-- [ ] [F] Resolve Vercel deployment:
+**Backend** (backend owner's deck):
+- [ ] [B] Redeploy flcServer `main` to Render — current Render deploy predates PRs #14 (stats), #15 (persons), #16 (book/film types)
+- [ ] [J] Share the Render backend URL with the frontend owner — pending
+- [ ] [B] Provision managed PostgreSQL for production (the Render free tier Postgres expires after 90 days — upgrade before launch)
+- [ ] [B] Run migrations against the production database (Flyway auto-runs on Spring Boot startup)
+- [ ] [B] Configure backend env vars:
+  - `SPRING_PROFILES_ACTIVE=prod`
+  - `DATABASE_URL` / `DATABASE_USERNAME` / `DATABASE_PASSWORD`
+  - `ALLOWED_ORIGINS` = production frontend host (set after frontend host decided)
+- [ ] [B] Create a real super-admin row — the dev seeder (`admin@flc.local` / `admin1234`) only runs on the `dev` profile. Options:
+  - Insert directly in the prod DB: `INSERT INTO admin_users (email, name, password_hash, role, created_at, updated_at) VALUES ('<your-email>', 'Super Admin', '<bcrypt-of-password>', 'admin', NOW(), NOW());`
+  - Or ship a prod-profile seeder driven by `SUPER_ADMIN_EMAIL` + `SUPER_ADMIN_PASSWORD` env vars
+- [ ] [J] Share the super-admin credentials with the frontend owner (so the Vercel Hobby smoke tests can log in)
+- [ ] [B] Attach the backend to `api.<domain>` with SSL (Render handles SSL automatically)
+
+**Frontend** (your deck):
+- [ ] [F] Resolve hosting:
   - Current `foreign-language-club.vercel.app` runs stale `main` from before admin dashboard
-  - Options: reconnect GitHub integration (owner required), or import `F-L-C/flc-website` as a new Vercel project. Vercel Hobby (free) requires the repo to be public — either make the repo public or use a different host.
-- [ ] [F] Configure frontend env vars on the chosen host: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET`, `NEXT_PUBLIC_CLOUDINARY_FOLDER`, `ADMIN_UNLOCK_SECRET`
-- [ ] [F] Attach the apex domain with SSL
+  - **Vercel Hobby (free)** requires the repo to be public → make `F-L-C/flc-website` public (defensible for a portfolio project; strip any secrets first)
+  - **Netlify free** works with the private repo; new `.netlify.app` URL
+  - **Cloudflare Pages** also free + private repo friendly
+- [ ] [F] Deploy from `main`
+- [ ] [F] Configure frontend env vars on the chosen host:
+  - `NEXT_PUBLIC_API_URL` = Render URL from backend step
+  - `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` = `xldcntfp`
+  - `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` = `flc_unsigned`
+  - `NEXT_PUBLIC_CLOUDINARY_FOLDER` = `flc`
+  - `ADMIN_UNLOCK_SECRET` = **non-default** (never `flc-unlock-2026-change-me` — that's visible in source)
+- [ ] [F] Share the frontend URL with the backend owner for the CORS update
+- [ ] [F] Attach the apex / club domain with SSL
+
+**Post-deploy (both sides live):**
+- [ ] [J] Run the seed script against prod: `FLC_API=<render-url> FLC_EMAIL=<admin> FLC_PASSWORD=<pw> node scripts/seed-languages.mjs`
 
 ### Pre-launch verification (run end-to-end against production)
 
-- [ ] [J] Deploy backend + point frontend `NEXT_PUBLIC_API_URL` at production backend (carried from Phase 1)
 - [ ] [J] Public homepage loads with live data
 - [ ] [J] `/admin` returns 404 for unauthenticated visitors (knock-knock gate verified)
 - [ ] [J] `/admin?unlock=<secret>` routes to the login page as expected
 - [ ] [J] Super administrator login succeeds; all sections accessible
-- [ ] [J] Each section editor can access only their section
-- [ ] [J] Create, edit, and delete one record of each content type; verify propagation to the public site (carries the Phase 1 integration smoke)
+- [ ] [J] Each section editor can access only their section (smoke-tested locally, re-verify on prod)
+- [ ] [J] Create, edit, and delete one record of each of the 9 content types; verify propagation to the public site
 - [ ] [J] Schedule an article two minutes in the future; verify automatic publication on production
+- [ ] [J] Author picker on ArticleForm — create a new person, select existing persons, submit the article (needs PR #15 live on backend)
+- [ ] [J] Every Language page `/languages/<slug>` shows content in every resource filter (Book / App / Website / Podcast / YouTube / Film / Paper) — needs PR #16 live + seed script run
 - [ ] [J] `robots.txt` blocks `/admin` on production
 - [ ] [J] Repository and live build contain no AI or third-party-tool attribution
 
@@ -200,10 +231,14 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 - [ ] [B] Fix `V5_attach_updated_at_triggers.sql` filename typo (single underscore) so the `set_updated_at` trigger function actually gets created; replace services' manual `setUpdatedAt(now())` with the trigger
 - [ ] [B] Unify error response shape — `utility/GlobalExceptionHandler` returns `{errorMessage, errorCode}` while `exceptions/AdminApiExceptionHandler` returns `{error}`. Pick one and consolidate
 - [ ] [B] Migrate authentication from HTTP Basic to JWT with httpOnly cookie
-- [ ] [J] Admin dashboard statistics endpoint and recent-edits log
-- [ ] [B] Audit log table (who edited what, when)
+- [ ] [B/F] Forgot-password / password-reset flow (SMTP provider + token table + 2 pages). Deferred by the owner during Phase 4 — super admin resets manually for now via the Users page.
+- [ ] [B] Expose `priority` on `PublicArticleResponseDTO` so admins can explicitly pin an article to the EditorsDesk hero. Current fallback: top-2 newest articles auto-promoted.
+- [ ] [B] Audit log table (who edited what, when) — needed to populate `editedBy` on `/api/admin/stats.recentEdits`
+- [ ] [F] `/admin/account` page wired to the existing `POST /auth/change-password` endpoint so users can rotate their own password without the super admin
 - [ ] [F] Search and filter controls on list screens
 - [ ] [F] Resolve remaining lint warnings
 - [ ] [F] Autosave / draft versioning for long-form editors
 - [ ] [F] Analytics / traffic charts in the dashboard
 - [ ] [F] Public-site preview from within the dashboard
+- [ ] [F] Hide the "year" field for frontend MovieItems that were seeded from backend (currently hidden with a `year > 0` guard, which is good enough)
+- [ ] [J] Evaluate the stale `feat/github-action — Google Sheets data sync` PR (flc-website#10) — pre-dates this work; close or complete.
