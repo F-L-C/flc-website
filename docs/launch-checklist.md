@@ -128,15 +128,31 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 
 ## Phase 4 — Public site data wiring (IN PROGRESS)
 
-- [x] [F] `src/lib/publicApi.ts` — server-only fetcher with `next: { revalidate: 300 }` cache, DTOs mirroring Public*ResponseDTO shapes, graceful empty fallback when `NEXT_PUBLIC_API_URL` is unset
-- [x] [F] `/editorial`, `/editorial/[slug]`, `/editorial/newsletter/[slug]` — await backend-backed `fetchEditorialItems` / `fetchEditorialItem` (map articles + newsletters → EditorialItem; fall back to hardcoded `EDITORIAL_ITEMS` when backend empty)
-- [x] [F] `/community` — awaits `fetchRoster` (members grouped by year) + `fetchPatrons` + `fetchMilestones`; falls back to hardcoded when backend empty
-- [x] [F] `/events`, `/events/[id]` — await `fetchUpcoming` / `fetchPast` / `fetchPastYears` / `fetchEvent` / `fetchRelated` + `generateStaticParams` from backend slugs; falls back to hardcoded
-- [x] [J] Confirmed live backend data renders on `/editorial` (backend articles + newsletter all visible)
-- [ ] [F] `/languages` + `/languages/[slug]` — complex: page combines per-language static content (heritage, hook, quirk, exams, signature pack) with resources + recommendations. Only the latter two map to backend. Will replace just those two slices while keeping the rest static.
-- [ ] [F] `/` (homepage) — uses `src/lib/data.ts` which has many hardcoded helpers. Needs case-by-case review: some are display-only mock (keep), some map to backend (wire).
-- [ ] [F] `/timeline` — uses `src/lib/data.ts getTimeline`. Could reuse milestones fetcher.
-- [ ] [F] `/events/[id]/gallery` — uses `src/lib/data.ts getGalleryByEventId`. Gallery URLs now live on the Event JSONB, so this can derive from `fetchEvent(slug).gallery`.
+### Infrastructure ✅
+
+- [x] [F] `src/lib/publicApi.ts` — server-only fetcher with `next: { revalidate: 300 }` cache, DTOs mirroring Public*ResponseDTO shapes, graceful empty fallback when `NEXT_PUBLIC_API_URL` is unset or the backend is unreachable
+
+### Pages wired to backend ✅ (6 of 11)
+
+| Page | Helper(s) | Live-verified |
+|---|---|---|
+| `/editorial` | `fetchEditorialItems` | ✅ backend articles + Spain Issue visible |
+| `/editorial/[slug]` | `fetchEditorialItem` + `generateStaticParams` from live slugs | ✅ |
+| `/editorial/newsletter/[slug]` | same | ✅ |
+| `/community` | `fetchRoster` + `fetchPatrons` + `fetchMilestones` | ✅ Jane Doe + Alliance Francaise + FLC founded visible |
+| `/events` | `fetchUpcoming` + `fetchPast` + `fetchPastYears` | ✅ Polyglot Panel 2026 visible |
+| `/events/[id]` | `fetchEvent` + `fetchRelated` + `fetchAllEvents` for static params | ✅ |
+
+### Pages still on hardcoded data (5 remaining)
+
+- [ ] [F] `/languages` — currently imports `getLanguages` from `src/lib/data.ts`. Wire to `fetchUntranslatableWords` + static per-language metadata hybrid, OR keep static for the list view (languages themselves are a closed set: Spanish, French, Japanese, German, Italian) and only wire the detail page.
+- [ ] [F] `/languages/[slug]` — combines per-language static content (heritage, hook, quirk, exams, signature pack from `LANG_PAGE_CONTENT`) with resources + recommendations. **Plan:** keep the static chapters (no backend model for them), swap `LangResourceLibrary` to `fetchLanguageResources(slug)` and `LangRecommendations` to `fetchLanguageRecommendations(slug)`.
+- [ ] [F] `/` (homepage) — uses `src/lib/data.ts` helpers: `getLanguages`, `getArticles`, `getMembers`, `getEvents`, `getAbout`. Articles / members / events now have backend equivalents (use `publicApi.ts` fetchers). Languages + about remain static. Needs page-level rewrite since `data.ts` shapes differ from backend DTOs.
+- [ ] [F] `/timeline` — uses `src/lib/data.ts getTimeline`. Adapter can map `fetchMilestones()` to the timeline entry shape.
+- [ ] [F] `/events/[id]/gallery` — uses `src/lib/data.ts getGalleryByEventId`. Since gallery URLs now live on `events.gallery` (JSONB array), derive from `fetchEvent(slug).gallery` instead of a separate galleries table.
+
+### Verification
+
 - [ ] [J] Verify dark/light theme on every page after wiring
 - [ ] [J] Verify mobile viewport on every page after wiring
 
