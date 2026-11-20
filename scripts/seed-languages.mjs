@@ -85,11 +85,24 @@ const RESOURCES = [
   // French
   { language: 'french',   type: 'article', title: 'TV5Monde — Apprendre', description: 'Free structured lessons from Francophone broadcasters.', url: 'https://apprendre.tv5monde.com' },
   { language: 'french',   type: 'article', title: 'Reverso Context', description: 'Find French words in real sentence-pair contexts.', url: 'https://context.reverso.net' },
-  { language: 'french',   type: 'app',     title: 'Babbel French', description: 'Structured conversational French lessons.', url: 'https://babbel.com' },
+  { language: 'french',   type: 'app',     title: 'Babbel French', description: 'Structured conversational French lessons.', url: 'https://www.babbel.com/learn-french-online' },
+  { language: 'french',   type: 'video',   title: 'Français avec Pierre (YouTube)', description: 'Clear grammar explanations in slow French.', url: 'https://www.youtube.com/@francaisavecpierre' },
+  { language: 'french',   type: 'podcast', title: 'InnerFrench Podcast', description: 'A popular podcast using only intermediate French.', url: 'https://innerfrench.com' },
+  { language: 'french',   type: 'article', title: 'Lawless French', description: 'Comprehensive free grammar reference by Laura K. Lawless.', url: 'https://www.lawlessfrench.com' },
   // Spanish
   { language: 'spanish',  type: 'article', title: 'SpanishDict', description: 'Dictionary, conjugator, and grammar reference all in one.', url: 'https://spanishdict.com' },
+  { language: 'spanish',  type: 'video',   title: 'Dreaming Spanish (YouTube)', description: 'Comprehensible input videos from beginner to advanced.', url: 'https://www.youtube.com/@DreamingSpanish' },
+  { language: 'spanish',  type: 'app',     title: 'Duolingo Spanish', description: 'Fun gamified daily lessons — great for building a habit.', url: 'https://www.duolingo.com/course/es/en/Learn-Spanish' },
+  { language: 'spanish',  type: 'podcast', title: 'News in Slow Spanish', description: 'Weekly news podcast at a deliberately slow pace.', url: 'https://www.newsinslowspanish.com' },
+  { language: 'spanish',  type: 'podcast', title: 'Radio Ambulante', description: 'Beautiful long-form Latin American journalism in Spanish.', url: 'https://radioambulante.org' },
+  { language: 'spanish',  type: 'article', title: 'Notes in Spanish', description: 'Free audio lessons + transcripts across all levels.', url: 'https://www.notesinspanish.com' },
   // Italian
-  { language: 'italian',  type: 'article', title: 'ItalianPod101', description: 'Audio lessons in structured levels.', url: 'https://italianpod101.com' },
+  { language: 'italian',  type: 'podcast', title: 'ItalianPod101', description: 'Audio lessons in structured levels from A1 upward.', url: 'https://www.italianpod101.com' },
+  { language: 'italian',  type: 'video',   title: 'Lucrezia Oddone (YouTube)', description: 'A Rome-based teacher doing deep-dive grammar in Italian.', url: 'https://www.youtube.com/@LearnItalianwithLucrezia' },
+  { language: 'italian',  type: 'article', title: 'Dizionario De Mauro', description: 'The best free monolingual Italian dictionary online.', url: 'https://dizionario.internazionale.it' },
+  { language: 'italian',  type: 'podcast', title: 'News in Slow Italian', description: 'Weekly news at a deliberately slow pace for learners.', url: 'https://www.newsinslowitalian.com' },
+  { language: 'italian',  type: 'app',     title: 'Duolingo Italian', description: 'Gamified daily Italian lessons for beginners.', url: 'https://www.duolingo.com/course/it/en/Learn-Italian' },
+  { language: 'italian',  type: 'video',   title: 'Easy Italian (YouTube)', description: 'Street interviews in Italy with Italian + English subtitles.', url: 'https://www.youtube.com/@EasyItalian' },
 ]
 
 async function seedResources() {
