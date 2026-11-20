@@ -164,3 +164,51 @@ export const PATRONS: Patron[] = [
       'The Alumni Association funds the Patron Prize — awarded each year to the member who makes the biggest contribution to the club. They also run informal mentorship pairings between current members and alumni working abroad.',
   },
 ]
+
+// ─── Phase 4 — backend-backed fetchers ────────────────────────────────────
+
+import {
+  fetchMembers,
+  fetchPatrons as fetchPublicPatrons,
+  type PublicMember,
+  type PublicPatron,
+} from '@/lib/publicApi'
+
+function memberToRoster(m: PublicMember): RosterPerson {
+  return {
+    name: m.name,
+    photo: m.image ?? '',
+    designation: m.designation,
+    department: m.department,
+    tenure: String(m.year),
+  }
+}
+
+function patronToFrontend(p: PublicPatron): Patron {
+  return {
+    name: p.name,
+    logo: p.logo ?? '',
+    tier: 'Community', // backend has no tier column; default placeholder
+    link: p.website ?? '',
+    startYear: p.startYear,
+    collaborationStory: p.collaborationStory,
+  }
+}
+
+/** Fetch all members from the backend, grouped by year. Falls back to the hardcoded ROSTER when the backend is unreachable. */
+export async function fetchRoster(): Promise<Record<number, RosterPerson[]>> {
+  const members = await fetchMembers()
+  if (members.length === 0) return ROSTER
+  const out: Record<number, RosterPerson[]> = {}
+  for (const m of members) {
+    (out[m.year] ??= []).push(memberToRoster(m))
+  }
+  return out
+}
+
+/** Fetch all patrons from the backend. Falls back to the hardcoded PATRONS when the backend is unreachable. */
+export async function fetchPatrons(): Promise<Patron[]> {
+  const patrons = await fetchPublicPatrons()
+  if (patrons.length === 0) return PATRONS
+  return patrons.map(patronToFrontend)
+}

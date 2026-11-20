@@ -299,3 +299,72 @@ export function getRelated(slug: string, n = 3): EventItem[] {
   const rest    = EVENTS.filter(e => e.slug !== slug && e.type !== self.type)
   return [...sameType, ...rest].slice(0, n)
 }
+
+// ─── Phase 4 — backend-backed fetchers ────────────────────────────────────
+
+import {
+  fetchEvents as fetchPublicEvents,
+  fetchEventBySlug as fetchPublicEventBySlug,
+  type PublicEvent,
+} from '@/lib/publicApi'
+
+function publicToItem(e: PublicEvent): EventItem {
+  const date = (e.date ?? '').slice(0, 10)
+  const year = date ? Number(date.slice(0, 4)) : 0
+  return {
+    slug: e.slug,
+    title: e.title,
+    date,
+    year,
+    type: 'Event',                     // backend has no type column yet
+    location: '',                      // backend has no location column yet
+    image: e.coverImage ?? '',
+    overview: e.overview ?? e.shortDescription ?? '',
+    chiefGuests: [],                   // backend has no chief_guests column yet
+    upcoming: e.phase === 'upcoming',
+    gallery: e.gallery && e.gallery.length ? e.gallery : undefined,
+    collab: e.collab ? {
+      name: e.collab.name,
+      tag: e.collab.tag ?? 'In collaboration with',
+      link: e.collab.link,
+    } : undefined,
+  }
+}
+
+export async function fetchAllEvents(): Promise<EventItem[]> {
+  const list = await fetchPublicEvents()
+  if (list.length === 0) return EVENTS
+  return list.map(publicToItem)
+}
+
+export async function fetchUpcoming(): Promise<EventItem[]> {
+  const list = await fetchPublicEvents('upcoming')
+  if (list.length === 0) return getUpcoming()
+  return list.map(publicToItem).sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export async function fetchPast(): Promise<EventItem[]> {
+  const list = await fetchPublicEvents('past')
+  if (list.length === 0) return getPast()
+  return list.map(publicToItem).sort((a, b) => b.date.localeCompare(a.date))
+}
+
+export async function fetchPastYears(): Promise<number[]> {
+  const past = await fetchPast()
+  return [...new Set(past.map(e => e.year))].sort((a, b) => b - a)
+}
+
+export async function fetchEvent(slug: string): Promise<EventItem | undefined> {
+  const e = await fetchPublicEventBySlug(slug)
+  if (e) return publicToItem(e)
+  return getEvent(slug)
+}
+
+export async function fetchRelated(slug: string, n = 3): Promise<EventItem[]> {
+  const all = await fetchAllEvents()
+  const self = all.find(e => e.slug === slug)
+  if (!self) return []
+  const sameType = all.filter(e => e.slug !== slug && e.type === self.type)
+  const rest = all.filter(e => e.slug !== slug && e.type !== self.type)
+  return [...sameType, ...rest].slice(0, n)
+}

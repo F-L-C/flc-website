@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { EVENTS, getEvent, getRelated } from '@/lib/eventsContent'
+import { fetchAllEvents, fetchEvent, fetchRelated } from '@/lib/eventsContent'
 import EventReader from '@/components/events-detail/EventReader'
 
 export async function generateStaticParams() {
-  return EVENTS.map(e => ({ id: e.slug }))
+  const all = await fetchAllEvents()
+  return all.map(e => ({ id: e.slug }))
 }
 
 export async function generateMetadata({
@@ -13,14 +14,14 @@ export async function generateMetadata({
   params: Promise<{ id: string }>
 }): Promise<Metadata> {
   const { id } = await params
-  const event = getEvent(id)
+  const event = await fetchEvent(id)
   return { title: event ? `${event.title} — FLC Events` : 'Not Found' }
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const event = getEvent(id)
+  const event = await fetchEvent(id)
   if (!event) notFound()
-  const related = getRelated(id, 3)
+  const related = await fetchRelated(id, 3)
   return <EventReader item={event} related={related} />
 }

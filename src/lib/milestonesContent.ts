@@ -73,3 +73,22 @@ export const MILESTONES: Milestone[] = [
     body: 'Membership triples from the 2024 milestone. The 2026 roster is the largest in the club’s history.',
   },
 ]
+
+// ─── Phase 4 — backend-backed fetcher ─────────────────────────────────────
+
+import { fetchMilestones as fetchPublicMilestones } from '@/lib/publicApi'
+
+/** Fetch all milestones from the backend, sorted by year asc. Falls back to the hardcoded MILESTONES when the backend is unreachable. */
+export async function fetchMilestones(): Promise<Milestone[]> {
+  const list = await fetchPublicMilestones()
+  if (list.length === 0) return MILESTONES
+  return list
+    .map(m => ({
+      year: m.year,
+      month: m.month,
+      kind: m.kind as MilestoneKind,
+      title: m.title,
+      body: m.body,
+    }))
+    .sort((a, b) => a.year - b.year || a.month.localeCompare(b.month))
+}
