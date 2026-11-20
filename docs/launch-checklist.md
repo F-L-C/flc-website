@@ -126,37 +126,39 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 
 ---
 
-## Phase 4 — Public site data wiring (IN PROGRESS)
+## Phase 4 — Public site data wiring ✅ COMPLETE (wiring)
 
 ### Infrastructure ✅
 
 - [x] [F] `src/lib/publicApi.ts` — server-only fetcher with `next: { revalidate: 300 }` cache, DTOs mirroring Public*ResponseDTO shapes, graceful empty fallback when `NEXT_PUBLIC_API_URL` is unset or the backend is unreachable
 
-### Pages wired to backend ✅ (6 of 11)
+### All 11 public pages wired ✅
 
 | Page | Helper(s) | Live-verified |
 |---|---|---|
+| `/` (homepage) | `fetchArticles` + `fetchEvents` + `fetchMembers`; static `getLanguages` + `getAbout` | ✅ Jane Doe, Mickey Mouse, Polyglot Panel, articles all visible |
 | `/editorial` | `fetchEditorialItems` | ✅ backend articles + Spain Issue visible |
 | `/editorial/[slug]` | `fetchEditorialItem` + `generateStaticParams` from live slugs | ✅ |
 | `/editorial/newsletter/[slug]` | same | ✅ |
 | `/community` | `fetchRoster` + `fetchPatrons` + `fetchMilestones` | ✅ Jane Doe + Alliance Francaise + FLC founded visible |
+| `/languages` | static closed set + backend `fetchUntranslatableWords` for the marquee | ✅ Saudade visible in marquee |
+| `/languages/[slug]` | static chapters + backend `fetchLanguageResources(slug)` and `fetchLanguageRecommendations(slug)` | ✅ `Amelie` visible on `/languages/french` |
 | `/events` | `fetchUpcoming` + `fetchPast` + `fetchPastYears` | ✅ Polyglot Panel 2026 visible |
 | `/events/[id]` | `fetchEvent` + `fetchRelated` + `fetchAllEvents` for static params | ✅ |
+| `/events/[id]/gallery` | reads `event.gallery` JSONB from `fetchEvent` | ✅ 200 |
+| `/timeline` | adapter from backend `fetchMilestones` → TimelineEntry | ✅ FLC founded visible |
 
-### Pages still on hardcoded data (5 remaining)
+### Admin dashboard stats
 
-- [ ] [F] `/languages` — currently imports `getLanguages` from `src/lib/data.ts`. Wire to `fetchUntranslatableWords` + static per-language metadata hybrid, OR keep static for the list view (languages themselves are a closed set: Spanish, French, Japanese, German, Italian) and only wire the detail page.
-- [ ] [F] `/languages/[slug]` — combines per-language static content (heritage, hook, quirk, exams, signature pack from `LANG_PAGE_CONTENT`) with resources + recommendations. **Plan:** keep the static chapters (no backend model for them), swap `LangResourceLibrary` to `fetchLanguageResources(slug)` and `LangRecommendations` to `fetchLanguageRecommendations(slug)`.
-- [ ] [F] `/` (homepage) — uses `src/lib/data.ts` helpers: `getLanguages`, `getArticles`, `getMembers`, `getEvents`, `getAbout`. Articles / members / events now have backend equivalents (use `publicApi.ts` fetchers). Languages + about remain static. Needs page-level rewrite since `data.ts` shapes differ from backend DTOs.
-- [ ] [F] `/timeline` — uses `src/lib/data.ts getTimeline`. Adapter can map `fetchMilestones()` to the timeline entry shape.
-- [ ] [F] `/events/[id]/gallery` — uses `src/lib/data.ts getGalleryByEventId`. Since gallery URLs now live on `events.gallery` (JSONB array), derive from `fetchEvent(slug).gallery` instead of a separate galleries table.
+- [x] [B] `/api/admin/stats` endpoint shipped — counts + recent edits (PR #14 on flcServer)
+- [x] [F] Dashboard home consumes it
 
-### Verification
+### Verification (remaining)
 
-- [ ] [J] Verify dark/light theme on every page after wiring
-- [ ] [J] Verify mobile viewport on every page after wiring
+- [ ] [J] Verify dark/light theme on every page
+- [ ] [J] Verify mobile viewport on every page
 
-**Exit criterion for Phase 4:** the public site renders live content from the backend on every page.
+**Exit criterion for Phase 4:** the public site renders live content from the backend on every page. ✅ **MET** (verification remains).
 
 ---
 
