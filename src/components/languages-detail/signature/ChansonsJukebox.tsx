@@ -1,21 +1,41 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const ACCENT = '#2A3F8F'
 const POP    = '#D7303A'
 
 const CHANSONS = [
-  { artist: 'Édith Piaf',       title: 'La Vie en Rose',          year: '1947', note: 'The quintessential ballad.',                         spotifySearch: 'La Vie en Rose Édith Piaf' },
-  { artist: 'Jacques Brel',     title: 'Ne me quitte pas',        year: '1959', note: 'A letter to a departing lover.',                     spotifySearch: 'Ne me quitte pas Jacques Brel' },
-  { artist: 'Serge Gainsbourg', title: 'Je t’aime… moi non plus', year: '1969', note: 'France’s most famous whispered duet.',               spotifySearch: 'Je t aime moi non plus Serge Gainsbourg' },
-  { artist: 'Carla Bruni',      title: 'Quelqu’un m’a dit',       year: '2003', note: 'Soft, intimate, folk-leaning.',                      spotifySearch: 'Quelqu un m a dit Carla Bruni' },
-  { artist: 'Stromae',          title: 'Papaoutai',               year: '2013', note: 'Pop built around the question of an absent father.', spotifySearch: 'Papaoutai Stromae' },
+  { artist: 'Édith Piaf',       title: 'La Vie en Rose',          year: '1947', note: 'The quintessential ballad.',                         searchQuery: 'La Vie en Rose Edith Piaf' },
+  { artist: 'Jacques Brel',     title: 'Ne me quitte pas',        year: '1959', note: 'A letter to a departing lover.',                     searchQuery: 'Ne me quitte pas Jacques Brel' },
+  { artist: 'Serge Gainsbourg', title: 'Je t’aime… moi non plus', year: '1969', note: 'France’s most famous whispered duet.',               searchQuery: 'Je t aime moi non plus Serge Gainsbourg' },
+  { artist: 'Carla Bruni',      title: 'Quelqu’un m’a dit',       year: '2003', note: 'Soft, intimate, folk-leaning.',                      searchQuery: 'Quelqu un m a dit Carla Bruni' },
+  { artist: 'Stromae',          title: 'Papaoutai',               year: '2013', note: 'Pop built around the question of an absent father.', searchQuery: 'Papaoutai Stromae' },
 ]
 
 export default function ChansonsJukebox() {
   const [playing, setPlaying] = useState(0)
   const current = CHANSONS[playing]
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  // Pull a 30-sec preview URL from the public iTunes Search API whenever
+  // the user picks a new track. CORS-enabled, no auth, no embed blocks.
+  useEffect(() => {
+    let cancelled = false
+    setPreviewUrl(null)
+    setLoading(true)
+    fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(current.searchQuery)}&entity=song&limit=1`)
+      .then(r => r.json())
+      .then((d: { results: Array<{ previewUrl?: string }> }) => {
+        if (cancelled) return
+        setPreviewUrl(d.results?.[0]?.previewUrl ?? null)
+      })
+      .catch(() => { if (!cancelled) setPreviewUrl(null) })
+      .finally(() => { if (!cancelled) setLoading(false) })
+    return () => { cancelled = true }
+  }, [current.searchQuery])
 
   return (
     <section
@@ -165,9 +185,9 @@ export default function ChansonsJukebox() {
               {current.note}
             </p>
 
-            {/* Listen-on card — opens in the user's own Spotify/YouTube.
-                We don't embed because YouTube often refuses to inline-play
-                these classic recordings; a clean card never looks broken. */}
+            {/* On-site 30-second preview from the free iTunes Search API.
+                CORS-enabled, no auth, never refuses to embed. Full-song
+                playback for people who want it: Spotify / YouTube buttons. */}
             <div
               className="mt-8 p-6 flex flex-col gap-4"
               style={{
@@ -182,7 +202,7 @@ export default function ChansonsJukebox() {
                 className="font-mono text-[10px] uppercase tracking-[0.25em]"
                 style={{ color: 'var(--t-muted-fg)' }}
               >
-                Now playing · {current.year}
+                Now playing · 30-second preview · {current.year}
               </p>
               <p className="font-heading text-xl leading-tight" style={{ color: 'var(--t-fg)' }}>
                 {current.title}
@@ -190,24 +210,46 @@ export default function ChansonsJukebox() {
                   by {current.artist}
                 </span>
               </p>
+
+              {loading && (
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em]" style={{ color: 'var(--t-muted-fg)' }}>
+                  Loading preview…
+                </p>
+              )}
+              {!loading && previewUrl && (
+                <audio
+                  ref={audioRef}
+                  key={previewUrl}
+                  controls
+                  src={previewUrl}
+                  className="w-full"
+                  style={{ maxWidth: '100%' }}
+                />
+              )}
+              {!loading && !previewUrl && (
+                <p className="font-mono text-[10px]" style={{ color: 'var(--t-muted-fg)' }}>
+                  Preview unavailable — try Spotify or YouTube below.
+                </p>
+              )}
+
               <div className="flex flex-wrap gap-3 mt-1">
                 <a
-                  href={`https://open.spotify.com/search/${encodeURIComponent(current.spotifySearch)}`}
+                  href={`https://open.spotify.com/search/${encodeURIComponent(current.searchQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all hover:scale-105"
                   style={{ background: '#1DB954', color: '#000' }}
                 >
-                  ▶ Listen on Spotify
+                  Full song on Spotify ↗
                 </a>
                 <a
-                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(current.spotifySearch)}`}
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(current.searchQuery)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-full transition-all hover:scale-105"
                   style={{ background: '#FF0000', color: '#fff' }}
                 >
-                  ▶ Listen on YouTube
+                  On YouTube ↗
                 </a>
               </div>
             </div>
