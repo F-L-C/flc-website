@@ -332,6 +332,11 @@ function newsletterToItem(n: PublicNewsletter): EditorialItem {
  * Fetch all editorial items (articles + newsletters + recommendations) from
  * the backend. Falls back to the hardcoded EDITORIAL_ITEMS when the backend
  * is unreachable or NEXT_PUBLIC_API_URL is unset.
+ *
+ * `cornerOfTheWeek` powers the EditorsDesk hero section. Backend articles
+ * don't carry that flag yet (would need a column + admin UI toggle), so we
+ * auto-promote the top-2 newest non-recommendation articles when nothing is
+ * flagged. Admins who want finer control can set `article.priority > 0`.
  */
 export async function fetchEditorialItems(): Promise<EditorialItem[]> {
   const [articles, newsletters] = await Promise.all([
@@ -339,10 +344,26 @@ export async function fetchEditorialItems(): Promise<EditorialItem[]> {
     fetchNewsletters(100),
   ])
   if (articles.length === 0 && newsletters.length === 0) return EDITORIAL_ITEMS
-  const items = [
-    ...articles.map(articleToItem),
-    ...newsletters.map(newsletterToItem),
-  ]
+
+  const mappedArticles = articles.map(a => ({
+    ...articleToItem(a),
+    cornerOfTheWeek: (a.priority ?? 0) > 0 || undefined,
+  }))
+  const mappedNewsletters = newsletters.map(newsletterToItem)
+  const items = [...mappedArticles, ...mappedNewsletters]
+
+  // If no admin has explicitly flagged anything, auto-promote the top-2
+  // newest regular articles so the EditorsDesk hero isn't empty.
+  if (!items.some(i => i.cornerOfTheWeek)) {
+    const corner = mappedArticles
+      .filter(i => i.type === 'article')
+      .slice(0, 2)
+      .map(i => i.slug)
+    for (const i of items) {
+      if (corner.includes(i.slug)) i.cornerOfTheWeek = true
+    }
+  }
+
   // Newest first by ISO date string (empty dates sort last).
   return items.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0))
 }

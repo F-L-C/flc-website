@@ -82,6 +82,7 @@ export interface PublicArticle {
   authors?: Array<{ id: number; name: string; profileAsset?: PublicAsset | null }>
   isRecommendation?: boolean
   recKind?: string | null
+  priority?: number | null
 }
 
 export interface PublicNewsletter {
