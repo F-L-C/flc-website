@@ -140,8 +140,8 @@ function RecCard({
   item: RecommendationItem | MusicItem | MovieItem
   tab: Tab
 }) {
-  const secondary = tab === 'music' ? (item as MusicItem).artist
-                 : tab === 'movies' ? String((item as MovieItem).year)
+  const secondary = tab === 'music' ? ((item as MusicItem).artist || null)
+                 : tab === 'movies' ? (((item as MovieItem).year && (item as MovieItem).year > 0) ? String((item as MovieItem).year) : null)
                  : null
 
   const kindLabel = tab === 'food'   ? 'Dish'
