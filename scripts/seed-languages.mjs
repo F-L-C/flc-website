@@ -110,7 +110,27 @@ const RESOURCES = [
   { language: 'italian',  type: 'podcast', title: 'News in Slow Italian', description: 'Weekly news at a deliberately slow pace for learners.', url: 'https://www.newsinslowitalian.com' },
   { language: 'italian',  type: 'app',     title: 'Duolingo Italian', description: 'Gamified daily Italian lessons for beginners.', url: 'https://www.duolingo.com/course/it/en/Learn-Italian' },
   { language: 'italian',  type: 'video',   title: 'Easy Italian (YouTube)', description: 'Street interviews in Italy with Italian + English subtitles.', url: 'https://www.youtube.com/@EasyItalian' },
+  // ── Extra items so every (language, kind) cell has at least one entry ──
+  // Books
+  { language: 'japanese', type: 'book', title: 'Genki I (3rd ed.)', description: 'The gold-standard beginner Japanese textbook used worldwide.', url: 'https://genki3.japantimes.co.jp' },
+  { language: 'german',   type: 'book', title: 'Hammer’s German Grammar', description: 'The definitive reference grammar for serious learners.', url: 'https://www.routledge.com/Hammers-German-Grammar-and-Usage/Durrell/p/book/9781138853928' },
+  { language: 'french',   type: 'book', title: 'Le Petit Prince — Saint-Exupéry', description: 'Short chapters, timeless vocabulary. Perfect intermediate reader.', url: 'https://en.wikipedia.org/wiki/The_Little_Prince' },
+  { language: 'spanish',  type: 'book', title: 'Short Stories in Spanish — Olly Richards', description: 'Bilingual intermediate reader with built-in comprehension.', url: 'https://www.iwillteachyoualanguage.com/learn/spanish' },
+  { language: 'italian',  type: 'book', title: 'Short Stories in Italian — Olly Richards', description: 'Bilingual short stories designed for intermediate learners.', url: 'https://www.iwillteachyoualanguage.com/learn/italian' },
+  // Films
+  { language: 'japanese', type: 'film', title: 'Spirited Away (2001)', description: 'Studio Ghibli classic — subtitled Japanese across all registers.', url: 'https://en.wikipedia.org/wiki/Spirited_Away' },
+  { language: 'german',   type: 'film', title: 'Das Leben der Anderen (2006)', description: 'Essential German cinema. Cold War Berlin, award-winning.', url: 'https://en.wikipedia.org/wiki/The_Lives_of_Others' },
+  { language: 'french',   type: 'film', title: 'La Haine (1995)', description: 'The French the textbook doesn’t teach — banlieue slang and rhythm.', url: 'https://en.wikipedia.org/wiki/La_Haine' },
+  { language: 'spanish',  type: 'film', title: 'Y Tu Mamá También (2001)', description: 'Mexican road-movie classic, naturalistic contemporary Spanish.', url: 'https://en.wikipedia.org/wiki/Y_Tu_Mam%C3%A1_Tambi%C3%A9n' },
+  { language: 'italian',  type: 'film', title: 'Il Postino (1994)', description: 'Beautiful Italian + a tour of poetry. Watch twice.', url: 'https://en.wikipedia.org/wiki/Il_Postino:_The_Postman' },
+  // Papers (exam prep)
+  { language: 'japanese', type: 'pdf',  title: 'JLPT N5 Past Papers', description: 'Official past JLPT N5 question papers with answer keys.', url: 'https://www.jlpt.jp/e/samples/forlearners.html' },
+  { language: 'german',   type: 'pdf',  title: 'Goethe-Zertifikat A1 Mock Set', description: 'Past A1 exam papers from Goethe-Institut.', url: 'https://www.goethe.de/pro/relaunch/prf/en/A1_SD1_Uebungssatz_02.pdf' },
+  { language: 'french',   type: 'pdf',  title: 'DELF B2 Practice Papers', description: 'Past B2 exam sets from France Education International.', url: 'https://www.france-education-international.fr/en/delf-b2-sample-papers' },
+  { language: 'spanish',  type: 'pdf',  title: 'DELE B2 Past Papers', description: 'Instituto Cervantes past B2 exam papers.', url: 'https://examenes.cervantes.es/en/dele/b2' },
+  { language: 'italian',  type: 'pdf',  title: 'CILS B1 Preparation Set', description: 'University of Siena past exam set with audio.', url: 'https://cils.unistrasi.it/en/' },
 ]
+
 
 async function seedResources() {
   const existing = await api('/api/admin/language-resources?pageNumber=0&pageSize=500')

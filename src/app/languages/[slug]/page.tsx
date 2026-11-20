@@ -43,6 +43,8 @@ function toResourceKind(type: string): ResourceKind {
     case 'pdf':      return 'Paper'
     case 'exercise':
     case 'app':      return 'App'
+    case 'book':     return 'Book'
+    case 'film':     return 'Film'
     default:         return 'Website'
   }
 }
