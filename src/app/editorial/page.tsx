@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { EDITORIAL_ITEMS } from '@/lib/editorialContent'
+import { fetchEditorialItems } from '@/lib/editorialContent'
 import EditorialPage from '@/components/editorial/EditorialPage'
 
 export const metadata: Metadata = {
@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: 'Articles, newsletters, and recommendations from the Foreign Language Club.',
 }
 
-export default function Page() {
-  return <EditorialPage items={EDITORIAL_ITEMS} />
+export default async function Page() {
+  const items = await fetchEditorialItems()
+  return <EditorialPage items={items} />
 }

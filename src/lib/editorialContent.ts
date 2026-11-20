@@ -268,3 +268,92 @@ export const EDITORIAL_ITEMS: EditorialItem[] = [
 export function getEditorialItem(slug: string): EditorialItem | undefined {
   return EDITORIAL_ITEMS.find(i => i.slug === slug)
 }
+
+// ─── Phase 4 — backend-backed fetchers ────────────────────────────────────
+//
+// Server-only. Pages that want live data await these; EDITORIAL_ITEMS above
+// stays as a fallback for local dev when no backend is reachable.
+
+import {
+  fetchArticles,
+  fetchArticleBySlug,
+  fetchNewsletters,
+  fetchNewsletterBySlug,
+  type PublicArticle,
+  type PublicNewsletter,
+} from '@/lib/publicApi'
+
+function excerpt(text: string | null | undefined, max = 180): string {
+  if (!text) return ''
+  const flat = text.replace(/\s+/g, ' ').trim()
+  return flat.length > max ? flat.slice(0, max - 1) + '…' : flat
+}
+
+function articleToItem(a: PublicArticle): EditorialItem {
+  const isRec = !!a.isRecommendation
+  return {
+    slug: a.slug,
+    type: isRec ? 'recommendation' : 'article',
+    title: a.title,
+    excerpt: a.description ?? excerpt(a.body),
+    body: a.body ?? '',
+    author: a.authors?.[0]?.name ?? '',
+    date: (a.publishedAt ?? '').slice(0, 10),
+    image: a.coverAsset?.storageKey ?? '',
+    category: a.category ?? a.tags?.[0]?.name ?? 'Essay',
+    recKind: isRec && (a.recKind === 'book' || a.recKind === 'movie') ? a.recKind : undefined,
+  }
+}
+
+function newsletterToItem(n: PublicNewsletter): EditorialItem {
+  return {
+    slug: n.slug,
+    type: 'newsletter',
+    title: n.title,
+    excerpt: excerpt(n.body),
+    body: n.body ?? '',
+    author: '',
+    date: (n.publishedAt ?? '').slice(0, 10),
+    image: n.coverAsset?.storageKey ?? '',
+    category: 'Newsletter',
+    issueNumber: n.issueNumber,
+    country: n.country ?? undefined,
+    countryCode: n.countryCode ?? undefined,
+    quiz: n.quiz?.questions?.map(q => ({
+      question: q.prompt,
+      options: q.options,
+      answer: q.options[q.correctIndex] ?? '',
+    })),
+  }
+}
+
+/**
+ * Fetch all editorial items (articles + newsletters + recommendations) from
+ * the backend. Falls back to the hardcoded EDITORIAL_ITEMS when the backend
+ * is unreachable or NEXT_PUBLIC_API_URL is unset.
+ */
+export async function fetchEditorialItems(): Promise<EditorialItem[]> {
+  const [articles, newsletters] = await Promise.all([
+    fetchArticles(100),
+    fetchNewsletters(100),
+  ])
+  if (articles.length === 0 && newsletters.length === 0) return EDITORIAL_ITEMS
+  const items = [
+    ...articles.map(articleToItem),
+    ...newsletters.map(newsletterToItem),
+  ]
+  // Newest first by ISO date string (empty dates sort last).
+  return items.sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0))
+}
+
+/**
+ * Fetch one editorial item by slug. Tries article first, then newsletter.
+ * Returns the hardcoded fallback if nothing matches on the backend.
+ */
+export async function fetchEditorialItem(slug: string): Promise<EditorialItem | undefined> {
+  const article = await fetchArticleBySlug(slug)
+  if (article) return articleToItem(article)
+  const newsletter = await fetchNewsletterBySlug(slug)
+  if (newsletter) return newsletterToItem(newsletter)
+  return getEditorialItem(slug)
+}
