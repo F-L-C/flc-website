@@ -10,6 +10,7 @@ import FormShell from './FormShell'
 import ImageUpload from './ImageUpload'
 import MarkdownField from './MarkdownField'
 import TagsInput from './TagsInput'
+import AuthorPicker from './AuthorPicker'
 import { SelectField, TextInput, Toggle } from './inputs'
 
 function emptyArticle(isRecommendation: boolean): Partial<Article> {
@@ -39,8 +40,19 @@ export default function ArticleForm({
 }) {
   const router = useRouter()
   const isRecommendation = recommendation || initial?.isRecommendation === true
+  // Backend returns tags as [{id, name}] and populates authors.
+  // Normalize so TagsInput gets plain strings and AuthorPicker gets the first author's id.
+  const normalized: Partial<Article> | undefined = initial
+    ? {
+        ...initial,
+        tags: (initial.tags ?? []).map(t =>
+          typeof t === 'string' ? t : (t as { name: string }).name,
+        ),
+        authorIds: initial.authorIds ?? (initial.authors ?? []).map(a => a.id),
+      }
+    : undefined
   const [form, setForm] = useState<Partial<Article>>(
-    initial ?? emptyArticle(isRecommendation),
+    normalized ?? emptyArticle(isRecommendation),
   )
   const basePath = isRecommendation
     ? '/admin/editorial/recommendations'
@@ -114,11 +126,10 @@ export default function ArticleForm({
       </div>
 
       <div className="grid grid-cols-2 gap-5">
-        <Field label="Author" required>
-          <TextInput
-            required
-            value={form.author ?? ''}
-            onChange={e => set('author', e.target.value)}
+        <Field label="Author" required hint="Pick an existing author or + Add new.">
+          <AuthorPicker
+            value={form.authorIds?.[0] ?? null}
+            onChange={id => set('authorIds', id == null ? [] : [id])}
           />
         </Field>
         <Field

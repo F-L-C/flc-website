@@ -9,7 +9,9 @@ export interface Article {
   kicker?: string
   category: string
   genre?: string
-  author: string
+  author: string                  // deprecated display-only; real link is authorIds
+  authorIds?: number[]            // Person rows that author this article (backend expects this)
+  authors?: Array<{ id: number; name: string }>  // populated by backend on read
   authorRating?: number
   coverImage: string
   publishedAt: string          // ISO datetime — when set in future + SCHEDULED, auto-publishes at that time
