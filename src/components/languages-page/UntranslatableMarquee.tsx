@@ -23,7 +23,8 @@ const WORDS: Word[] = [
   { word: 'Flâneur',        lang: 'French',   translation: 'One who wanders a city aimlessly, observing.',     pronounce: 'flah-NUHR' },
 ]
 
-export default function UntranslatableMarquee() {
+export default function UntranslatableMarquee({ words }: { words?: Word[] } = {}) {
+  const items = words && words.length ? words : WORDS
   const [paused, setPaused] = useState(false)
   const [active, setActive] = useState<Word | null>(null)
   const [cardPos, setCardPos] = useState<{ x: number; y: number } | null>(null)
@@ -93,7 +94,7 @@ export default function UntranslatableMarquee() {
 
   // Render the list twice back-to-back so the translate animation can loop
   // seamlessly from -50% back to 0 without a visible jump.
-  const doubled = [...WORDS, ...WORDS]
+  const doubled = [...items, ...items]
 
   return (
     <section

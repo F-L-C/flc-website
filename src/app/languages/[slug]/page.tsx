@@ -4,6 +4,12 @@ import { getLanguages, getLanguageBySlug } from '@/lib/data'
 import { LANG_PAGE_CONTENT } from '@/lib/languagePageContent'
 import { LANG_RESOURCES } from '@/lib/languageResources'
 import { LANG_SIGNATURE } from '@/lib/languageSignature'
+import {
+  fetchLanguageResources,
+  fetchLanguageRecommendations,
+} from '@/lib/publicApi'
+import type { LangResource, ResourceKind } from '@/lib/languageResources'
+import type { Recommendations, MusicItem, MovieItem } from '@/lib/types'
 import LangHero from '@/components/languages-detail/LangHero'
 import LangHeritage from '@/components/languages-detail/LangHeritage'
 import LangExamReceipt from '@/components/languages-detail/LangExamReceipt'
@@ -27,6 +33,19 @@ export async function generateMetadata({
   return { title: lang ? `${lang.name} — FLC MITAOE` : 'Language Not Found' }
 }
 
+// Map the backend's lowercase type enum onto the frontend's ResourceKind.
+function toResourceKind(type: string): ResourceKind {
+  switch (type) {
+    case 'video':    return 'YouTube'
+    case 'article':  return 'Website'
+    case 'podcast':  return 'Podcast'
+    case 'pdf':      return 'Paper'
+    case 'exercise':
+    case 'app':      return 'App'
+    default:         return 'Website'
+  }
+}
+
 export default async function LanguagePage({
   params,
 }: {
@@ -37,8 +56,39 @@ export default async function LanguagePage({
   if (!language) notFound()
   const extra = LANG_PAGE_CONTENT[slug]
   if (!extra) notFound()
-  const resources = LANG_RESOURCES[slug]?.picks ?? []
   const sig = LANG_SIGNATURE[slug]
+
+  // Resources + recommendations may come from the backend when the
+  // languages editor has filled them in; otherwise fall back to the
+  // hardcoded per-language packs.
+  const [backendResources, backendRecs] = await Promise.all([
+    fetchLanguageResources(slug),
+    fetchLanguageRecommendations(slug),
+  ])
+
+  const resources: LangResource[] = backendResources.length
+    ? backendResources.map(r => ({
+        title: r.title,
+        kind: toResourceKind(r.type),
+        level: 'All',
+        blurb: r.description ?? '',
+        link: r.url,
+      }))
+    : LANG_RESOURCES[slug]?.picks ?? []
+
+  let recs: Recommendations = language.recommendations
+  if (backendRecs.length) {
+    const emptyBuckets: Recommendations = { food: [], places: [], music: [], movies: [] }
+    for (const r of backendRecs) {
+      const base = { name: r.title, image: r.image ?? '' }
+      if (r.category === 'food') emptyBuckets.food.push(base)
+      else if (r.category === 'place') emptyBuckets.places.push(base)
+      else if (r.category === 'music') emptyBuckets.music.push({ ...base, artist: '' } as MusicItem)
+      else if (r.category === 'movie' || r.category === 'show') emptyBuckets.movies.push({ ...base, year: 0 } as MovieItem)
+      // 'book' and 'other' have no bucket in the frontend; skipped.
+    }
+    recs = emptyBuckets
+  }
 
   return (
     <main>
@@ -66,7 +116,7 @@ export default async function LanguagePage({
       <LangQuirk quirk={extra.quirk} />
       <LangResourceLibrary resources={resources} />
       <LangExamReceipt exams={extra.exams} />
-      <LangRecommendations recs={language.recommendations} />
+      <LangRecommendations recs={recs} />
     </main>
   )
 }
