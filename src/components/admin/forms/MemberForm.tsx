@@ -91,13 +91,6 @@ export default function MemberForm({ initial }: { initial?: Member }) {
         />
       </Field>
 
-      <Field label="Signature image" hint="Upload a transparent-PNG signature if available">
-        <ImageUpload
-          value={form.signature ?? ''}
-          onChange={url => set('signature', url)}
-          purpose="signature"
-        />
-      </Field>
     </FormShell>
   )
 }

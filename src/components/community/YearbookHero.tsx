@@ -1,6 +1,5 @@
 'use client'
 
-import { useRef, useState } from 'react'
 import type { RosterPerson } from '@/lib/communityContent'
 
 export default function YearbookHero({
@@ -8,24 +7,12 @@ export default function YearbookHero({
 }: {
   people: RosterPerson[]
 }) {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [hover, setHover] = useState<{ x: number; y: number; person: RosterPerson } | null>(null)
-
-  function onMove(e: React.PointerEvent, person: RosterPerson) {
-    const el = sectionRef.current
-    if (!el) return
-    const r = el.getBoundingClientRect()
-    setHover({ x: e.clientX - r.left, y: e.clientY - r.top, person })
-  }
-  function onLeave() {
-    setHover(null)
-  }
+  const noop = () => {}
 
   return (
     <section
-      ref={sectionRef}
       className="relative w-full min-h-screen overflow-hidden"
-      style={{ background: 'var(--t-bg)', color: 'var(--t-fg)', cursor: hover ? 'none' : 'default' }}
+      style={{ background: 'var(--t-bg)', color: 'var(--t-fg)' }}
     >
       {/* Nav backdrop — theme-aware gradient so the FLC nav stays readable
           whether the page is dark teal or ivory. */}
@@ -67,65 +54,15 @@ export default function YearbookHero({
                 we kept.
               </span>
             </h1>
-            <p
-              className="font-body mt-6 max-w-md text-base md:text-lg leading-relaxed"
-              style={{ color: 'var(--t-muted-fg)' }}
-            >
-              Hold your cursor over any portrait. {people.length} members have signed on to the Foreign Language Club across eight years. These are their names.
-            </p>
           </div>
         </div>
       </div>
 
       {/* The collage — fills the lower half */}
       <div className="absolute inset-x-0 bottom-0 top-[55%] lg:top-[48%]">
-        <Collage people={people} onMove={onMove} onLeave={onLeave} />
+        <Collage people={people} onMove={noop} onLeave={noop} />
       </div>
 
-      {/* The loupe cursor */}
-      {hover && (
-        <>
-          <div
-            className="pointer-events-none fixed z-50"
-            style={{
-              left: hover.x,
-              top: hover.y,
-              transform: 'translate(-50%, -50%)',
-            }}
-          >
-            <div
-              className="rounded-full overflow-hidden"
-              style={{
-                width: 180,
-                height: 180,
-                border: '2px solid var(--color-primary)',
-                boxShadow: '0 0 0 1px rgba(9,19,20,0.5), inset 0 0 24px rgba(0,0,0,0.35), 0 14px 36px rgba(0,0,0,0.45)',
-                backgroundColor: '#000',
-                backgroundImage: `url(${hover.person.photo})`,
-                backgroundRepeat: 'no-repeat',
-                backgroundPosition: 'center',
-                backgroundSize: '420px auto',
-              }}
-            />
-          </div>
-          {/* Caption */}
-          <div
-            className="pointer-events-none fixed z-50 px-4 py-2 rounded-full whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.3em]"
-            style={{
-              left: hover.x,
-              top: hover.y + 108,
-              transform: 'translateX(-50%)',
-              background: 'color-mix(in oklab, var(--t-bg) 92%, transparent)',
-              color: 'var(--t-fg)',
-              border: '1px solid color-mix(in oklab, var(--color-primary) 60%, transparent)',
-              backdropFilter: 'blur(10px)',
-              WebkitBackdropFilter: 'blur(10px)',
-            }}
-          >
-            {hover.person.name} · {hover.person.designation}
-          </div>
-        </>
-      )}
     </section>
   )
 }
