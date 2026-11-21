@@ -91,7 +91,7 @@ export default function Community(_props: { members: Member[] }) {
 
     const subject = encodeURIComponent(`Hello from ${name}`)
     const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
-    window.location.href = `mailto:flc@mitaoe.ac.in?subject=${subject}&body=${body}`
+    window.location.href = `mailto:foreignlanguageclub@mitaoe.ac.in?subject=${subject}&body=${body}`
     setStatus('sent')
     form.reset()
   }
@@ -135,8 +135,8 @@ export default function Community(_props: { members: Member[] }) {
             {/* Anchored at the bottom of the left column — same baseline as the Send button on the right. */}
             <p className="font-body text-sm mt-auto pt-10" style={{ color: 'var(--t-muted-fg)' }}>
               Write to us at{' '}
-              <a href="mailto:flc@mitaoe.ac.in" className="underline underline-offset-4" style={{ color: 'var(--color-primary)' }}>
-                flc@mitaoe.ac.in
+              <a href="mailto:foreignlanguageclub@mitaoe.ac.in" className="underline underline-offset-4" style={{ color: 'var(--color-primary)' }}>
+                foreignlanguageclub@mitaoe.ac.in
               </a>
               {' '}— we'll reply within a week.
             </p>
