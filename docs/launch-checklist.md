@@ -156,6 +156,10 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 - [x] [B] `/api/admin/persons` CRUD (PR #15) — powers the Author picker
 - [x] [F] AuthorPicker on ArticleForm — dropdown of existing persons + inline "+ Add new"
 - [x] [B] `language_resources.type` extended with `book` + `film` (PR #16) so all 7 LangResourceLibrary filters have content
+- [x] [B] `isRecommendation` + `recKind` exposed on `PublicArticleResponseDTO` and `PublicArticlesSummaryResponseDTO` (PR #17) — public `/api/public/articles` now distinguishes recommendations from regular articles; verified locally returns the fields
+- [x] [F] `/editorial/articles` and `/editorial/recommendations` archive pages — the "N more in the archive →" links in EditorialIndex and VinylWall now resolve (previously 404)
+- [x] [F] French jukebox plays 30-sec previews inline via iTunes Search API (replaced the broken YouTube embed on `/languages/french`)
+- [x] [F] YearbookHero on `/community` — loupe cursor + "hold your cursor" copy removed; signatures auto-generated from member name instead of admin-upload
 
 ### Seed script
 
@@ -165,6 +169,7 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 
 - [ ] [J] Verify dark/light theme on every page
 - [ ] [J] Verify mobile viewport on every page
+- [ ] [F] Data: no article is flagged `isRecommendation=true` in the DB yet — VinylWall and `/editorial/recommendations` will stay empty until an admin flips the toggle on the Article form. The wiring is in place end-to-end.
 
 **Exit criterion for Phase 4:** the public site renders live content from the backend on every page. ✅ **MET** (viewport + theme sweeps remain).
 
@@ -175,7 +180,7 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 ### Infrastructure
 
 **Backend** (backend owner's deck):
-- [ ] [B] Redeploy flcServer `main` to Render — current Render deploy predates PRs #14 (stats), #15 (persons), #16 (book/film types)
+- [ ] [B] Redeploy flcServer `main` to Render — current Render deploy predates PRs #14 (stats), #15 (persons), #16 (book/film types), #17 (public article rec fields)
 - [ ] [J] Share the Render backend URL with the frontend owner — pending
 - [ ] [B] Provision managed PostgreSQL for production (the Render free tier Postgres expires after 90 days — upgrade before launch)
 - [ ] [B] Run migrations against the production database (Flyway auto-runs on Spring Boot startup)
@@ -221,6 +226,7 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 - [ ] [J] Every Language page `/languages/<slug>` shows content in every resource filter (Book / App / Website / Podcast / YouTube / Film / Paper) — needs PR #16 live + seed script run
 - [ ] [J] `robots.txt` blocks `/admin` on production
 - [ ] [J] Repository and live build contain no AI or third-party-tool attribution
+- [ ] [J] Flip `isRecommendation=true` on at least one article; verify `/editorial` VinylWall + `/editorial/recommendations` render it (needs PR #17 live on backend)
 
 **Exit criterion for Phase 5:** production launch.
 
@@ -236,7 +242,7 @@ Rotation path for production: `POST /auth/change-password` after first login (en
 - [ ] [B] Audit log table (who edited what, when) — needed to populate `editedBy` on `/api/admin/stats.recentEdits`
 - [ ] [F] `/admin/account` page wired to the existing `POST /auth/change-password` endpoint so users can rotate their own password without the super admin
 - [ ] [F] Search and filter controls on list screens
-- [ ] [F] Resolve remaining lint warnings
+- [ ] [F] Resolve remaining 47 lint warnings (0 errors — CI passes; warnings are react-hooks/set-state-in-effect, no-img-element on dynamic URLs, unused imports)
 - [ ] [F] Autosave / draft versioning for long-form editors
 - [ ] [F] Analytics / traffic charts in the dashboard
 - [ ] [F] Public-site preview from within the dashboard
