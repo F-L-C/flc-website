@@ -52,12 +52,13 @@ export default function EditorialIndex({ items }: { items: EditorialItem[] }) {
           </ol>
 
           {items.length > 4 && (
-            <p
-              className="mt-10 font-mono text-xs uppercase tracking-[0.3em]"
-              style={{ color: 'var(--t-muted-fg)' }}
+            <a
+              href="/editorial/articles"
+              className="mt-10 inline-block font-mono text-xs uppercase tracking-[0.3em] hover:opacity-80 transition-opacity"
+              style={{ color: 'var(--color-primary)' }}
             >
               {items.length - 4} more in the archive →
-            </p>
+            </a>
           )}
         </div>
 
