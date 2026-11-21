@@ -41,13 +41,13 @@ export default function VinylWall({ items }: { items: EditorialItem[] }) {
         </div>
 
         {items.length > 4 && (
-          <a
+          <Link
             href="/editorial/recommendations"
             className="mt-6 inline-block font-mono text-xs uppercase tracking-[0.3em] hover:opacity-80 transition-opacity"
             style={{ color: 'var(--color-primary)' }}
           >
             {items.length - 4} more in the archive →
-          </a>
+          </Link>
         )}
       </div>
     </section>
