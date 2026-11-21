@@ -4,13 +4,6 @@ import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 
-const NAV = [
-  { label: 'Languages', href: '/languages' },
-  { label: 'Editorial', href: '/editorial' },
-  { label: 'Community', href: '/community' },
-  { label: 'Events', href: '/events' },
-]
-
 const SOCIALS = [
   {
     label: 'Instagram',
@@ -78,8 +71,8 @@ export default function ClosingFooter() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <AnimatedLine />
 
-        {/* Main row — brand, nav, socials */}
-        <div className="pt-10 pb-6 grid gap-8 md:gap-10 md:grid-cols-[auto_1fr_auto] md:items-start">
+        {/* Main row — brand, socials */}
+        <div className="pt-10 pb-6 grid gap-8 md:gap-10 md:grid-cols-[auto_1fr] md:items-center">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-3 shrink-0" aria-label="FLC home">
             <span className="relative block w-10 h-10 shrink-0">
@@ -94,20 +87,6 @@ export default function ClosingFooter() {
               </span>
             </span>
           </Link>
-
-          {/* Nav */}
-          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:pt-2" aria-label="Footer navigation">
-            {NAV.map(link => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="font-body text-[13px] transition-opacity hover:opacity-100"
-                style={{ color: 'var(--t-muted-fg)', opacity: 0.75 }}
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
 
           {/* Socials + email */}
           <div className="flex flex-col items-start md:items-end gap-3">
