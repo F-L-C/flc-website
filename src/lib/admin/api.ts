@@ -58,15 +58,11 @@ export function getToken(): string | null {
   return null
 }
 
-function basicToken(email: string, password: string): string {
-  if (typeof btoa !== 'undefined') return btoa(`${email}:${password}`)
-  return Buffer.from(`${email}:${password}`).toString('base64')
-}
-
 interface Options {
   method?: string
   headers?: Record<string, string>
   body?: unknown
+  skipAuth?: boolean
 }
 
 async function request<T>(path: string, init: Options = {}): Promise<T> {
@@ -86,7 +82,7 @@ async function request<T>(path: string, init: Options = {}): Promise<T> {
     }
   }
 
-  const token = getToken()
+  const token = init.skipAuth ? null : getToken()
   if (token) headers.Authorization = `Basic ${token}`
 
   const res = await fetch(url, {
@@ -137,22 +133,14 @@ export const api = {
       }
       return { token: MOCK_TOKEN, user: MOCK_USER }
     }
-    // Basic auth: the token IS base64(email:password). Set it BEFORE calling
-    // the endpoint so the header is attached on the validation request.
-    const token = basicToken(email, password)
-    setToken(token)
-    try {
-      const res = await request<LoginResponse | { user: AdminUser }>(
-        '/auth/login',
-        { method: 'POST', body: { email, password } },
-      )
-      const user =
-        (res as LoginResponse).user ?? (res as { user: AdminUser }).user
-      return { token, user }
-    } catch (e) {
-      setToken(null)
-      throw e
-    }
+    setToken(null)
+    // The endpoint validates the credentials in the request body. Sending a
+    // Basic Auth header here makes browsers show their native auth dialog.
+    return request<LoginResponse>('/auth/login', {
+      method: 'POST',
+      body: { email, password },
+      skipAuth: true,
+    })
   },
 
   logout: async (): Promise<void> => {
