@@ -34,7 +34,7 @@
   "devDependencies": {
     "@next/bundle-analyzer": "^16.2.1",
     "@tailwindcss/postcss": "^4",
-    "@tailwindcss/typography": "^0.5.19",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/d3-geo": "^3.1.0",
     "@types/node": "^20",
     "@types/react": "^19",
